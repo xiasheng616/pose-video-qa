@@ -1,0 +1,196 @@
+import cv2 as cv
+import argparse
+from pathlib import Path
+import numpy as np
+from transformers import AutoProcessor, BitsAndBytesConfig, Qwen3VLForConditionalGeneration
+import torch
+import json
+import time
+
+
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--video", type=Path, required=True)
+parser.add_argument("--frames", type=int, required=True)
+parser.add_argument("--output", type=Path, required=True)
+parser.add_argument("--model", type=Path, default=Path("models/qwen3-vl-2b-instruct"))
+args = parser.parse_args()
+video_path = args.video
+output_dir = args.output
+num_frames = args.frames
+
+cap = cv.VideoCapture(str(video_path))
+
+total_frames = int(cap.get(cv.CAP_PROP_FRAME_COUNT))
+fps = cap.get(cv.CAP_PROP_FPS)
+indices = np.linspace(0, total_frames - 1, min(num_frames, total_frames), dtype=int).tolist()
+
+rgb_frames = []
+selected_indices = []
+
+for frame_index in indices :
+
+    cap.set(cv.CAP_PROP_POS_FRAMES, frame_index)
+
+    if cap.isOpened():
+        ok, frame = cap.read()
+    else:
+        raise ValueError("读取失败")
+
+    height, width = frame.shape[:2]
+    scale = 320 / max(width, height)
+
+    new_width = round(width * scale)
+    new_height = round(height * scale)
+
+    frame = cv.resize(
+        frame, (new_width, new_height), interpolation=cv.INTER_AREA
+    )
+
+    rgb_frame = cv.cvtColor(frame, cv.COLOR_BGR2RGB)
+
+    rgb_frames.append(rgb_frame)
+
+    selected_indices.append(frame_index)
+
+
+cap.release()
+
+# print("selected_indices :",selected_indices)
+# print("index / fps :",[index / fps for index in selected_indices])
+
+processor = AutoProcessor.from_pretrained(
+    args.model, local_files_only=True
+)
+
+question = (
+    "视频中完成了几次深蹲？第三次从第几秒开始，到第几秒结束？"
+    "只返回 JSON，包含 count 和 third_rep。"
+    "third_rep 用 [开始秒数, 结束秒数] 表示，少于三次时填 null。"
+)
+
+messages = [{
+    "role": "user",
+    "content": [
+        {"type": "video"},
+        {"type": "text", "text": question},
+    ],
+}]
+
+text = processor.apply_chat_template(
+    messages, tokenize=False, add_generation_prompt=True
+)
+
+metadata = {
+    "total_num_frames": total_frames,
+    "fps": fps,
+    "frames_indices": selected_indices,
+}
+
+inputs = processor(
+    text=[text],
+    videos=[np.stack(rgb_frames)],
+    video_metadata=[metadata],
+    do_sample_frames=False,
+    return_tensors="pt",
+)
+
+# print("视频网格：", inputs.video_grid_thw.tolist())
+
+quant_config = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_quant_type="nf4",
+    bnb_4bit_compute_dtype=torch.float16,
+)
+
+model = Qwen3VLForConditionalGeneration.from_pretrained(
+    args.model,
+    quantization_config=quant_config,
+    device_map={"": 0},
+    dtype=torch.float16,
+    local_files_only=True,
+)
+
+inputs = inputs.to(model.device)
+
+torch.cuda.synchronize(model.device)
+start_time = time.perf_counter()
+
+with torch.inference_mode():
+    generated = model.generate(**inputs, max_new_tokens=128, do_sample=False)
+
+torch.cuda.synchronize(model.device)
+inference_ms = (time.perf_counter() - start_time) * 1000
+
+
+input_length = inputs.input_ids.shape[1]
+answer_tokens = generated[:, input_length:]
+
+raw_text = processor.batch_decode(
+    answer_tokens, skip_special_tokens=True
+)[0]
+
+# print("模型原始回答：", raw_text)
+
+lines = raw_text.strip().splitlines()
+if len(lines) >= 2 and lines[0].strip().lower() in {"```json", "```"}:
+    if lines[-1].strip() == "```":
+        lines = lines[1:-1]
+clean_text = "\n".join(lines)
+
+prediction = None
+parse_error = None
+
+try:
+    answer = json.loads(clean_text)
+
+    if not isinstance(answer, dict) or not {"count", "third_rep"}.issubset(answer):
+        raise ValueError("回答必须包含 count 和 third_rep")
+
+    count = answer["count"]
+    third_rep = answer["third_rep"]
+
+    if type(count) is not int or count < 0:
+        raise ValueError("count 必须是非负整数")
+
+    if count < 3:
+        if third_rep is not None:
+            raise ValueError("少于三次时，third_rep 应为 null")
+    else:
+        if not isinstance(third_rep, list) or len(third_rep) != 2:
+            raise ValueError("third_rep 必须是 [开始秒数, 结束秒数]")
+
+        start, end = third_rep
+        if type(start) not in (int, float) or type(end) not in (int, float):
+            raise ValueError("开始和结束秒数必须是数字")
+        if not 0 <= start < end <= total_frames / fps:
+            raise ValueError("起止顺序有误，或区间超出了视频时长")
+
+    prediction = answer
+
+except ValueError as exc:
+    parse_error = str(exc)
+
+# print(prediction)
+# print(parse_error)
+
+result = {
+    "video": str(args.video),
+    "model": str(args.model),
+    "sampled_frame_indices": selected_indices,
+    "sampled_timestamps_sec": [index / fps for index in selected_indices],
+    "raw_text": raw_text,
+    "prediction": prediction,
+    "parse_error": parse_error,
+    "inference_ms": round(inference_ms, 2),
+}
+
+output_dir.parent.mkdir(parents=True, exist_ok=True)
+
+with output_dir.open("w", encoding="utf-8") as f:
+    json.dump(result, f, ensure_ascii=False, indent=2)
+
+
+
+

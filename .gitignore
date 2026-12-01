@@ -1,0 +1,10 @@
+/.venv/
+/data/
+/models/
+/outputs/
+/.idea/
+/docs/ROADMAP.md
+/docs/STAGE_*.md
+__pycache__/
+*.py[cod]
+.pytest_cache/
