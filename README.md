@@ -1,12 +1,14 @@
 # Pose Video QA · 运动视频计数与时段定位
 
-给定一段单人深蹲视频，输出完成的动作次数以及第三次动作在原视频中的起止时间。当前实现是 **Qwen3-VL 纯 RGB 基线**。人体关键点与动作周期提取是后续对照方案，尚未接入。
+给定一段单人深蹲视频，输出完成的动作次数以及第三次动作在原视频中的起止时间。**Qwen3-VL 纯 RGB 问答**和**人体姿态规则计数**可以独立运行。姿态路径还保留每次动作的时间区间和膝角曲线，便于对照原视频检查。
 
 ## 实现
 
 - 用 OpenCV 均匀抽帧，图像按比例缩放到长边约 320 像素。将原始帧号、FPS 和帧总数交给视频处理器，保留原视频时间轴。
 - 支持本地 Qwen3-VL-2B 和 4B Instruct 权重，以 NF4 运行。保留模型原始回答；把不能解析或不符合约束的结果记为无效，例如第三次动作区间超出视频时长。
 - 记录实际抽帧、结构化预测和生成耗时。`inference_ms` 对 CUDA 同步后计时，只覆盖 `model.generate()`，不包含模型加载、抽帧、预处理或写文件。
+- 姿态路径采用 RT-DETR 找人体框、ViTPose 提取 17 个二维关键点。保存每张抽样帧的原始帧号和时间，并间隔导出全身骨架叠图。
+- 从左髋、左膝和左踝计算二维膝角，过滤置信度低于 `0.3` 的关节。用 `155°`（站直）和 `110°`（蹲低）区分动作阶段，检测完整的站直、下蹲、站回周期。角度缺失时重置当前候选周期。
 
 ## 运行
 
@@ -19,25 +21,57 @@ python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://downl
 python -m pip install transformers==4.57.6 accelerate==1.12.0 bitsandbytes==0.48.2 huggingface-hub==0.36.2 numpy==2.2.6 opencv-python==5.0.0.93
 ```
 
-在仓库根目录下载 [Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)，把自己的深蹲视频放在 `data/squat.mp4`，再运行：
+### Qwen3-VL 纯 RGB 基线
+
+把自己的深蹲视频放在 `data/squat.mp4`，在仓库根目录下载权重并运行。[Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
 
 ```powershell
 hf download Qwen/Qwen3-VL-2B-Instruct --include '*.json' '*.txt' '*.safetensors' --local-dir models/qwen3-vl-2b-instruct
-python scripts/qwen_video_baseline.py --model models/qwen3-vl-2b-instruct --video data/squat.mp4 --frames 16 --output outputs/baseline.json
+python scripts/qwen_video_baseline.py --model models/qwen3-vl-2b-instruct --video data/squat.mp4 --frames 16 --output outputs/baseline
 ```
 
-第一条把权重及配置下载到本地；第二条读取视频并写出 `outputs/baseline.json`。其中 `prediction` 包含 `count` 和 `third_rep`，时间以秒为单位，少于三次时 `third_rep` 为 `null`。无效回答的 `prediction` 为 `null`，可通过 `raw_text` 和 `parse_error` 查看原因。
+第一条把权重及配置下载到本地。第二条读取视频，并在 `--output` 指定的目录下写入 `outputs/baseline/result.json`。其中 `prediction` 包含 `count` 和 `third_rep`，时间以秒为单位，少于三次时 `third_rep` 为 `null`。无效回答的 `prediction` 为 `null`，可通过 `raw_text` 和 `parse_error` 查看原因。
 
-## 调试样例结果
+### 人体姿态与深蹲周期
+
+安装姿态后处理和绘图依赖，再下载人体检测和姿态模型。[RT-DETR 权重](https://huggingface.co/PekingU/rtdetr_r50vd_coco_o365) · [ViTPose 权重](https://huggingface.co/usyd-community/vitpose-base-simple)
+
+```powershell
+python -m pip install scipy==1.15.3 matplotlib==3.10.9
+hf download PekingU/rtdetr_r50vd_coco_o365 config.json preprocessor_config.json model.safetensors --local-dir models/rtdetr_r50vd_coco_o365
+hf download usyd-community/vitpose-base-simple config.json preprocessor_config.json model.safetensors --local-dir models/vitpose-base-simple
+```
+
+第一条处理视频并保存 `pose.json` 和骨架叠图。第二条读取 `pose.json`，保存 `knee_angles.csv`、`knee_angles.png` 和 `repetitions.json`。时间统一使用距视频起点的秒数。
+
+```powershell
+python scripts/extract_pose.py --video data/squat.mp4 --sample-fps 8 --output outputs/pose
+python scripts/analyze_squat.py --pose outputs/pose/pose.json --output outputs/squat
+```
+
+## 纯 RGB 调试样例
 
 两段短片、五次推理。两种模型在每段视频的 16 帧设置中使用完全相同的原始帧号。下表记录每个配置的一次生成，不代表数据集精度或稳定的性能排行。
 
 | 视频 | 模型／输入帧数 | 原始回答：次数、第三次区间 | 输出校验 | 生成耗时 |
 | --- | --- | --- | --- | ---: |
-| 侧面 | 2B／16 | 3、12–15 s | 通过 | 1.82 s |
-| 侧面 | 4B／16 | 3、10–14 s | 通过 | 3.52 s |
-| 侧面 | 4B／32 | 3、15–20 s | 通过 | 2.97 s |
-| 斜侧面 | 2B／16 | 3、6–8 s | 通过 | 1.47 s |
-| 斜侧面 | 4B／16 | 3、10–13 s | 拒绝：超出 12.67 s 片长 | 2.88 s |
+| 侧面 | 2B／16 | 3、12–15 s | 通过 | 2.66 s |
+| 侧面 | 4B／16 | 3、10–14 s | 通过 | 2.90 s |
+| 侧面 | 4B／32 | 3、15–20 s | 通过 | 3.29 s |
+| 斜侧面 | 2B／16 | 3、6–8 s | 通过 | 1.52 s |
+| 斜侧面 | 4B／16 | 3、10–13 s | 拒绝：超出 12.67 s 片长 | 3.98 s |
 
-侧面视频人工核对为 **5 次**、第三次约 **10–14 s**。4B 将输入从 16 帧增至 32 帧后仍少计两次，第三次的时间区间偏离人工粗标。斜侧面尚无已核对的动作标签，因此只报告输出及校验结果。后续固定 `2B／16 帧` 作为纯视频基线，评估加入姿态证据后计数和时间定位能否改善。
+侧面视频人工核对为 **5 次**、第三次约 **10–14 s**。4B 将输入从 16 帧增至 32 帧后仍少计两次，第三次的时间区间偏离人工粗标。斜侧面的结果记录模型原始回答及字段校验。后续固定 `2B／16 帧` 作为纯视频基线。
+
+## 姿态规则调试样例
+
+同一套阈值运行两段短片，采样目标为 `8 FPS`。
+
+| 视频 | 姿态帧记录 | 完整周期 | 第三次区间 |
+| --- | ---: | ---: | --- |
+| 侧面 | 213 | 5 | 10.56–13.68 s |
+| 斜侧面 | 102 | 2 | `null` |
+
+![侧面深蹲视频的二维左膝夹角曲线](assets/side_knee_angles.png)
+
+侧面曲线的五个低谷对应五次完整动作。斜侧面片尾的膝角已回升到约 `138°`，尚未达到站直门槛，第三段未计入完整周期。合成测试覆盖完整动作、半蹲、片尾未完成和单帧缺失。这是两段调试视频上的结果，姿态规则与 Qwen 的采样密度分别记录。后续在固定视频、问题和输入帧的条件下对比纯 RGB 与加入姿态证据的问答。

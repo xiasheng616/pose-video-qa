@@ -10,187 +10,200 @@ import time
 
 
 
-parser = argparse.ArgumentParser()
-parser.add_argument("--video", type=Path, required=True)
-parser.add_argument("--frames", type=int, required=True)
-parser.add_argument("--output", type=Path, required=True)
-parser.add_argument("--model", type=Path, default=Path("models/qwen3-vl-2b-instruct"))
-args = parser.parse_args()
-video_path = args.video
-output_dir = args.output
-num_frames = args.frames
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--video", type=Path, required=True)
+    parser.add_argument("--frames", type=int, required=True)
+    parser.add_argument("--output", type=Path, required=True, help="输出目录，结果保存为 result.json")
+    parser.add_argument(
+        "--model", type=Path, default=Path("models/qwen3-vl-2b-instruct")
+    )
+    args = parser.parse_args()
+    if args.output.exists() and not args.output.is_dir():
+        parser.error(f"--output 需要目录，但这个路径已经是文件：{args.output}")
+    return args
 
-cap = cv.VideoCapture(str(video_path))
 
-total_frames = int(cap.get(cv.CAP_PROP_FRAME_COUNT))
-fps = cap.get(cv.CAP_PROP_FPS)
-indices = np.linspace(0, total_frames - 1, min(num_frames, total_frames), dtype=int).tolist()
 
-rgb_frames = []
-selected_indices = []
+def main():
+    args = parse_args()
+    video_path = args.video
+    output_dir = args.output
+    num_frames = args.frames
 
-for frame_index in indices :
+    cap = cv.VideoCapture(str(video_path))
 
-    cap.set(cv.CAP_PROP_POS_FRAMES, frame_index)
+    total_frames = int(cap.get(cv.CAP_PROP_FRAME_COUNT))
+    fps = cap.get(cv.CAP_PROP_FPS)
+    indices = np.linspace(0, total_frames - 1, min(num_frames, total_frames), dtype=int).tolist()
 
-    if cap.isOpened():
-        ok, frame = cap.read()
-    else:
-        raise ValueError("读取失败")
+    rgb_frames = []
+    selected_indices = []
 
-    height, width = frame.shape[:2]
-    scale = 320 / max(width, height)
+    for frame_index in indices :
 
-    new_width = round(width * scale)
-    new_height = round(height * scale)
+        cap.set(cv.CAP_PROP_POS_FRAMES, frame_index)
 
-    frame = cv.resize(
-        frame, (new_width, new_height), interpolation=cv.INTER_AREA
+        if cap.isOpened():
+            ok, frame = cap.read()
+        else:
+            raise ValueError("读取失败")
+
+        height, width = frame.shape[:2]
+        scale = 320 / max(width, height)
+
+        new_width = round(width * scale)
+        new_height = round(height * scale)
+
+        frame = cv.resize(
+            frame, (new_width, new_height), interpolation=cv.INTER_AREA
+        )
+
+        rgb_frame = cv.cvtColor(frame, cv.COLOR_BGR2RGB)
+
+        rgb_frames.append(rgb_frame)
+
+        selected_indices.append(frame_index)
+
+
+    cap.release()
+
+    # print("selected_indices :",selected_indices)
+    # print("index / fps :",[index / fps for index in selected_indices])
+
+    processor = AutoProcessor.from_pretrained(
+        args.model, local_files_only=True
     )
 
-    rgb_frame = cv.cvtColor(frame, cv.COLOR_BGR2RGB)
+    question = (
+        "视频中完成了几次深蹲？第三次从第几秒开始，到第几秒结束？"
+        "只返回 JSON，包含 count 和 third_rep。"
+        "third_rep 用 [开始秒数, 结束秒数] 表示，少于三次时填 null。"
+    )
 
-    rgb_frames.append(rgb_frame)
+    messages = [{
+        "role": "user",
+        "content": [
+            {"type": "video"},
+            {"type": "text", "text": question},
+        ],
+    }]
 
-    selected_indices.append(frame_index)
+    text = processor.apply_chat_template(
+        messages, tokenize=False, add_generation_prompt=True
+    )
 
+    metadata = {
+        "total_num_frames": total_frames,
+        "fps": fps,
+        "frames_indices": selected_indices,
+    }
 
-cap.release()
+    inputs = processor(
+        text=[text],
+        videos=[np.stack(rgb_frames)],
+        video_metadata=[metadata],
+        do_sample_frames=False,
+        return_tensors="pt",
+    )
 
-# print("selected_indices :",selected_indices)
-# print("index / fps :",[index / fps for index in selected_indices])
+    # print("视频网格：", inputs.video_grid_thw.tolist())
 
-processor = AutoProcessor.from_pretrained(
-    args.model, local_files_only=True
-)
+    quant_config = BitsAndBytesConfig(
+        load_in_4bit=True,
+        bnb_4bit_quant_type="nf4",
+        bnb_4bit_compute_dtype=torch.float16,
+    )
 
-question = (
-    "视频中完成了几次深蹲？第三次从第几秒开始，到第几秒结束？"
-    "只返回 JSON，包含 count 和 third_rep。"
-    "third_rep 用 [开始秒数, 结束秒数] 表示，少于三次时填 null。"
-)
+    model = Qwen3VLForConditionalGeneration.from_pretrained(
+        args.model,
+        quantization_config=quant_config,
+        device_map={"": 0},
+        dtype=torch.float16,
+        local_files_only=True,
+    )
 
-messages = [{
-    "role": "user",
-    "content": [
-        {"type": "video"},
-        {"type": "text", "text": question},
-    ],
-}]
+    inputs = inputs.to(model.device)
 
-text = processor.apply_chat_template(
-    messages, tokenize=False, add_generation_prompt=True
-)
+    torch.cuda.synchronize(model.device)
+    start_time = time.perf_counter()
 
-metadata = {
-    "total_num_frames": total_frames,
-    "fps": fps,
-    "frames_indices": selected_indices,
-}
+    with torch.inference_mode():
+        generated = model.generate(**inputs, max_new_tokens=128, do_sample=False)
 
-inputs = processor(
-    text=[text],
-    videos=[np.stack(rgb_frames)],
-    video_metadata=[metadata],
-    do_sample_frames=False,
-    return_tensors="pt",
-)
-
-# print("视频网格：", inputs.video_grid_thw.tolist())
-
-quant_config = BitsAndBytesConfig(
-    load_in_4bit=True,
-    bnb_4bit_quant_type="nf4",
-    bnb_4bit_compute_dtype=torch.float16,
-)
-
-model = Qwen3VLForConditionalGeneration.from_pretrained(
-    args.model,
-    quantization_config=quant_config,
-    device_map={"": 0},
-    dtype=torch.float16,
-    local_files_only=True,
-)
-
-inputs = inputs.to(model.device)
-
-torch.cuda.synchronize(model.device)
-start_time = time.perf_counter()
-
-with torch.inference_mode():
-    generated = model.generate(**inputs, max_new_tokens=128, do_sample=False)
-
-torch.cuda.synchronize(model.device)
-inference_ms = (time.perf_counter() - start_time) * 1000
+    torch.cuda.synchronize(model.device)
+    inference_ms = (time.perf_counter() - start_time) * 1000
 
 
-input_length = inputs.input_ids.shape[1]
-answer_tokens = generated[:, input_length:]
+    input_length = inputs.input_ids.shape[1]
+    answer_tokens = generated[:, input_length:]
 
-raw_text = processor.batch_decode(
-    answer_tokens, skip_special_tokens=True
-)[0]
+    raw_text = processor.batch_decode(
+        answer_tokens, skip_special_tokens=True
+    )[0]
 
-# print("模型原始回答：", raw_text)
+    # print("模型原始回答：", raw_text)
 
-lines = raw_text.strip().splitlines()
-if len(lines) >= 2 and lines[0].strip().lower() in {"```json", "```"}:
-    if lines[-1].strip() == "```":
-        lines = lines[1:-1]
-clean_text = "\n".join(lines)
+    lines = raw_text.strip().splitlines()
+    if len(lines) >= 2 and lines[0].strip().lower() in {"```json", "```"}:
+        if lines[-1].strip() == "```":
+            lines = lines[1:-1]
+    clean_text = "\n".join(lines)
 
-prediction = None
-parse_error = None
+    prediction = None
+    parse_error = None
 
-try:
-    answer = json.loads(clean_text)
+    try:
+        answer = json.loads(clean_text)
 
-    if not isinstance(answer, dict) or not {"count", "third_rep"}.issubset(answer):
-        raise ValueError("回答必须包含 count 和 third_rep")
+        if not isinstance(answer, dict) or not {"count", "third_rep"}.issubset(answer):
+            raise ValueError("回答必须包含 count 和 third_rep")
 
-    count = answer["count"]
-    third_rep = answer["third_rep"]
+        count = answer["count"]
+        third_rep = answer["third_rep"]
 
-    if type(count) is not int or count < 0:
-        raise ValueError("count 必须是非负整数")
+        if type(count) is not int or count < 0:
+            raise ValueError("count 必须是非负整数")
 
-    if count < 3:
-        if third_rep is not None:
-            raise ValueError("少于三次时，third_rep 应为 null")
-    else:
-        if not isinstance(third_rep, list) or len(third_rep) != 2:
-            raise ValueError("third_rep 必须是 [开始秒数, 结束秒数]")
+        if count < 3:
+            if third_rep is not None:
+                raise ValueError("少于三次时，third_rep 应为 null")
+        else:
+            if not isinstance(third_rep, list) or len(third_rep) != 2:
+                raise ValueError("third_rep 必须是 [开始秒数, 结束秒数]")
 
-        start, end = third_rep
-        if type(start) not in (int, float) or type(end) not in (int, float):
-            raise ValueError("开始和结束秒数必须是数字")
-        if not 0 <= start < end <= total_frames / fps:
-            raise ValueError("起止顺序有误，或区间超出了视频时长")
+            start, end = third_rep
+            if type(start) not in (int, float) or type(end) not in (int, float):
+                raise ValueError("开始和结束秒数必须是数字")
+            if not 0 <= start < end <= total_frames / fps:
+                raise ValueError("起止顺序有误，或区间超出了视频时长")
 
-    prediction = answer
+        prediction = answer
 
-except ValueError as exc:
-    parse_error = str(exc)
+    except ValueError as exc:
+        parse_error = str(exc)
 
-# print(prediction)
-# print(parse_error)
+    # print(prediction)
+    # print(parse_error)
 
-result = {
-    "video": str(args.video),
-    "model": str(args.model),
-    "sampled_frame_indices": selected_indices,
-    "sampled_timestamps_sec": [index / fps for index in selected_indices],
-    "raw_text": raw_text,
-    "prediction": prediction,
-    "parse_error": parse_error,
-    "inference_ms": round(inference_ms, 2),
-}
+    result = {
+        "video": str(args.video),
+        "model": str(args.model),
+        "sampled_frame_indices": selected_indices,
+        "sampled_timestamps_sec": [index / fps for index in selected_indices],
+        "raw_text": raw_text,
+        "prediction": prediction,
+        "parse_error": parse_error,
+        "inference_ms": round(inference_ms, 2),
+    }
 
-output_dir.parent.mkdir(parents=True, exist_ok=True)
-
-with output_dir.open("w", encoding="utf-8") as f:
-    json.dump(result, f, ensure_ascii=False, indent=2)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / "result.json"
+    with output_path.open("w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
 
 
 
 
+if __name__ == "__main__":
+    main()
