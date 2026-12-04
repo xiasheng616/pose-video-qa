@@ -6,7 +6,7 @@ from transformers import AutoProcessor, BitsAndBytesConfig, Qwen3VLForConditiona
 import torch
 import json
 import time
-
+import csv
 
 
 
@@ -15,13 +15,45 @@ def parse_args():
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--frames", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True, help="输出目录，结果保存为 result.json")
-    parser.add_argument(
-        "--model", type=Path, default=Path("models/qwen3-vl-2b-instruct")
-    )
+    parser.add_argument("--model", type=Path, default=Path("models/qwen3-vl-2b-instruct"))
+    parser.add_argument("--angles", type=Path)
+    parser.add_argument("--with-pose", action="store_true")
+
     args = parser.parse_args()
     if args.output.exists() and not args.output.is_dir():
         parser.error(f"--output 需要目录，但这个路径已经是文件：{args.output}")
+
+    if args.with_pose and args.angles is None:
+        parser.error("--with-pose 需要同时指定 --angles")
     return args
+
+
+
+
+def load_angle_rows(csv_path) :
+
+    angle_rows = {}
+
+    with csv_path.open("r", newline="", encoding="utf-8") as f:
+
+        reader = csv.DictReader(f)
+
+        for row in reader :
+            index = int(row["frame_index"])
+            angle_rows[index] = {
+                "frame_index": index,
+                "timestamp_sec": float(row["timestamp_sec"]),
+                "angle_deg": float(row["angle_deg"]) if row["angle_deg"] else None,
+            }
+
+    return angle_rows
+
+
+
+
+
+
+
 
 
 
@@ -35,7 +67,13 @@ def main():
 
     total_frames = int(cap.get(cv.CAP_PROP_FRAME_COUNT))
     fps = cap.get(cv.CAP_PROP_FPS)
-    indices = np.linspace(0, total_frames - 1, min(num_frames, total_frames), dtype=int).tolist()
+
+    angle_rows = load_angle_rows(args.angles) if args.angles is not None else {}
+    candidates = sorted(angle_rows) if args.angles is not None else range(total_frames)
+    if not candidates:
+        raise ValueError("没有可用的候选帧")
+    positions = np.linspace(0, len(candidates) - 1, min(num_frames, len(candidates)), dtype=int)
+    indices = [candidates[i] for i in positions]
 
     rgb_frames = []
     selected_indices = []
@@ -68,9 +106,6 @@ def main():
 
     cap.release()
 
-    # print("selected_indices :",selected_indices)
-    # print("index / fps :",[index / fps for index in selected_indices])
-
     processor = AutoProcessor.from_pretrained(
         args.model, local_files_only=True
     )
@@ -81,11 +116,17 @@ def main():
         "third_rep 用 [开始秒数, 结束秒数] 表示，少于三次时填 null。"
     )
 
+    pose_evidence = [angle_rows[i] for i in selected_indices] if args.with_pose else None
+    prompt = question
+    if pose_evidence is not None:
+        prompt += "\n以下是同一批帧的二维左膝角，单位为度，null 表示缺失。\n"
+        prompt += json.dumps(pose_evidence, ensure_ascii=False)
+
     messages = [{
         "role": "user",
         "content": [
             {"type": "video"},
-            {"type": "text", "text": question},
+            {"type": "text", "text": prompt},
         ],
     }]
 
@@ -106,8 +147,6 @@ def main():
         do_sample_frames=False,
         return_tensors="pt",
     )
-
-    # print("视频网格：", inputs.video_grid_thw.tolist())
 
     quant_config = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -183,12 +222,13 @@ def main():
     except ValueError as exc:
         parse_error = str(exc)
 
-    # print(prediction)
-    # print(parse_error)
-
     result = {
         "video": str(args.video),
         "model": str(args.model),
+        "mode": "rgb_pose" if pose_evidence is not None else "rgb",
+        "pose_evidence": pose_evidence,
+        "prompt": prompt,
+        "angle_source": str(args.angles) if args.angles is not None else None,
         "sampled_frame_indices": selected_indices,
         "sampled_timestamps_sec": [index / fps for index in selected_indices],
         "raw_text": raw_text,

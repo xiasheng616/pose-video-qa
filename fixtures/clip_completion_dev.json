@@ -1,0 +1,52 @@
+{
+  "split": "dev",
+  "interval_convention": "start_inclusive_end_exclusive",
+  "question": "这段视频内是否完成了至少一次完整深蹲？完整的一次要求片段内先看到人直立站好，再蹲低，最后重新站直。片段一开始已经蹲下，或者片段结束时还没重新站直，都不算一次完整动作。只输出一个 JSON 对象，字段 completed 的值为 true 或 false。",
+  "cases": [
+    {
+      "case_id": "side_complete",
+      "video": "data/dev_clips/squat_side.mp4",
+      "angles": "outputs/stage02/side_squat/knee_angles.csv",
+      "start_sec": 4.8,
+      "end_sec": 9.0,
+      "completed": true,
+      "label_note": "4.80 秒站直，6.72 秒蹲低，8.96 秒重新站直。"
+    },
+    {
+      "case_id": "oblique_complete",
+      "video": "data/dev_clips/squat_oblique.mp4",
+      "angles": "outputs/stage02/oblique_squat/knee_angles.csv",
+      "start_sec": 0.0,
+      "end_sec": 4.25,
+      "completed": true,
+      "label_note": "0 秒站直，2 秒蹲低，4 秒重新站直。"
+    },
+    {
+      "case_id": "oblique_no_return",
+      "video": "data/dev_clips/squat_oblique.mp4",
+      "angles": "outputs/stage02/oblique_squat/knee_angles.csv",
+      "start_sec": 9.25,
+      "end_sec": 12.66,
+      "completed": false,
+      "label_note": "先站直再蹲低，录像最后一帧仍在起身。"
+    },
+    {
+      "case_id": "side_pause",
+      "video": "data/dev_clips/squat_side.mp4",
+      "angles": "outputs/stage02/side_squat/knee_angles.csv",
+      "start_sec": 19.2,
+      "end_sec": 21.2,
+      "completed": false,
+      "label_note": "两次动作之间的站立停顿。"
+    },
+    {
+      "case_id": "side_starts_bent",
+      "video": "data/dev_clips/squat_side.mp4",
+      "angles": "outputs/stage02/side_squat/knee_angles.csv",
+      "start_sec": 6.48,
+      "end_sec": 8.9,
+      "completed": false,
+      "label_note": "片段开头已经蹲低，只看到后半段的起身。"
+    }
+  ]
+}

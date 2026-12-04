@@ -74,4 +74,25 @@ python scripts/analyze_squat.py --pose outputs/pose/pose.json --output outputs/s
 
 ![侧面深蹲视频的二维左膝夹角曲线](assets/side_knee_angles.png)
 
-侧面曲线的五个低谷对应五次完整动作。斜侧面片尾的膝角已回升到约 `138°`，尚未达到站直门槛，第三段未计入完整周期。合成测试覆盖完整动作、半蹲、片尾未完成和单帧缺失。这是两段调试视频上的结果，姿态规则与 Qwen 的采样密度分别记录。后续在固定视频、问题和输入帧的条件下对比纯 RGB 与加入姿态证据的问答。
+侧面曲线的五个低谷对应五次完整动作。斜侧面片尾的膝角已回升到约 `138°`，尚未达到站直门槛，第三段未计入完整周期。合成测试覆盖完整动作、半蹲、片尾未完成和单帧缺失。这是两段调试视频上的结果，姿态规则与 Qwen 的采样密度分别记录。
+
+## 同帧 RGB 与膝角对照
+
+两条命令使用相同的候选帧和采样预算。第一条只把 RGB 帧交给模型，第二条用 `--with-pose` 附上帧号对应的膝角。运行后可用 `sampled_frame_indices` 核对两组输入是否一致。
+
+```powershell
+python scripts/qwen_video_baseline.py --video data/squat.mp4 --angles outputs/squat/knee_angles.csv --frames 16 --output outputs/rgb
+python scripts/qwen_video_baseline.py --video data/squat.mp4 --angles outputs/squat/knee_angles.csv --frames 16 --with-pose --output outputs/rgb_pose
+```
+
+侧面开发样例人工核对为 5 次。Qwen3-VL-2B 纯 RGB 输入答 3 次，附上原始膝角后答 12 次。同一批 16 帧的膝角交给姿态规则，得到 5 次。斜侧面样例的 Qwen 计数也从 3 次变为 12 次。这两组结果记录了直接把角度序列交给模型时的过计数。
+
+## 片段完成性核验
+
+[片段清单示例](fixtures/clip_completion_dev.json)包含视频路径、膝角 CSV、起止秒数和人工标注 `completed`。用自己的视频时，按画面标注片段内是否完整出现站直、蹲低、再站直，并填写对应路径。脚本对同一时间窗口给出规则结果，在检测到蹲低时调用 Qwen 核验。`result.json` 保留两种判断，并汇总纠正的 `corrected` 和引入新错误的 `regressed`。
+
+```powershell
+python scripts/evaluate_clip_completion.py --cases fixtures/clip_completion_dev.json --frames 8 --output outputs/clip_completion_dev
+```
+
+两段开发视频共选了 5 个片段。姿态规则答对 **5/5**，采用有效的 Qwen 核验结果后答对 **3/5**。4 次模型回答均通过布尔格式校验，其中 2 次把完整动作判成未完成，纠正数为 0。这组开发数据用于记录直接覆盖规则判断的失败案例。
