@@ -1,0 +1,25 @@
+{
+  "split": "holdout",
+  "interval_convention": "start_inclusive_end_exclusive",
+  "question": "这段视频内是否完成了至少一次完整深蹲？完整的一次要求片段内先看到人直立站好，再蹲低，最后重新站直。片段一开始已经蹲下，或者片段结束时还没重新站直，都不算一次完整动作。只输出一个 JSON 对象，字段 completed 的值为 true 或 false。",
+  "cases": [
+    {
+      "case_id": "holdout_complete",
+      "video": "data/eval_clips/squat_new.mp4",
+      "angles": "outputs/clip_completion_holdout_angles/knee_angles.csv",
+      "start_sec": 2.2,
+      "end_sec": 8.1,
+      "completed": true,
+      "label_note": "站直、蹲低停顿、重新站直"
+    },
+    {
+      "case_id": "holdout_no_return",
+      "video": "data/eval_clips/squat_new.mp4",
+      "angles": "outputs/clip_completion_holdout_angles/knee_angles.csv",
+      "start_sec": 13.5,
+      "end_sec": 16.36,
+      "completed": false,
+      "label_note": "从站直开始下蹲，片尾仍在低位"
+    }
+  ]
+}

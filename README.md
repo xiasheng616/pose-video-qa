@@ -95,4 +95,19 @@ python scripts/qwen_video_baseline.py --video data/squat.mp4 --angles outputs/sq
 python scripts/evaluate_clip_completion.py --cases fixtures/clip_completion_dev.json --frames 8 --output outputs/clip_completion_dev
 ```
 
-两段开发视频共选了 5 个片段。姿态规则答对 **5/5**，采用有效的 Qwen 核验结果后答对 **3/5**。4 次模型回答均通过布尔格式校验，其中 2 次把完整动作判成未完成，纠正数为 0。这组开发数据用于记录直接覆盖规则判断的失败案例。
+| 来源 | 姿态规则答对 | 采用 Qwen 核验后答对 | 纠正 | 新误判 |
+| --- | ---: | ---: | ---: | ---: |
+| 两段开发视频中的 5 个片段 | 5/5 | 3/5 | 0 | 2 |
+| 一段独立视频中的 2 个片段 | 2/2 | 1/2 | 0 | 1 |
+
+这两组样例里的姿态规则判断都符合人工标注。6 次核验均返回有效布尔值，其中 3 次把完整动作判成未完成。独立视频的完整片段在抽样中可看到 2.20 秒站直、4.70 秒蹲低、8.07 秒站回。当前演示用姿态规则给出完成性判断，保留 Qwen 核验结果用于分析分歧。
+
+### 独立视频复现
+
+下载 RDNE Stock project 的户外深蹲视频，保存为 `data/eval_clips/squat_new.mp4`。实测版本为 720 × 1280、30 FPS、491 帧。下方命令依次提取关键点、生成膝角 CSV，并用预先标注的两个窗口复跑核验。[素材原页](https://www.pexels.com/video/a-woman-doing-squats-8402111/) · [片段清单](fixtures/clip_completion_holdout.json)
+
+```powershell
+python scripts/extract_pose.py --video data/eval_clips/squat_new.mp4 --sample-fps 8 --output outputs/clip_completion_holdout_pose
+python scripts/analyze_squat.py --pose outputs/clip_completion_holdout_pose/pose.json --output outputs/clip_completion_holdout_angles
+python scripts/evaluate_clip_completion.py --cases fixtures/clip_completion_holdout.json --frames 8 --output outputs/clip_completion_holdout
+```
