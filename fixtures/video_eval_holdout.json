@@ -1,0 +1,54 @@
+{
+  "split": "dev",
+  "dataset": "CFRep",
+  "annotation_source": "https://github.com/lc-leonardo/CFRep/blob/main/CFRep/video_config.json",
+  "video_sources": "https://github.com/lc-leonardo/CFRep/tree/main/CFRep",
+  "cases": [
+    {
+      "video_id": "squat_side_m1_4reps",
+      "video": "data/cfrep/videos/squat_side_m1_4reps.mp4",
+      "source_video": "squat_side_m1_12_0.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        130,
+        319
+      ],
+      "source_repetition_frames": [
+        [
+          136,
+          180
+        ],
+        [
+          181,
+          222
+        ],
+        [
+          223,
+          267
+        ],
+        [
+          268,
+          313
+        ]
+      ],
+      "repetitions": [
+        [
+          0.2,
+          1.6666666666666667
+        ],
+        [
+          1.7,
+          3.066666666666667
+        ],
+        [
+          3.1,
+          4.566666666666666
+        ],
+        [
+          4.6,
+          6.1
+        ]
+      ]
+    }
+  ]
+}

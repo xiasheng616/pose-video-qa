@@ -2,10 +2,16 @@
 
 给定一段单人深蹲视频，输出完成的动作次数以及第三次动作在原视频中的起止时间。**Qwen3-VL 纯 RGB 问答**和**人体姿态规则计数**可以独立运行。姿态路径还保留每次动作的时间区间和膝角曲线，便于对照原视频检查。
 
+## 演示
+
+![深蹲骨架回放同步展示膝角、已计次数及第三次区间](assets/pose_qa_demo.gif)
+
+演示取自 CFRep 的一个侧面片段，用 ViTPose 关键点回放动作。标注为 **3 次**，第三次为 **3.43–4.90 秒**。4B 纯 RGB 给出 1.70–3.00 秒，附上同帧膝角后给出 **3.73–5.07 秒**，tIoU 从 0.000 到 0.714。[原视频](https://github.com/lc-leonardo/CFRep/blob/main/CFRep/squat_side_w4_7_6.mp4) · [批量评测结果](#32-帧批量结果)
+
 ## 实现
 
 - 用 OpenCV 均匀抽帧，图像按比例缩放到长边约 320 像素。将原始帧号、FPS 和帧总数交给视频处理器，保留原视频时间轴。
-- 支持本地 Qwen3-VL-2B 和 4B Instruct 权重，以 NF4 运行。保留模型原始回答；把不能解析或不符合约束的结果记为无效，例如第三次动作区间超出视频时长。
+- 默认以 NF4 加载本地 Qwen3-VL-4B-Instruct。保留模型原始回答，将无法解析或超出视频时长等不符合约束的结果记为无效。
 - 记录实际抽帧、结构化预测和生成耗时。`inference_ms` 对 CUDA 同步后计时，只覆盖 `model.generate()`，不包含模型加载、抽帧、预处理或写文件。
 - 姿态路径采用 RT-DETR 找人体框、ViTPose 提取 17 个二维关键点。保存每张抽样帧的原始帧号和时间，并间隔导出全身骨架叠图。
 - 从左髋、左膝和左踝计算二维膝角，过滤置信度低于 `0.3` 的关节。用 `155°`（站直）和 `110°`（蹲低）区分动作阶段，检测完整的站直、下蹲、站回周期。角度缺失时重置当前候选周期。
@@ -23,14 +29,14 @@ python -m pip install transformers==4.57.6 accelerate==1.12.0 bitsandbytes==0.48
 
 ### Qwen3-VL 纯 RGB 基线
 
-把自己的深蹲视频放在 `data/squat.mp4`，在仓库根目录下载权重并运行。[Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct)
+把自己的深蹲视频放在 `data/squat.mp4`，在仓库根目录下载权重并运行。[Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct)
 
 ```powershell
-hf download Qwen/Qwen3-VL-2B-Instruct --include '*.json' '*.txt' '*.safetensors' --local-dir models/qwen3-vl-2b-instruct
-python scripts/qwen_video_baseline.py --model models/qwen3-vl-2b-instruct --video data/squat.mp4 --frames 16 --output outputs/baseline
+hf download Qwen/Qwen3-VL-4B-Instruct --include '*.json' '*.txt' '*.safetensors' --local-dir models/qwen3-vl-4b-instruct
+python scripts/qwen_video_baseline.py --video data/squat.mp4 --frames 32 --output outputs/baseline_4b
 ```
 
-第一条把权重及配置下载到本地。第二条读取视频，并在 `--output` 指定的目录下写入 `outputs/baseline/result.json`。其中 `prediction` 包含 `count` 和 `third_rep`，时间以秒为单位，少于三次时 `third_rep` 为 `null`。无效回答的 `prediction` 为 `null`，可通过 `raw_text` 和 `parse_error` 查看原因。
+第一条把权重及配置下载到本地。第二条读取视频，并在 `--output` 指定的目录下写入 `outputs/baseline_4b/result.json`。其中 `prediction` 包含 `count` 和 `third_rep`，时间以秒为单位，少于三次时 `third_rep` 为 `null`。无效回答的 `prediction` 为 `null`，可通过 `raw_text` 和 `parse_error` 查看原因。
 
 ### 人体姿态与深蹲周期
 
@@ -61,7 +67,7 @@ python scripts/analyze_squat.py --pose outputs/pose/pose.json --output outputs/s
 | 斜侧面 | 2B／16 | 3、6–8 s | 通过 | 1.52 s |
 | 斜侧面 | 4B／16 | 3、10–13 s | 拒绝：超出 12.67 s 片长 | 3.98 s |
 
-侧面视频人工核对为 **5 次**、第三次约 **10–14 s**。4B 将输入从 16 帧增至 32 帧后仍少计两次，第三次的时间区间偏离人工粗标。斜侧面的结果记录模型原始回答及字段校验。后续固定 `2B／16 帧` 作为纯视频基线。
+侧面视频人工核对为 **5 次**、第三次约 **10–14 s**。4B 将输入从 16 帧增至 32 帧后仍少计两次，第三次的时间区间偏离人工粗标。斜侧面的结果记录模型原始回答及字段校验。
 
 ## 姿态规则调试样例
 
@@ -81,18 +87,18 @@ python scripts/analyze_squat.py --pose outputs/pose/pose.json --output outputs/s
 两条命令使用相同的候选帧和采样预算。第一条只把 RGB 帧交给模型，第二条用 `--with-pose` 附上帧号对应的膝角。运行后可用 `sampled_frame_indices` 核对两组输入是否一致。
 
 ```powershell
-python scripts/qwen_video_baseline.py --video data/squat.mp4 --angles outputs/squat/knee_angles.csv --frames 16 --output outputs/rgb
-python scripts/qwen_video_baseline.py --video data/squat.mp4 --angles outputs/squat/knee_angles.csv --frames 16 --with-pose --output outputs/rgb_pose
+python scripts/qwen_video_baseline.py --video data/squat.mp4 --angles outputs/squat/knee_angles.csv --frames 32 --output outputs/compare_4b/rgb
+python scripts/qwen_video_baseline.py --video data/squat.mp4 --angles outputs/squat/knee_angles.csv --frames 32 --with-pose --output outputs/compare_4b/rgb_pose
 ```
 
 侧面开发样例人工核对为 5 次。Qwen3-VL-2B 纯 RGB 输入答 3 次，附上原始膝角后答 12 次。同一批 16 帧的膝角交给姿态规则，得到 5 次。斜侧面样例的 Qwen 计数也从 3 次变为 12 次。这两组结果记录了直接把角度序列交给模型时的过计数。
 
 ## 片段完成性核验
 
-[片段清单示例](fixtures/clip_completion_dev.json)包含视频路径、膝角 CSV、起止秒数和人工标注 `completed`。用自己的视频时，按画面标注片段内是否完整出现站直、蹲低、再站直，并填写对应路径。脚本对同一时间窗口给出规则结果，在检测到蹲低时调用 Qwen 核验。`result.json` 保留两种判断，并汇总纠正的 `corrected` 和引入新错误的 `regressed`。
+[片段清单示例](fixtures/clip_completion_dev.json)包含视频路径、膝角 CSV、起止秒数和人工标注 `completed`。用自己的视频时，按画面标注片段内是否完整出现站直、蹲低、再站直，并填写对应路径。脚本对同一时间窗口给出规则结果，在检测到蹲低时调用 Qwen 核验。`result.json` 记录模型与两种判断，并汇总纠正的 `corrected` 和引入新错误的 `regressed`。下面的命令显式选择 2B，用于复现表中的历史结果。
 
 ```powershell
-python scripts/evaluate_clip_completion.py --cases fixtures/clip_completion_dev.json --frames 8 --output outputs/clip_completion_dev
+python scripts/evaluate_clip_completion.py --model models/qwen3-vl-2b-instruct --cases fixtures/clip_completion_dev.json --frames 8 --output outputs/clip_completion_dev
 ```
 
 | 来源 | 姿态规则答对 | 采用 Qwen 核验后答对 | 纠正 | 新误判 |
@@ -109,5 +115,115 @@ python scripts/evaluate_clip_completion.py --cases fixtures/clip_completion_dev.
 ```powershell
 python scripts/extract_pose.py --video data/eval_clips/squat_new.mp4 --sample-fps 8 --output outputs/clip_completion_holdout_pose
 python scripts/analyze_squat.py --pose outputs/clip_completion_holdout_pose/pose.json --output outputs/clip_completion_holdout_angles
-python scripts/evaluate_clip_completion.py --cases fixtures/clip_completion_holdout.json --frames 8 --output outputs/clip_completion_holdout
+python scripts/evaluate_clip_completion.py --model models/qwen3-vl-2b-instruct --cases fixtures/clip_completion_holdout.json --frames 8 --output outputs/clip_completion_holdout
 ```
+
+## 整段视频计数与时段评测
+
+评分脚本读取标注清单和两组 Qwen 预测，用同一批帧的膝角计算姿态规则结果。它保存逐视频的次数误差、第三次区间 tIoU 和格式错误，再按方法汇总为 `summary.json`。
+
+### 32 帧批量结果
+
+从 CFRep 的 12 条原视频各截取一段，覆盖 4 位练习者和 3 个机位。标注为 2 次、3 次、4 次的样本各 4 段。三种方法对同一视频使用相同帧号。8 段取 32 帧，其余 4 段取全部可用的 25、26、28、29 帧。[CFRep 标注](https://github.com/lc-leonardo/CFRep/blob/main/CFRep/video_config.json) · [切片与标注清单](fixtures/cfrep_batch_32.json)
+
+![批量对照：姿态规则、4B 纯 RGB、4B 加膝角的次数正确数分别为 11、4、5，第三次定位命中数分别为 6、1、2](assets/cfrep_32_eval.png)
+
+4 段视频没有第三次动作，姿态规则、4B 纯 RGB、4B 加膝角分别判对 4、0、1 段。4B 加膝角在这一批命中了 2 段第三次区间，结果按视角、样本和方法均可从逐视频评分检查。
+
+### 复现批量评测
+
+从 [CFRep 原片目录](https://github.com/lc-leonardo/CFRep/tree/main/CFRep) 下载清单中 `source_video` 指定的文件，放入 `data/cfrep/batch_4b/sources`。按 `source_frame_range` 的左闭右开范围裁剪，保持原 FPS，保存为清单中的 `video`。
+
+<details>
+<summary>用 OpenCV 按清单裁剪原片</summary>
+
+在项目根目录运行以下命令，读取原视频并生成 12 个切片。
+
+```powershell
+$clipCFRep = @'
+import json
+from pathlib import Path
+import cv2 as cv
+
+cases = json.loads(Path("fixtures/cfrep_batch_32.json").read_text(encoding="utf-8"))["cases"]
+for case in cases:
+    source = Path("data/cfrep/batch_4b/sources") / case["source_video"]
+    target = Path(case["video"])
+    target.parent.mkdir(parents=True, exist_ok=True)
+    cap = cv.VideoCapture(str(source))
+    if not cap.isOpened():
+        raise OSError(source)
+    start, stop = case["source_frame_range"]
+    fps = cap.get(cv.CAP_PROP_FPS)
+    size = (int(cap.get(cv.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv.CAP_PROP_FRAME_HEIGHT)))
+    draft = target.with_suffix(".part.mp4")
+    writer = cv.VideoWriter(str(draft), cv.VideoWriter_fourcc(*"mp4v"), fps, size)
+    try:
+        if not writer.isOpened() or not cap.set(cv.CAP_PROP_POS_FRAMES, start):
+            raise OSError(target)
+        for index in range(start, stop):
+            ok, frame = cap.read()
+            if not ok:
+                raise OSError(f"Cannot read frame {index} from {source}")
+            writer.write(frame)
+    finally:
+        cap.release()
+        writer.release()
+    draft.replace(target)
+'@
+$clipCFRep | python -
+```
+
+</details>
+
+这组命令逐段生成姿态、膝角和两份 4B 预测，最终从同一份清单生成 `report/per_video.json` 和 `report/summary.json`。
+
+```powershell
+$evalCases = (Get-Content -LiteralPath fixtures/cfrep_batch_32.json -Raw -Encoding UTF8 | ConvertFrom-Json).cases
+$evalRoot = 'outputs/video_eval_4b_batch_32'
+$evalModel = 'models/qwen3-vl-4b-instruct'
+foreach ($evalCase in $evalCases) {
+    $evalId = $evalCase.video_id
+    $evalPose = "$evalRoot/pose/$evalId"
+    $evalAngles = "$evalRoot/angles/$evalId"
+    python scripts/extract_pose.py --video $evalCase.video --sample-fps 8 --output $evalPose
+    if ($LASTEXITCODE -ne 0) { throw "$evalId pose extraction failed" }
+    python scripts/analyze_squat.py --pose "$evalPose/pose.json" --output $evalAngles
+    if ($LASTEXITCODE -ne 0) { throw "$evalId knee angle extraction failed" }
+    python scripts/qwen_video_baseline.py --model $evalModel --video $evalCase.video --angles "$evalAngles/knee_angles.csv" --frames 32 --output "$evalRoot/rgb/$evalId"
+    if ($LASTEXITCODE -ne 0) { throw "$evalId RGB inference failed" }
+    python scripts/qwen_video_baseline.py --model $evalModel --video $evalCase.video --angles "$evalAngles/knee_angles.csv" --frames 32 --with-pose --output "$evalRoot/rgb_pose/$evalId"
+    if ($LASTEXITCODE -ne 0) { throw "$evalId RGB plus pose inference failed" }
+}
+python scripts/evaluate_video_qa.py --cases fixtures/cfrep_batch_32.json --predictions $evalRoot --output "$evalRoot/report"
+```
+
+### 单样本采样诊断
+
+复现时，将 CFRep 原视频从第 130 帧截到第 319 帧，帧号从 0 开始，保持 30 FPS，共 190 帧。切片保存为 `data/cfrep/videos/squat_side_m1_4reps.mp4`。校验标注为 4 次，第三次约 3.10–4.57 秒。[原视频](https://github.com/lc-leonardo/CFRep/blob/main/CFRep/squat_side_m1_12_0.mp4) · [CFRep 标注](https://github.com/lc-leonardo/CFRep/blob/main/CFRep/video_config.json) · [评测清单](fixtures/video_eval_holdout.json)
+
+下面的命令复现表中的 2B 历史对照。先提取姿态并生成膝角 CSV，再用 Qwen3-VL-2B 分别运行 16 帧和 32 帧的同帧对照。每个帧数目录的 `report` 保存两份评分报告。
+
+```powershell
+$cfRepVideo = 'data/cfrep/videos/squat_side_m1_4reps.mp4'
+$cfRepModel = 'models/qwen3-vl-2b-instruct'
+$cfRepPose = 'outputs/cfrep_m1/pose'
+$cfRepAngles = 'outputs/cfrep_m1/angles'
+python scripts/extract_pose.py --video $cfRepVideo --sample-fps 8 --output $cfRepPose
+python scripts/analyze_squat.py --pose "$cfRepPose/pose.json" --output $cfRepAngles
+
+foreach ($evalFrames in 16, 32) {
+    $cfRepRun = "outputs/cfrep_m1/frames_${evalFrames}"
+    python scripts/qwen_video_baseline.py --model $cfRepModel --video $cfRepVideo --frames $evalFrames --angles "$cfRepAngles/knee_angles.csv" --output "$cfRepRun/rgb/squat_side_m1_4reps"
+    python scripts/qwen_video_baseline.py --model $cfRepModel --video $cfRepVideo --frames $evalFrames --angles "$cfRepAngles/knee_angles.csv" --with-pose --output "$cfRepRun/rgb_pose/squat_side_m1_4reps"
+    python scripts/evaluate_video_qa.py --cases fixtures/video_eval_holdout.json --predictions $cfRepRun --output "$cfRepRun/report"
+}
+```
+
+| 方法 | 16 帧计数 | 16 帧第三次 tIoU | 32 帧计数 | 32 帧第三次 tIoU |
+| --- | ---: | ---: | ---: | ---: |
+| 姿态规则 | 2 | 0.000 | 4 | 0.818 |
+| Qwen 纯 RGB | 3 | 0.298 | 3 | 0.298 |
+| Qwen RGB＋膝角 | 无效 | 0.000 | 18 | 0.000 |
+
+16 帧漏采了约 2.93 秒和 6.00 秒的站直帧，导致姿态规则合并了第二和第三次，并漏计第四次。32 帧补到了这两处，规则预测第三次为 3.20–4.40 秒。Qwen 附膝角的 16 帧回答同时给出 1 次和第三次区间，被一致性校验拒绝。32 帧回答通过格式校验，仍出现过计数。这组采样对照是对单个失误案例的诊断。

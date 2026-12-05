@@ -1,0 +1,488 @@
+{
+  "dataset": "CFRep",
+  "split": "additional_evaluation",
+  "annotation_source": "https://github.com/lc-leonardo/CFRep/blob/main/CFRep/video_config.json",
+  "source_frame_range_convention": "start_inclusive_end_exclusive",
+  "cases": [
+    {
+      "video_id": "squat_side_m2_4reps",
+      "video": "data/cfrep/batch_4b/clips/squat_side_m2_4reps.mp4",
+      "view": "side",
+      "subject_id": "m2",
+      "source_video": "squat_side_m2_9_3.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        196,
+        405
+      ],
+      "source_repetition_frames": [
+        [
+          204,
+          254
+        ],
+        [
+          255,
+          301
+        ],
+        [
+          302,
+          347
+        ],
+        [
+          348,
+          396
+        ]
+      ],
+      "repetitions": [
+        [
+          0.26666666666666666,
+          1.9333333333333333
+        ],
+        [
+          1.9666666666666666,
+          3.5
+        ],
+        [
+          3.533333333333333,
+          5.033333333333333
+        ],
+        [
+          5.066666666666666,
+          6.666666666666667
+        ]
+      ]
+    },
+    {
+      "video_id": "squat_side_m4_2reps",
+      "video": "data/cfrep/batch_4b/clips/squat_side_m4_2reps.mp4",
+      "view": "side",
+      "subject_id": "m4",
+      "source_video": "squat_side_m4_11_1.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        34,
+        150
+      ],
+      "source_repetition_frames": [
+        [
+          42,
+          91
+        ],
+        [
+          92,
+          141
+        ]
+      ],
+      "repetitions": [
+        [
+          0.26666666666666666,
+          1.9
+        ],
+        [
+          1.9333333333333333,
+          3.566666666666667
+        ]
+      ]
+    },
+    {
+      "video_id": "squat_side_w2_3reps",
+      "video": "data/cfrep/batch_4b/clips/squat_side_w2_3reps.mp4",
+      "view": "side",
+      "subject_id": "w2",
+      "source_video": "squat_side_w2_12_0.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        0,
+        148
+      ],
+      "source_repetition_frames": [
+        [
+          8,
+          53
+        ],
+        [
+          54,
+          94
+        ],
+        [
+          95,
+          139
+        ]
+      ],
+      "repetitions": [
+        [
+          0.26666666666666666,
+          1.7666666666666666
+        ],
+        [
+          1.8,
+          3.1333333333333333
+        ],
+        [
+          3.1666666666666665,
+          4.633333333333334
+        ]
+      ]
+    },
+    {
+      "video_id": "squat_side_w4_3reps",
+      "video": "data/cfrep/batch_4b/clips/squat_side_w4_3reps.mp4",
+      "view": "side",
+      "subject_id": "w4",
+      "source_video": "squat_side_w4_7_6.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        96,
+        252
+      ],
+      "source_repetition_frames": [
+        [
+          104,
+          147
+        ],
+        [
+          148,
+          198
+        ],
+        [
+          199,
+          243
+        ]
+      ],
+      "repetitions": [
+        [
+          0.26666666666666666,
+          1.7
+        ],
+        [
+          1.7333333333333334,
+          3.4
+        ],
+        [
+          3.433333333333333,
+          4.9
+        ]
+      ]
+    },
+    {
+      "video_id": "squat_diag_m2_3reps",
+      "video": "data/cfrep/batch_4b/clips/squat_diag_m2_3reps.mp4",
+      "view": "diag",
+      "subject_id": "m2",
+      "source_video": "squat_diag_m2_8_6.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        221,
+        376
+      ],
+      "source_repetition_frames": [
+        [
+          229,
+          274
+        ],
+        [
+          275,
+          320
+        ],
+        [
+          321,
+          367
+        ]
+      ],
+      "repetitions": [
+        [
+          0.26666666666666666,
+          1.7666666666666666
+        ],
+        [
+          1.8,
+          3.3
+        ],
+        [
+          3.3333333333333335,
+          4.866666666666666
+        ]
+      ]
+    },
+    {
+      "video_id": "squat_diag_m4_4reps",
+      "video": "data/cfrep/batch_4b/clips/squat_diag_m4_4reps.mp4",
+      "view": "diag",
+      "subject_id": "m4",
+      "source_video": "squat_diag_m4_5_7.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        180,
+        415
+      ],
+      "source_repetition_frames": [
+        [
+          188,
+          226
+        ],
+        [
+          227,
+          266
+        ],
+        [
+          267,
+          322
+        ],
+        [
+          323,
+          406
+        ]
+      ],
+      "repetitions": [
+        [
+          0.26666666666666666,
+          1.5333333333333334
+        ],
+        [
+          1.5666666666666667,
+          2.8666666666666667
+        ],
+        [
+          2.9,
+          4.733333333333333
+        ],
+        [
+          4.766666666666667,
+          7.533333333333333
+        ]
+      ]
+    },
+    {
+      "video_id": "squat_diag_w2_4reps",
+      "video": "data/cfrep/batch_4b/clips/squat_diag_w2_4reps.mp4",
+      "view": "diag",
+      "subject_id": "w2",
+      "source_video": "squat_diag_w2_5_7.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        14,
+        214
+      ],
+      "source_repetition_frames": [
+        [
+          22,
+          74
+        ],
+        [
+          75,
+          120
+        ],
+        [
+          121,
+          162
+        ],
+        [
+          163,
+          205
+        ]
+      ],
+      "repetitions": [
+        [
+          0.26666666666666666,
+          2.0
+        ],
+        [
+          2.033333333333333,
+          3.533333333333333
+        ],
+        [
+          3.566666666666667,
+          4.933333333333334
+        ],
+        [
+          4.966666666666667,
+          6.366666666666666
+        ]
+      ]
+    },
+    {
+      "video_id": "squat_diag_w4_2reps",
+      "video": "data/cfrep/batch_4b/clips/squat_diag_w4_2reps.mp4",
+      "view": "diag",
+      "subject_id": "w4",
+      "source_video": "squat_diag_w4_10_3.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        0,
+        109
+      ],
+      "source_repetition_frames": [
+        [
+          6,
+          55
+        ],
+        [
+          56,
+          100
+        ]
+      ],
+      "repetitions": [
+        [
+          0.2,
+          1.8333333333333333
+        ],
+        [
+          1.8666666666666667,
+          3.3333333333333335
+        ]
+      ]
+    },
+    {
+      "video_id": "squat_front_m2_3reps",
+      "video": "data/cfrep/batch_4b/clips/squat_front_m2_3reps.mp4",
+      "view": "front",
+      "subject_id": "m2",
+      "source_video": "squat_front_m2_13_0.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        0,
+        154
+      ],
+      "source_repetition_frames": [
+        [
+          2,
+          51
+        ],
+        [
+          52,
+          98
+        ],
+        [
+          99,
+          145
+        ]
+      ],
+      "repetitions": [
+        [
+          0.06666666666666667,
+          1.7
+        ],
+        [
+          1.7333333333333334,
+          3.2666666666666666
+        ],
+        [
+          3.3,
+          4.833333333333333
+        ]
+      ]
+    },
+    {
+      "video_id": "squat_front_m4_2reps",
+      "video": "data/cfrep/batch_4b/clips/squat_front_m4_2reps.mp4",
+      "view": "front",
+      "subject_id": "m4",
+      "source_video": "squat_front_m4_6_6.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        0,
+        100
+      ],
+      "source_repetition_frames": [
+        [
+          3,
+          44
+        ],
+        [
+          45,
+          91
+        ]
+      ],
+      "repetitions": [
+        [
+          0.1,
+          1.4666666666666666
+        ],
+        [
+          1.5,
+          3.033333333333333
+        ]
+      ]
+    },
+    {
+      "video_id": "squat_front_w2_2reps",
+      "video": "data/cfrep/batch_4b/clips/squat_front_w2_2reps.mp4",
+      "view": "front",
+      "subject_id": "w2",
+      "source_video": "squat_front_w2_9_3.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        0,
+        104
+      ],
+      "source_repetition_frames": [
+        [
+          7,
+          52
+        ],
+        [
+          53,
+          95
+        ]
+      ],
+      "repetitions": [
+        [
+          0.23333333333333334,
+          1.7333333333333334
+        ],
+        [
+          1.7666666666666666,
+          3.1666666666666665
+        ]
+      ]
+    },
+    {
+      "video_id": "squat_front_w4_4reps",
+      "video": "data/cfrep/batch_4b/clips/squat_front_w4_4reps.mp4",
+      "view": "front",
+      "subject_id": "w4",
+      "source_video": "squat_front_w4_12_0.mp4",
+      "source_fps": 30.0,
+      "source_frame_range": [
+        1,
+        213
+      ],
+      "source_repetition_frames": [
+        [
+          9,
+          60
+        ],
+        [
+          61,
+          107
+        ],
+        [
+          108,
+          158
+        ],
+        [
+          159,
+          204
+        ]
+      ],
+      "repetitions": [
+        [
+          0.26666666666666666,
+          1.9666666666666666
+        ],
+        [
+          2.0,
+          3.533333333333333
+        ],
+        [
+          3.566666666666667,
+          5.233333333333333
+        ],
+        [
+          5.266666666666667,
+          6.766666666666667
+        ]
+      ]
+    }
+  ]
+}

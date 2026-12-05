@@ -15,7 +15,7 @@ def parse_args():
     parser.add_argument("--video", type=Path, required=True)
     parser.add_argument("--frames", type=int, required=True)
     parser.add_argument("--output", type=Path, required=True, help="输出目录，结果保存为 result.json")
-    parser.add_argument("--model", type=Path, default=Path("models/qwen3-vl-2b-instruct"))
+    parser.add_argument("--model", type=Path, default=Path("models/qwen3-vl-4b-instruct"))
     parser.add_argument("--angles", type=Path)
     parser.add_argument("--with-pose", action="store_true")
 
@@ -137,7 +137,8 @@ def main():
     metadata = {
         "total_num_frames": total_frames,
         "fps": fps,
-        "frames_indices": selected_indices,
+        # The processor may pad the frame indices in place.
+        "frames_indices": selected_indices.copy(),
     }
 
     inputs = processor(

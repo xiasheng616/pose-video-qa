@@ -16,7 +16,7 @@ def parse_args():
     parser.add_argument("--cases", type=Path, required=True)
     parser.add_argument("--frames", type=int, default=8)
     parser.add_argument("--output", type=Path, required=True, help="输出目录，结果保存为 result.json")
-    parser.add_argument("--model", type=Path, default=Path("models/qwen3-vl-2b-instruct"))
+    parser.add_argument("--model", type=Path, default=Path("models/qwen3-vl-4b-instruct"))
 
     args = parser.parse_args()
     if args.output.exists() and not args.output.is_dir():
@@ -217,6 +217,7 @@ def main() :
             regressed.append(row["case_id"])
 
     payload = {
+        "model": str(args.model),
         "cases": case_results,
         "corrected": corrected,
         "regressed": regressed,
