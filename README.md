@@ -12,7 +12,7 @@
 
 - 用 OpenCV 均匀抽帧，图像按比例缩放到长边约 320 像素。将原始帧号、FPS 和帧总数交给视频处理器，保留原视频时间轴。
 - 默认以 NF4 加载本地 Qwen3-VL-4B-Instruct。保留模型原始回答，将无法解析或超出视频时长等不符合约束的结果记为无效。
-- 记录实际抽帧、结构化预测和生成耗时。`inference_ms` 对 CUDA 同步后计时，只覆盖 `model.generate()`，不包含模型加载、抽帧、预处理或写文件。
+- 记录实际抽帧、结构化预测和生成耗时。RGB 基线的 `inference_ms` 使用 CUDA 同步计量 `model.generate()`。LoRA 批量评测记录从生成开始到文本解码结束的耗时。
 - 姿态路径采用 RT-DETR 找人体框、ViTPose 提取 17 个二维关键点。保存每张抽样帧的原始帧号和时间，并间隔导出全身骨架叠图。
 - 从左髋、左膝和左踝计算二维膝角，过滤置信度低于 `0.3` 的关节。用 `155°`（站直）和 `110°`（蹲低）区分动作阶段，检测完整的站直、下蹲、站回周期。角度缺失时重置当前候选周期。
 
@@ -54,6 +54,35 @@ hf download usyd-community/vitpose-base-simple config.json preprocessor_config.j
 python scripts/extract_pose.py --video data/squat.mp4 --sample-fps 8 --output outputs/pose
 python scripts/analyze_squat.py --pose outputs/pose/pose.json --output outputs/squat
 ```
+
+## 监督微调与同帧评测
+
+用 REHAB24-6 深蹲逐次标注构造视频问答。以练习者划分 9 次独立录制，得到 27 段训练、10 段验证和 9 段留出测试短片。训练时将问题和视频前缀的标签设为 `-100`，只计算回答部分的 loss。Qwen3-VL-4B-Instruct 以 NF4 量化加载，在 `q_proj`、`v_proj` 训练秩为 8 的 LoRA。8 帧输入、每次 1 条样本训练 1 轮，验证 loss 从 0.645 降至 0.294，RTX 3060 Laptop 的 PyTorch 峰值分配显存约为 4,578 MiB。[REHAB24-6 数据与标注](https://zenodo.org/records/13305826)
+
+评测在同一 4 位基座上开关 LoRA。每段视频两组共用 32 帧、同一问题和解码参数。箭头从基座指向 LoRA，第三次定位以 `tIoU ≥ 0.5` 为命中。
+
+| 测试集 | 计数答对 | 第三次定位命中 | 无第三次时正确返回 `null` | 格式有效 |
+| --- | ---: | ---: | ---: | ---: |
+| REHAB24-6 留出 | 5/9 → 5/9 | 2/5 → 1/5 | 2/4 → 2/4 | 9/9 → 9/9 |
+| CFRep | 4/12 → 5/12 | 0/8 → 1/8 | 0/4 → 3/4 | 10/12 → 12/12 |
+
+CFRep 的 `squat_diag_m2_3reps` 标注第三次为 `3.33–4.87 s`，LoRA 把基座的 `0.00–0.70 s` 修正为 `2.70–4.70 s`，tIoU 为 0.631。REHAB24-6 的 `PM_113_cam18_reps14-16` 则从 0.643 降至 0.333。两批合计第三次定位均为 2/13，改善主要体现在 CFRep 的 `null` 判断和格式有效率。[CFRep 片段清单](fixtures/cfrep_batch_32.json)
+
+### 复现训练与评测
+
+按前面的环境说明取得本地 4B 权重。把 REHAB24-6 的 `Ex6` 视频和 `Segmentation.csv` 放在 `data/rehab24_6/`。CFRep 使用下文[按清单裁剪原片的命令](#复现批量评测)准备 12 段短片。
+
+```powershell
+python -m pip install peft==0.18.1
+python scripts/prepare_rehab24_6_batch.py --data data/rehab24_6 --output outputs/rehab24_6_batch_v1
+python scripts/build_sft_dataset.py --train-cases outputs/rehab24_6_batch_v1/train_cases.json --val-cases outputs/rehab24_6_batch_v1/validation_cases.json --eval-cases outputs/rehab24_6_batch_v1/test_cases.json --output outputs/sft_data_rehab24_6_v1
+python -m scripts.train_video_lora --train outputs/sft_data_rehab24_6_v1/train.jsonl --validation outputs/sft_data_rehab24_6_v1/validation.jsonl --epochs 1 --lr 1e-4 --seed 42 --output outputs/lora_train_rehab24_6_v1
+
+python -m scripts.evaluate_lora_qa --cases outputs/rehab24_6_batch_v1/test_cases.json --adapter outputs/lora_train_rehab24_6_v1/adapter --frames 32 --output outputs/lora_eval_32_rehab
+python -m scripts.evaluate_lora_qa --cases fixtures/cfrep_batch_32.json --adapter outputs/lora_train_rehab24_6_v1/adapter --frames 32 --output outputs/lora_eval_32_cfrep
+```
+
+前四条安装训练依赖、生成切片和训练清单，再保存适配器与 `training_summary.json`。后两条分别为两套测试数据生成 `per_video.json` 和 `summary.json`，包含原始回答、时间区间、格式错误和评分。
 
 ## 纯 RGB 调试样例
 

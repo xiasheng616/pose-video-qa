@@ -50,9 +50,48 @@ def load_angle_rows(csv_path) :
 
 
 
+def parse_prediction(raw_text, duration_sec):
 
+    lines = raw_text.strip().splitlines()
+    if len(lines) >= 2 and lines[0].strip().lower() in {"```json", "```"}:
+        if lines[-1].strip() == "```":
+            lines = lines[1:-1]
+    clean_text = "\n".join(lines)
 
+    prediction = None
+    parse_error = None
 
+    try:
+        answer = json.loads(clean_text)
+
+        if not isinstance(answer, dict) or not {"count", "third_rep"}.issubset(answer):
+            raise ValueError("回答必须包含 count 和 third_rep")
+
+        count = answer["count"]
+        third_rep = answer["third_rep"]
+
+        if type(count) is not int or count < 0:
+            raise ValueError("count 必须是非负整数")
+
+        if count < 3:
+            if third_rep is not None:
+                raise ValueError("少于三次时，third_rep 应为 null")
+        else:
+            if not isinstance(third_rep, list) or len(third_rep) != 2:
+                raise ValueError("third_rep 必须是 [开始秒数, 结束秒数]")
+
+            start, end = third_rep
+            if type(start) not in (int, float) or type(end) not in (int, float):
+                raise ValueError("开始和结束秒数必须是数字")
+            if not 0 <= start < end <= duration_sec:
+                raise ValueError("起止顺序有误，或区间超出了视频时长")
+
+        prediction = answer
+
+    except ValueError as exc:
+        parse_error = str(exc)
+
+    return (prediction, parse_error)
 
 
 
@@ -182,46 +221,7 @@ def main():
         answer_tokens, skip_special_tokens=True
     )[0]
 
-    # print("模型原始回答：", raw_text)
-
-    lines = raw_text.strip().splitlines()
-    if len(lines) >= 2 and lines[0].strip().lower() in {"```json", "```"}:
-        if lines[-1].strip() == "```":
-            lines = lines[1:-1]
-    clean_text = "\n".join(lines)
-
-    prediction = None
-    parse_error = None
-
-    try:
-        answer = json.loads(clean_text)
-
-        if not isinstance(answer, dict) or not {"count", "third_rep"}.issubset(answer):
-            raise ValueError("回答必须包含 count 和 third_rep")
-
-        count = answer["count"]
-        third_rep = answer["third_rep"]
-
-        if type(count) is not int or count < 0:
-            raise ValueError("count 必须是非负整数")
-
-        if count < 3:
-            if third_rep is not None:
-                raise ValueError("少于三次时，third_rep 应为 null")
-        else:
-            if not isinstance(third_rep, list) or len(third_rep) != 2:
-                raise ValueError("third_rep 必须是 [开始秒数, 结束秒数]")
-
-            start, end = third_rep
-            if type(start) not in (int, float) or type(end) not in (int, float):
-                raise ValueError("开始和结束秒数必须是数字")
-            if not 0 <= start < end <= total_frames / fps:
-                raise ValueError("起止顺序有误，或区间超出了视频时长")
-
-        prediction = answer
-
-    except ValueError as exc:
-        parse_error = str(exc)
+    prediction, parse_error = parse_prediction(raw_text, total_frames / fps)
 
     result = {
         "video": str(args.video),

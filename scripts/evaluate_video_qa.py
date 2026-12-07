@@ -1,12 +1,6 @@
-import cv2 as cv
 import argparse
 from pathlib import Path
-import numpy as np
-from transformers import AutoImageProcessor, RTDetrForObjectDetection, VitPoseForPoseEstimation
-import torch
 import json
-import time
-from analyze_squat import find_repetitions
 
 
 
@@ -57,11 +51,11 @@ def score_video(repetitions, prediction) :
 
 
 
-def summarize(rows) :
+def summarize(rows,methods=("pose_rule", "rgb", "rgb_pose")) :
 
     summary = {}
 
-    for method in ("pose_rule", "rgb", "rgb_pose"):
+    for method in methods:
         method_rows = [r for r in rows if r["method"] == method]
         n_videos = len(method_rows)
         n_valid = sum(r["valid"] for r in method_rows)
@@ -73,7 +67,7 @@ def summarize(rows) :
         count_mae = sum(count_errors) / len(count_errors) if count_errors else None
         third_hit_rate = sum(iou >= 0.5 for iou in ious) / len(ious) if ious else None
         no_third_accuracy = sum(no_third_flags) / len(no_third_flags) if no_third_flags else None
-
+        count_accuracy = sum(e == 0 for e in count_errors) / n_videos if n_videos else None
         summary[method] = {
             "n_videos": n_videos,
             "n_valid": n_valid,
@@ -83,6 +77,7 @@ def summarize(rows) :
             "count_mae": count_mae,
             "third_hit_rate": third_hit_rate,
             "no_third_accuracy": no_third_accuracy,
+            "count_accuracy": count_accuracy,
         }
 
     return summary
@@ -94,6 +89,8 @@ def summarize(rows) :
 
 
 def main() :
+    from analyze_squat import find_repetitions
+
     args = parse_args()
     cases_path = args.cases
     predictions_path = args.predictions
