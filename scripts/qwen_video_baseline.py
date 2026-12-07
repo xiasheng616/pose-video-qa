@@ -50,7 +50,8 @@ def load_angle_rows(csv_path) :
 
 
 
-def parse_prediction(raw_text, duration_sec):
+
+def load_answer_json(raw_text):
 
     lines = raw_text.strip().splitlines()
     if len(lines) >= 2 and lines[0].strip().lower() in {"```json", "```"}:
@@ -58,11 +59,16 @@ def parse_prediction(raw_text, duration_sec):
             lines = lines[1:-1]
     clean_text = "\n".join(lines)
 
+    return json.loads(clean_text)
+
+
+
+def parse_prediction(raw_text, duration_sec):
     prediction = None
     parse_error = None
 
     try:
-        answer = json.loads(clean_text)
+        answer = load_answer_json(raw_text)
 
         if not isinstance(answer, dict) or not {"count", "third_rep"}.issubset(answer):
             raise ValueError("回答必须包含 count 和 third_rep")

@@ -84,6 +84,36 @@ python -m scripts.evaluate_lora_qa --cases fixtures/cfrep_batch_32.json --adapte
 
 前四条安装训练依赖、生成切片和训练清单，再保存适配器与 `training_summary.json`。后两条分别为两套测试数据生成 `per_video.json` 和 `summary.json`，包含原始回答、时间区间、格式错误和评分。
 
+### 多问法训练与跨数据集结果
+
+每段短片派生总次数、指定次数定位、超出实际次数定位三道题。用 REHAB24-6 的 27 段短片生成 81 条训练问答，10 段验证短片生成 30 条验证问答。一次训练和两套测试分别记录参数更新、逐题预测和评分。测试中每段两组共用相同的 32 帧，计数用 `count`，定位用 `interval`。
+
+| 测试集 | 格式有效 | 计数答对 | 区间定位命中 | 正确返回 `null` |
+| --- | ---: | ---: | ---: | ---: |
+| REHAB24-6，9 段／27 题 | 9/27 → 27/27 | 5/9 → 6/9 | 0/9 → 1/9 | 0/9 → 9/9 |
+| CFRep，12 段／36 题 | 12/36 → 36/36 | 4/12 → 6/12 | 0/12 → 1/12 | 0/12 → 12/12 |
+
+箭头从基座指向 LoRA。基座的定位回答均直接给出时间数组。将区间数组单独用于边界诊断时，CFRep 命中 2/12。LoRA 在 CFRep 的 12 道有区间题中误答 `null` 8 道，例如 `squat_side_m4_2reps` 的第 2 次标注约为 `1.93–3.57 s`。同一批的姿态规则约以 8 FPS 提取关键点，直接查询动作周期时，计数、定位和正确返回 `null` 分别为 12/12、11/12、12/12。[CFRep 片段清单](fixtures/cfrep_batch_32.json)
+
+复用上一节生成的短片和清单。先导出多问法训练、验证、测试 JSONL 并训练。CFRep 另用已有清单派生测试问答。两次评测分别在 `--output` 中生成 `per_question.json` 和 `summary.json`。
+
+```powershell
+python scripts/build_sft_dataset.py --train-cases outputs/rehab24_6_batch_v1/train_cases.json --val-cases outputs/rehab24_6_batch_v1/validation_cases.json --eval-cases outputs/rehab24_6_batch_v1/test_cases.json --question-mode multi --output outputs/sft_data_rehab24_6_v2_multi
+python -m scripts.train_video_lora --train outputs/sft_data_rehab24_6_v2_multi/train.jsonl --validation outputs/sft_data_rehab24_6_v2_multi/validation.jsonl --epochs 1 --output outputs/lora_train_rehab24_6_v2_multi
+python -m scripts.evaluate_multi_qa --data outputs/sft_data_rehab24_6_v2_multi/test.jsonl --adapter outputs/lora_train_rehab24_6_v2_multi/adapter --frames 32 --output outputs/lora_eval_multi_rehab
+
+$cfrepQuestions = @'
+from pathlib import Path
+from scripts.build_sft_dataset import build_multi_records, load_cases, write_jsonl
+
+output = Path("outputs/sft_data_cfrep_v2_multi/test.jsonl")
+output.parent.mkdir(parents=True, exist_ok=True)
+write_jsonl(output, build_multi_records(load_cases(Path("fixtures/cfrep_batch_32.json"))))
+'@
+$cfrepQuestions | python -
+python -m scripts.evaluate_multi_qa --data outputs/sft_data_cfrep_v2_multi/test.jsonl --adapter outputs/lora_train_rehab24_6_v2_multi/adapter --frames 32 --output outputs/lora_eval_multi_cfrep
+```
+
 ## 纯 RGB 调试样例
 
 两段短片、五次推理。两种模型在每段视频的 16 帧设置中使用完全相同的原始帧号。下表记录每个配置的一次生成，不代表数据集精度或稳定的性能排行。
