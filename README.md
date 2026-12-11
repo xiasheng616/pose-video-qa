@@ -1,6 +1,6 @@
 # Pose Video QA · 运动视频计数与时段定位
 
-给定一段单人深蹲视频，输出完成的动作次数以及第三次动作在原视频中的起止时间。**Qwen3-VL 纯 RGB 问答**和**人体姿态规则计数**可以独立运行。姿态路径还保留每次动作的时间区间和膝角曲线，便于对照原视频检查。
+给定一段单人深蹲视频，输出完成的动作次数以及第三次动作在原视频中的起止时间。**Qwen3-VL 纯 RGB 问答**和**人体姿态规则计数**可以独立运行。**姿态工具调用 Agent** 根据用户问句查询总次数和指定动作的时间区间，并保存工具调用轨迹。姿态路径还保留每次动作的时间区间和膝角曲线，便于对照原视频检查。
 
 ## 演示
 
@@ -54,6 +54,34 @@ hf download usyd-community/vitpose-base-simple config.json preprocessor_config.j
 python scripts/extract_pose.py --video data/squat.mp4 --sample-fps 8 --output outputs/pose
 python scripts/analyze_squat.py --pose outputs/pose/pose.json --output outputs/squat
 ```
+
+## 姿态工具调用 Agent
+
+Qwen3-VL-4B 根据问句选择计数、定位或组合查询工具。组合工具 `summarize_repetitions(k)` 从 `repetitions.json` 一次取回总次数和第 `k` 次的起止秒数，区间不存在时返回 `null`。Agent 把工具结果交回模型生成回答，并在 `trace` 中保存工具名、参数和返回值。用户要求复核时，可以先定位再调用视频片段核验，供回放诊断。
+
+### CFRep 组合问答评测
+
+对同一批 12 段视频询问总次数和第三次的起止秒数。同一视频的两版 Agent 和直接姿态基线复用同一份动作周期。格式通过要求字段、类型和区间符合约束，计数按全部 12 条严格评分。8 段视频的标注中有第三次动作，区间 `tIoU ≥ 0.5` 算命中。其余 4 段检查是否答 `null`。 [视频与标注清单](fixtures/cfrep_batch_32.json)
+
+| 方法 | 格式通过 | 计数正确 | 第三次定位命中 | 平均 tIoU | 无第三次判对 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 独立计数与定位工具 | 4/12 | 4/12 | 0/8 | 0.000 | 4/4 |
+| **组合查询工具** | **12/12** | **12/12** | **7/8** | **0.612** | **4/4** |
+| 直接使用姿态周期 | 12/12 | 12/12 | 7/8 | 0.612 | 4/4 |
+
+组合查询版在 12 段视频上都只调用一次 `summarize_repetitions(k=3)`，最终答案逐条等于工具结果。独立工具版的 `count` 字段也是 12/12 正确，但 8 条需要区间的回答都漏填了区间。组合查询恢复了姿态基线的定位结果。唯一未命中的 `squat_diag_m4_4reps` 中，姿态规则第三段落在人工标注的第四次内，导致 Agent 返回 `5.07–6.00 s`，与第三次标注 `2.90–4.73 s` 无重叠。
+
+### 运行 Agent
+
+先下载本地 4B 权重，用同一个输入视频生成 `outputs/squat/repetitions.json`。在项目根目录运行。第一条安装 Agent 加载模型所需的 PEFT，第二条执行问答。`result.json` 保存 `question`、模型原始 `answer` 与工具调用 `trace`。 [模型准备](#qwen3-vl-纯-rgb-基线) · [姿态预处理](#人体姿态与深蹲周期)
+
+```powershell
+python -m pip install peft==0.18.1
+$agentQuestion = '视频完成了几次深蹲？第三次的起止时间是多少秒？最终只输出包含 count 和 third_rep 的 JSON，少于三次时 third_rep 填 null。'
+python -m scripts.video_qa_agent --video data/squat.mp4 --repetitions outputs/squat/repetitions.json --question $agentQuestion --output outputs/video_agent/demo
+```
+
+复跑表中的批量问答可按清单裁剪 12 段视频，以 `--sample-fps 8` 逐段生成姿态周期，再对每段使用同一道问句。用 `parse_prediction()` 检查 `answer`，用 `score_video()` 与清单标注对照。 [裁剪与姿态提取](#复现批量评测) · [评分代码](scripts/evaluate_video_qa.py)
 
 ## 监督微调与同帧评测
 

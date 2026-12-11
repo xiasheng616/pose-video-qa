@@ -1,7 +1,5 @@
 import argparse
 from pathlib import Path
-from qwen_video_baseline import load_angle_rows
-from analyze_squat import find_repetitions
 import json
 import math
 import torch
@@ -90,7 +88,7 @@ def verify_clip(case, question, processor, model, frame_limit) :
     video_metadata = {
         "total_num_frames": total_frames,
         "fps": fps,
-        "frames_indices": selected_indices,
+        "frames_indices": selected_indices.copy(),
     }
 
     inputs = processor(
@@ -157,6 +155,9 @@ def verify_clip(case, question, processor, model, frame_limit) :
 
 
 def main() :
+
+    from qwen_video_baseline import load_angle_rows
+    from analyze_squat import find_repetitions
 
     args = parse_args()
 
