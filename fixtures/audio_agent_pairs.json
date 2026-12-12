@@ -1,0 +1,1165 @@
+{
+  "reference": {
+    "synthetic_audio": true,
+    "voice": "Microsoft Huihui",
+    "text": "现在起身，站直。",
+    "paired_shift_sec": 0.6,
+    "annotation_note": "CFRep repetition endpoint is a proxy, not an independently verified standing timestamp. No original sound. Use reference only for scoring.",
+    "cases": [
+      {
+        "case_id": "squat_side_m2_4reps_early",
+        "pair_id": "squat_side_m2_4reps",
+        "source_video": "squat_side_m2_9_3.mp4",
+        "subject_id": "m2",
+        "view": "side",
+        "variant": "early",
+        "cue_start_sec": 0.32,
+        "measured_onset_sec": 0.32,
+        "cfrep_rep1_end_sec": 1.9333333333333333
+      },
+      {
+        "case_id": "squat_side_m2_4reps_late",
+        "pair_id": "squat_side_m2_4reps",
+        "source_video": "squat_side_m2_9_3.mp4",
+        "subject_id": "m2",
+        "view": "side",
+        "variant": "late",
+        "cue_start_sec": 0.92,
+        "measured_onset_sec": 0.92,
+        "cfrep_rep1_end_sec": 1.9333333333333333
+      },
+      {
+        "case_id": "squat_side_m4_2reps_early",
+        "pair_id": "squat_side_m4_2reps",
+        "source_video": "squat_side_m4_11_1.mp4",
+        "subject_id": "m4",
+        "view": "side",
+        "variant": "early",
+        "cue_start_sec": 0.4,
+        "measured_onset_sec": 0.4,
+        "cfrep_rep1_end_sec": 1.9
+      },
+      {
+        "case_id": "squat_side_m4_2reps_late",
+        "pair_id": "squat_side_m4_2reps",
+        "source_video": "squat_side_m4_11_1.mp4",
+        "subject_id": "m4",
+        "view": "side",
+        "variant": "late",
+        "cue_start_sec": 1.0,
+        "measured_onset_sec": 1.0,
+        "cfrep_rep1_end_sec": 1.9
+      },
+      {
+        "case_id": "squat_side_w2_3reps_early",
+        "pair_id": "squat_side_w2_3reps",
+        "source_video": "squat_side_w2_12_0.mp4",
+        "subject_id": "w2",
+        "view": "side",
+        "variant": "early",
+        "cue_start_sec": 0.48,
+        "measured_onset_sec": 0.48,
+        "cfrep_rep1_end_sec": 1.7666666666666666
+      },
+      {
+        "case_id": "squat_side_w2_3reps_late",
+        "pair_id": "squat_side_w2_3reps",
+        "source_video": "squat_side_w2_12_0.mp4",
+        "subject_id": "w2",
+        "view": "side",
+        "variant": "late",
+        "cue_start_sec": 1.08,
+        "measured_onset_sec": 1.08,
+        "cfrep_rep1_end_sec": 1.7666666666666666
+      },
+      {
+        "case_id": "squat_side_w4_3reps_early",
+        "pair_id": "squat_side_w4_3reps",
+        "source_video": "squat_side_w4_7_6.mp4",
+        "subject_id": "w4",
+        "view": "side",
+        "variant": "early",
+        "cue_start_sec": 0.56,
+        "measured_onset_sec": 0.56,
+        "cfrep_rep1_end_sec": 1.7
+      },
+      {
+        "case_id": "squat_side_w4_3reps_late",
+        "pair_id": "squat_side_w4_3reps",
+        "source_video": "squat_side_w4_7_6.mp4",
+        "subject_id": "w4",
+        "view": "side",
+        "variant": "late",
+        "cue_start_sec": 1.16,
+        "measured_onset_sec": 1.16,
+        "cfrep_rep1_end_sec": 1.7
+      },
+      {
+        "case_id": "squat_diag_m2_3reps_early",
+        "pair_id": "squat_diag_m2_3reps",
+        "source_video": "squat_diag_m2_8_6.mp4",
+        "subject_id": "m2",
+        "view": "diag",
+        "variant": "early",
+        "cue_start_sec": 0.32,
+        "measured_onset_sec": 0.32,
+        "cfrep_rep1_end_sec": 1.7666666666666666
+      },
+      {
+        "case_id": "squat_diag_m2_3reps_late",
+        "pair_id": "squat_diag_m2_3reps",
+        "source_video": "squat_diag_m2_8_6.mp4",
+        "subject_id": "m2",
+        "view": "diag",
+        "variant": "late",
+        "cue_start_sec": 0.92,
+        "measured_onset_sec": 0.92,
+        "cfrep_rep1_end_sec": 1.7666666666666666
+      },
+      {
+        "case_id": "squat_diag_m4_4reps_early",
+        "pair_id": "squat_diag_m4_4reps",
+        "source_video": "squat_diag_m4_5_7.mp4",
+        "subject_id": "m4",
+        "view": "diag",
+        "variant": "early",
+        "cue_start_sec": 0.4,
+        "measured_onset_sec": 0.4,
+        "cfrep_rep1_end_sec": 1.5333333333333334
+      },
+      {
+        "case_id": "squat_diag_m4_4reps_late",
+        "pair_id": "squat_diag_m4_4reps",
+        "source_video": "squat_diag_m4_5_7.mp4",
+        "subject_id": "m4",
+        "view": "diag",
+        "variant": "late",
+        "cue_start_sec": 1.0,
+        "measured_onset_sec": 1.0,
+        "cfrep_rep1_end_sec": 1.5333333333333334
+      },
+      {
+        "case_id": "squat_diag_w2_4reps_early",
+        "pair_id": "squat_diag_w2_4reps",
+        "source_video": "squat_diag_w2_5_7.mp4",
+        "subject_id": "w2",
+        "view": "diag",
+        "variant": "early",
+        "cue_start_sec": 0.48,
+        "measured_onset_sec": 0.48,
+        "cfrep_rep1_end_sec": 2.0
+      },
+      {
+        "case_id": "squat_diag_w2_4reps_late",
+        "pair_id": "squat_diag_w2_4reps",
+        "source_video": "squat_diag_w2_5_7.mp4",
+        "subject_id": "w2",
+        "view": "diag",
+        "variant": "late",
+        "cue_start_sec": 1.08,
+        "measured_onset_sec": 1.08,
+        "cfrep_rep1_end_sec": 2.0
+      },
+      {
+        "case_id": "squat_diag_w4_2reps_early",
+        "pair_id": "squat_diag_w4_2reps",
+        "source_video": "squat_diag_w4_10_3.mp4",
+        "subject_id": "w4",
+        "view": "diag",
+        "variant": "early",
+        "cue_start_sec": 0.56,
+        "measured_onset_sec": 0.56,
+        "cfrep_rep1_end_sec": 1.8333333333333333
+      },
+      {
+        "case_id": "squat_diag_w4_2reps_late",
+        "pair_id": "squat_diag_w4_2reps",
+        "source_video": "squat_diag_w4_10_3.mp4",
+        "subject_id": "w4",
+        "view": "diag",
+        "variant": "late",
+        "cue_start_sec": 1.16,
+        "measured_onset_sec": 1.16,
+        "cfrep_rep1_end_sec": 1.8333333333333333
+      },
+      {
+        "case_id": "squat_front_m2_3reps_early",
+        "pair_id": "squat_front_m2_3reps",
+        "source_video": "squat_front_m2_13_0.mp4",
+        "subject_id": "m2",
+        "view": "front",
+        "variant": "early",
+        "cue_start_sec": 0.32,
+        "measured_onset_sec": 0.32,
+        "cfrep_rep1_end_sec": 1.7
+      },
+      {
+        "case_id": "squat_front_m2_3reps_late",
+        "pair_id": "squat_front_m2_3reps",
+        "source_video": "squat_front_m2_13_0.mp4",
+        "subject_id": "m2",
+        "view": "front",
+        "variant": "late",
+        "cue_start_sec": 0.92,
+        "measured_onset_sec": 0.92,
+        "cfrep_rep1_end_sec": 1.7
+      },
+      {
+        "case_id": "squat_front_m4_2reps_early",
+        "pair_id": "squat_front_m4_2reps",
+        "source_video": "squat_front_m4_6_6.mp4",
+        "subject_id": "m4",
+        "view": "front",
+        "variant": "early",
+        "cue_start_sec": 0.4,
+        "measured_onset_sec": 0.4,
+        "cfrep_rep1_end_sec": 1.4666666666666666
+      },
+      {
+        "case_id": "squat_front_m4_2reps_late",
+        "pair_id": "squat_front_m4_2reps",
+        "source_video": "squat_front_m4_6_6.mp4",
+        "subject_id": "m4",
+        "view": "front",
+        "variant": "late",
+        "cue_start_sec": 1.0,
+        "measured_onset_sec": 1.0,
+        "cfrep_rep1_end_sec": 1.4666666666666666
+      },
+      {
+        "case_id": "squat_front_w2_2reps_early",
+        "pair_id": "squat_front_w2_2reps",
+        "source_video": "squat_front_w2_9_3.mp4",
+        "subject_id": "w2",
+        "view": "front",
+        "variant": "early",
+        "cue_start_sec": 0.48,
+        "measured_onset_sec": 0.48,
+        "cfrep_rep1_end_sec": 1.7333333333333334
+      },
+      {
+        "case_id": "squat_front_w2_2reps_late",
+        "pair_id": "squat_front_w2_2reps",
+        "source_video": "squat_front_w2_9_3.mp4",
+        "subject_id": "w2",
+        "view": "front",
+        "variant": "late",
+        "cue_start_sec": 1.08,
+        "measured_onset_sec": 1.08,
+        "cfrep_rep1_end_sec": 1.7333333333333334
+      },
+      {
+        "case_id": "squat_front_w4_4reps_early",
+        "pair_id": "squat_front_w4_4reps",
+        "source_video": "squat_front_w4_12_0.mp4",
+        "subject_id": "w4",
+        "view": "front",
+        "variant": "early",
+        "cue_start_sec": 0.56,
+        "measured_onset_sec": 0.56,
+        "cfrep_rep1_end_sec": 1.9666666666666666
+      },
+      {
+        "case_id": "squat_front_w4_4reps_late",
+        "pair_id": "squat_front_w4_4reps",
+        "source_video": "squat_front_w4_12_0.mp4",
+        "subject_id": "w4",
+        "view": "front",
+        "variant": "late",
+        "cue_start_sec": 1.16,
+        "measured_onset_sec": 1.16,
+        "cfrep_rep1_end_sec": 1.9666666666666666
+      }
+    ]
+  },
+  "rows": [
+    {
+      "case_id": "squat_side_m2_4reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.27秒）到第1次站直（1.7333秒）之间隔了1.4633秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.7333333333333334
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.27,
+                "end_sec": 2.42,
+                "text": "现在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 1.4633333333333334,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_side_m2_4reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.84秒）到第1次站直（1.7333秒）隔了0.8933秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.7333333333333334
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.84,
+                "end_sec": 3.03,
+                "text": "现在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.8933333333333334,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_side_m4_2reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.33秒）到第1次站直（1.7333秒）隔了1.4033秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.7333333333333334
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.33,
+                "end_sec": 2.49,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 1.4033333333333333,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_side_m4_2reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.94秒）到第1次站直（1.7333秒）隔了0.7933秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.7333333333333334
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.94,
+                "end_sec": 3.09,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.7933333333333334,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_side_w2_3reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.43秒）到第1次站直（1.6秒）隔了1.17秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.6
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.43,
+                "end_sec": 2.58,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 1.1700000000000002,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_side_w2_3reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令“現在起身,站直”在1.0秒开始，第1次站直在1.6秒结束，两者相差0.6秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.6
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 1.0,
+                "end_sec": 3.19,
+                "text": "現在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.6000000000000001,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_side_w4_3reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.49秒）到第1次站直（1.4667秒）隔了1.0秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.6666666666666666,
+            "end_sec": 1.4666666666666666
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.49,
+                "end_sec": 2.65,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.9766666666666666,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_side_w4_3reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（1.1秒）到第1次站直（1.4667秒）隔了0.3667秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.6666666666666666,
+            "end_sec": 1.4666666666666666
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 1.1,
+                "end_sec": 3.25,
+                "text": "现在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.3666666666666665,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_diag_m2_3reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令“现在起身,站直”在0.27秒开始，第1次站直在1.6秒结束，两者之间间隔1.33秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.6
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.27,
+                "end_sec": 2.42,
+                "text": "现在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 1.33,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_diag_m2_3reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令“现在起身,站直”在0.84秒开始，第1次站直在1.6秒结束，两者相差0.76秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.6
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.84,
+                "end_sec": 3.03,
+                "text": "现在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.7600000000000001,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_diag_m4_4reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令“现在起身,站直”在0.33秒开始，第1次站直在3.2秒开始，两者之间间隔2.87秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 3.2,
+            "end_sec": 4.0
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.33,
+                "end_sec": 2.49,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 3.67,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_diag_m4_4reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（“现在起身,站直。”）在0.94秒开始，第1次站直在4.0秒结束，两者之间隔了3.06秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 3.2,
+            "end_sec": 4.0
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.94,
+                "end_sec": 3.09,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 3.06,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_diag_w2_4reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.43秒）到第1次站直（1.8667秒）隔了1.4367秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.8,
+            "end_sec": 1.8666666666666667
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.43,
+                "end_sec": 2.58,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 1.4366666666666668,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_diag_w2_4reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（“現在起身,站直”）在1.0秒开始，第1次站直在1.8667秒结束，两者相差0.8667秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.8,
+            "end_sec": 1.8666666666666667
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 1.0,
+                "end_sec": 3.19,
+                "text": "現在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.8666666666666667,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_diag_w4_2reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.49秒）到第1次站直（1.6秒）隔了1.11秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.4,
+            "end_sec": 1.6
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.49,
+                "end_sec": 2.65,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 1.11,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_diag_w4_2reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（1.1秒）到第1次站直（1.6秒）隔了0.5秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.4,
+            "end_sec": 1.6
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 1.1,
+                "end_sec": 3.6333333333333333,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.5,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_front_m2_3reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（“现在起身,站直”）在0.27秒开始，第1次站直在1.4667秒结束，两者间隔约1.1967秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.4,
+            "end_sec": 1.4666666666666666
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.27,
+                "end_sec": 2.42,
+                "text": "现在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 1.1966666666666665,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_front_m2_3reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.84秒）到第1次站直（1.4667秒）隔了0.6267秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.4,
+            "end_sec": 1.4666666666666666
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.84,
+                "end_sec": 3.03,
+                "text": "现在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.6266666666666666,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_front_m4_2reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.33秒）到第1次站直（1.0667秒）隔了0.7367秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.26666666666666666,
+            "end_sec": 1.0666666666666667
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.33,
+                "end_sec": 2.49,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.7366666666666666,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_front_m4_2reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（“现在起身,站直”）在0.94秒开始，第1次站直在1.0667秒结束，两者相差0.1267秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.26666666666666666,
+            "end_sec": 1.0666666666666667
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.94,
+                "end_sec": 3.3333333333333335,
+                "text": "现在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.1266666666666667,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_front_w2_2reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.43秒）到第1次站直（1.333秒）隔了1.003秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.3333333333333333
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.43,
+                "end_sec": 2.58,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.9033333333333333,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_front_w2_2reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（1.0秒）到第1次站直（1.333秒）隔了0.333秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.3333333333333333
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 1.0,
+                "end_sec": 3.466666666666667,
+                "text": "现在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.33333333333333326,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_front_w4_4reps_early",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令（0.49秒）到第1次站直（1.6秒）隔了1.11秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.6
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 0.49,
+                "end_sec": 2.65,
+                "text": "现在起身,站直。"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 1.11,
+      "pose_ok": true,
+      "audio_ok": true
+    },
+    {
+      "case_id": "squat_front_w4_4reps_late",
+      "question": "第 1 次口令到第 1 次站直隔了多久？",
+      "answer": "第1次口令“现在起身,站直”在1.1秒开始，第1次站直在1.6秒结束，两者相差0.5秒。",
+      "trace": [
+        {
+          "name": "locate_repetition",
+          "arguments": {
+            "k": 1
+          },
+          "result": {
+            "found": true,
+            "start_sec": 0.5333333333333333,
+            "end_sec": 1.6
+          }
+        },
+        {
+          "name": "read_audio_segments",
+          "arguments": {},
+          "result": {
+            "status": "ok",
+            "segments": [
+              {
+                "start_sec": 1.1,
+                "end_sec": 3.25,
+                "text": "现在起身,站直"
+              }
+            ],
+            "note": "以上都是语音时间，end_sec 仅表示说完。涉及站直时间必须再调用 locate_repetition 读取动作记录。"
+          }
+        }
+      ],
+      "retried": true,
+      "expected_gap": 0.5,
+      "pose_ok": true,
+      "audio_ok": true
+    }
+  ]
+}

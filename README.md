@@ -8,6 +8,8 @@
 
 演示取自 CFRep 的一个侧面片段，用 ViTPose 关键点回放动作。标注为 **3 次**，第三次为 **3.43–4.90 秒**。4B 纯 RGB 给出 1.70–3.00 秒，附上同帧膝角后给出 **3.73–5.07 秒**，tIoU 从 0.000 到 0.714。[原视频](https://github.com/lc-leonardo/CFRep/blob/main/CFRep/squat_side_w4_7_6.mp4) · [批量评测结果](#32-帧批量结果)
 
+[口令与动作联合问答](#口令与动作联合问答) · [12 对音频对照图](assets/audio_agent_pairs.svg) · [模型原始回答与工具记录](fixtures/audio_agent_pairs.json)
+
 ## 实现
 
 - 用 OpenCV 均匀抽帧，图像按比例缩放到长边约 320 像素。将原始帧号、FPS 和帧总数交给视频处理器，保留原视频时间轴。
@@ -82,6 +84,45 @@ python -m scripts.video_qa_agent --video data/squat.mp4 --repetitions outputs/sq
 ```
 
 复跑表中的批量问答可按清单裁剪 12 段视频，以 `--sample-fps 8` 逐段生成姿态周期，再对每段使用同一道问句。用 `parse_prediction()` 检查 `answer`，用 `score_video()` 与清单标注对照。 [裁剪与姿态提取](#复现批量评测) · [评分代码](scripts/evaluate_video_qa.py)
+
+## 口令与动作联合问答
+
+**画面不变，把语音口令推迟 0.60 秒，回答中的时间间隔会缩短多少？** 用 4 名练习者在 3 种机位下的 12 段 CFRep 视频，每段各配一早一晚两条音轨。两版使用同一句合成中文口令「现在起身，站直」，共 24 次问答。问题固定为「第 1 次口令到第 1 次站直隔了多久？」
+
+PyAV 读取音视频起点，Faster Whisper Small 转写并将字幕对齐到视频时间轴。Qwen3-VL-4B 通过 `read_audio_segments` 查询口令起点，通过 `locate_repetition(1)` 查询动作终点。程序检查两种证据是否齐全，缺失时最多提示补查一次。本批 24 条都触发了补查。
+
+![12 对视频中早版与晚版回答的间隔差，斜侧面 M4 的变化方向相反](assets/audio_agent_pairs.svg)
+
+| 指标 | 结果 | 计算方式 |
+| --- | ---: | --- |
+| 回答与工具一致 | 21/24（87.5%） | 两种工具均命中，回答与「姿态终点 − 字幕起点」相差不超过 0.02 秒 |
+| 早晚两版均一致 | 9/12 | 同一原片的两条回答都通过上述检查 |
+| 口令位移平均绝对误差 | 0.0903 秒 | 取早版回答减晚版回答，与 0.60 秒比较。12 对均可解析，全部参与计算 |
+
+**失败案例**　斜侧面 M4 的早版口令起于 0.33 秒，姿态工具返回 3.20–4.00 秒。模型取了动作起点，回答 2.87 秒，按终点应为 3.67 秒。晚版回答 3.06 秒，两版相减得到 −0.19 秒，偏离目标 0.79 秒。该片的姿态首个终点也与 CFRep 首次动作结束标注相差约 2.47 秒，说明即使算对工具差值，动作编号仍可能有误。
+
+**评测范围**　同一批回答在解析器增加「间隔」等表达后，从 19 条通过变为 21 条，模型没有重新推理。这里测的是工具使用和时间差计算的一致性。真人口令识别、独立标注的站直时间和不同问法仍需另测。
+
+### 离线复算
+
+在上面的项目环境中安装 PEFT 后，运行下方命令读取[逐条回答和工具记录](fixtures/audio_agent_pairs.json)，先重新解析答案，再分别统计单条和成对结果。无需视频或模型权重。[评分实现](scripts/evaluate_audio_agent.py)
+
+```powershell
+python -c "import json; from pathlib import Path; from scripts.evaluate_audio_agent import rescore, summarize, score_pairs; d=json.loads(Path('fixtures/audio_agent_pairs.json').read_text(encoding='utf-8')); rows=rescore(d['rows']); print(summarize(rows)); print(score_pairs(rows,d['reference']))"
+```
+
+### 在自己的视频上运行
+
+准备一段含中文口令的 `data/squat.mp4`，先按[姿态处理步骤](#人体姿态与深蹲周期)生成该视频的动作区间，并按[运行 Agent](#运行-agent)准备 4B 模型与依赖。前两条命令安装转写依赖、下载权重。后两条生成字幕，再用字幕和动作区间回答问题。
+
+```powershell
+python -m pip install faster-whisper==1.2.1
+hf download Systran/faster-whisper-small config.json model.bin tokenizer.json vocabulary.txt --local-dir models/faster-whisper-small
+python -m scripts.transcribe_video_audio --video data/squat.mp4 --language zh --output outputs/audio/demo
+python -m scripts.video_qa_agent --video data/squat.mp4 --repetitions outputs/squat/repetitions.json --audio-transcript outputs/audio/demo/transcript.json --question '第 1 次口令到第 1 次站直隔了多久？' --output outputs/audio/demo_agent
+```
+
+在 `outputs/audio/demo_agent/result.json` 中核对回答、工具记录和补查标志。没有可用语音时，检查 `transcript.json` 的 `status`，其中 `no_audio` 表示无音轨，`no_speech` 表示未转写出语音。
 
 ## 监督微调与同帧评测
 
