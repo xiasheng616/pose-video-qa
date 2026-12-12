@@ -1,0 +1,8761 @@
+{
+  "model": "Qwen3-VL-4B-Instruct / NF4",
+  "frames": 32,
+  "long_edge": 320,
+  "max_new_tokens": 128,
+  "do_sample": false,
+  "test_hashes": {
+    "rehab": "0cd15d1b3c8702e58f8c3f8f14f5a9c0e5578e9c4af1d9a1f5026f9cd873878e",
+    "cfrep": "155634365608a4e9a6e0446eb3b6a32fbe6573eb6b42b7a8347ebb0c24aef2f2",
+    "bigthree": "46f1bf5de97bb23e482dd26de35be83d70b4038e73db3351d4c1f66f5002b7e1"
+  },
+  "adapter_hashes": {
+    "old": "023660207e2973f0ee86e9b35c4e7f70023d64bb021ee50b5be5a397a9882a10",
+    "new": "f5e0a21e9ae246a72b420357d519eec8c409d92adabc06805b4a266b1eeb4f51"
+  },
+  "train": {
+    "rehab": {
+      "subjects": 5,
+      "recordings": 5,
+      "videos": 10,
+      "clips": 54,
+      "questions": 254,
+      "count": 54,
+      "present": 146,
+      "absent": 54,
+      "clips_by_count": {
+        "2": 24,
+        "3": 22,
+        "4": 8
+      }
+    },
+    "cfrep": {
+      "subjects": 2,
+      "recordings": 6,
+      "videos": 6,
+      "clips": 18,
+      "questions": 92,
+      "count": 18,
+      "present": 56,
+      "absent": 18,
+      "clips_by_count": {
+        "2": 5,
+        "4": 7,
+        "3": 6
+      }
+    },
+    "bigthree": {
+      "subjects": 91,
+      "recordings": 91,
+      "videos": 91,
+      "clips": 332,
+      "questions": 1596,
+      "count": 332,
+      "present": 932,
+      "absent": 332,
+      "clips_by_count": {
+        "3": 108,
+        "4": 80,
+        "2": 144
+      }
+    },
+    "all": {
+      "subjects": 98,
+      "recordings": 102,
+      "videos": 107,
+      "clips": 404,
+      "questions": 1942,
+      "count": 404,
+      "present": 1134,
+      "absent": 404,
+      "clips_by_count": {
+        "2": 173,
+        "3": 136,
+        "4": 95
+      }
+    }
+  },
+  "selection": {
+    "selected": "refined",
+    "candidates": [
+      "mixed",
+      "refined"
+    ],
+    "validation": {
+      "annotated": {
+        "n_questions": 60,
+        "n_valid": 56,
+        "valid_rate": 0.9333333333333333,
+        "n_count": 20,
+        "n_count_valid": 20,
+        "count_correct": 13,
+        "count_accuracy": 0.65,
+        "count_mae": 0.35,
+        "n_present": 20,
+        "interval_hits": 14,
+        "interval_hit_rate": 0.7,
+        "mean_tiou": 0.5888183012184492,
+        "false_null": 3,
+        "n_absent": 20,
+        "null_correct": 18,
+        "null_accuracy": 0.9,
+        "balanced_score": 0.75,
+        "median_generation_ms": 1737.81
+      },
+      "mixed": {
+        "n_questions": 60,
+        "n_valid": 57,
+        "valid_rate": 0.95,
+        "n_count": 20,
+        "n_count_valid": 20,
+        "count_correct": 20,
+        "count_accuracy": 1.0,
+        "count_mae": 0,
+        "n_present": 20,
+        "interval_hits": 17,
+        "interval_hit_rate": 0.85,
+        "mean_tiou": 0.7333786502834851,
+        "false_null": 0,
+        "n_absent": 20,
+        "null_correct": 20,
+        "null_accuracy": 1.0,
+        "balanced_score": 0.95,
+        "median_generation_ms": 1750.9499999999998
+      },
+      "refined": {
+        "n_questions": 60,
+        "n_valid": 58,
+        "valid_rate": 0.9666666666666667,
+        "n_count": 20,
+        "n_count_valid": 20,
+        "count_correct": 20,
+        "count_accuracy": 1.0,
+        "count_mae": 0,
+        "n_present": 20,
+        "interval_hits": 18,
+        "interval_hit_rate": 0.9,
+        "mean_tiou": 0.8031530720914649,
+        "false_null": 0,
+        "n_absent": 20,
+        "null_correct": 20,
+        "null_accuracy": 1.0,
+        "balanced_score": 0.9666666666666667,
+        "median_generation_ms": 1751.0700000000002
+      }
+    },
+    "losses": {
+      "mixed": 0.2349286461296136,
+      "refined": 0.19365596861064963
+    },
+    "adapter_sha256": "f5e0a21e9ae246a72b420357d519eec8c409d92adabc06805b4a266b1eeb4f51",
+    "validation_hashes": {
+      "rehab": "e2a81feea372d8024ad17eb88e7a4e75a30c11fe3df661144a471b95bbe50d7f",
+      "cfrep": "c8fb6f29de812c5a6002f12e4e73bf55a21a6122bbef84a4077100c1dd9a07de"
+    }
+  },
+  "metrics": {
+    "bigthree": {
+      "base": {
+        "n_questions": 10,
+        "n_valid": 10,
+        "valid_rate": 1.0,
+        "n_count": 10,
+        "n_count_valid": 10,
+        "count_correct": 0,
+        "count_accuracy": 0.0,
+        "count_mae": 5.8,
+        "n_present": 0,
+        "interval_hits": 0,
+        "interval_hit_rate": null,
+        "mean_tiou": null,
+        "false_null": 0,
+        "n_absent": 0,
+        "null_correct": 0,
+        "null_accuracy": null,
+        "balanced_score": null,
+        "median_generation_ms": 1933.725
+      },
+      "old": {
+        "n_questions": 10,
+        "n_valid": 10,
+        "valid_rate": 1.0,
+        "n_count": 10,
+        "n_count_valid": 10,
+        "count_correct": 0,
+        "count_accuracy": 0.0,
+        "count_mae": 5,
+        "n_present": 0,
+        "interval_hits": 0,
+        "interval_hit_rate": null,
+        "mean_tiou": null,
+        "false_null": 0,
+        "n_absent": 0,
+        "null_correct": 0,
+        "null_accuracy": null,
+        "balanced_score": null,
+        "median_generation_ms": 2092.675
+      },
+      "new": {
+        "n_questions": 10,
+        "n_valid": 10,
+        "valid_rate": 1.0,
+        "n_count": 10,
+        "n_count_valid": 10,
+        "count_correct": 1,
+        "count_accuracy": 0.1,
+        "count_mae": 2.6,
+        "n_present": 0,
+        "interval_hits": 0,
+        "interval_hit_rate": null,
+        "mean_tiou": null,
+        "false_null": 0,
+        "n_absent": 0,
+        "null_correct": 0,
+        "null_accuracy": null,
+        "balanced_score": null,
+        "median_generation_ms": 2097.535
+      }
+    },
+    "cfrep": {
+      "base": {
+        "n_questions": 36,
+        "n_valid": 12,
+        "valid_rate": 0.3333333333333333,
+        "n_count": 12,
+        "n_count_valid": 12,
+        "count_correct": 4,
+        "count_accuracy": 0.3333333333333333,
+        "count_mae": 0.8333333333333334,
+        "n_present": 12,
+        "interval_hits": 0,
+        "interval_hit_rate": 0.0,
+        "mean_tiou": 0.0,
+        "false_null": 0,
+        "n_absent": 12,
+        "null_correct": 0,
+        "null_accuracy": 0.0,
+        "balanced_score": 0.1111111111111111,
+        "median_generation_ms": 2268.8500000000004
+      },
+      "old": {
+        "n_questions": 36,
+        "n_valid": 36,
+        "valid_rate": 1.0,
+        "n_count": 12,
+        "n_count_valid": 12,
+        "count_correct": 6,
+        "count_accuracy": 0.5,
+        "count_mae": 0.6666666666666666,
+        "n_present": 12,
+        "interval_hits": 1,
+        "interval_hit_rate": 0.08333333333333333,
+        "mean_tiou": 0.1347185934510916,
+        "false_null": 8,
+        "n_absent": 12,
+        "null_correct": 12,
+        "null_accuracy": 1.0,
+        "balanced_score": 0.5277777777777778,
+        "median_generation_ms": 2113.355
+      },
+      "new": {
+        "n_questions": 36,
+        "n_valid": 35,
+        "valid_rate": 0.9722222222222222,
+        "n_count": 12,
+        "n_count_valid": 12,
+        "count_correct": 11,
+        "count_accuracy": 0.9166666666666666,
+        "count_mae": 0.08333333333333333,
+        "n_present": 12,
+        "interval_hits": 11,
+        "interval_hit_rate": 0.9166666666666666,
+        "mean_tiou": 0.7792329341362653,
+        "false_null": 0,
+        "n_absent": 12,
+        "null_correct": 12,
+        "null_accuracy": 1.0,
+        "balanced_score": 0.9444444444444444,
+        "median_generation_ms": 2187.105
+      }
+    },
+    "rehab": {
+      "base": {
+        "n_questions": 27,
+        "n_valid": 9,
+        "valid_rate": 0.3333333333333333,
+        "n_count": 9,
+        "n_count_valid": 9,
+        "count_correct": 5,
+        "count_accuracy": 0.5555555555555556,
+        "count_mae": 0.5555555555555556,
+        "n_present": 9,
+        "interval_hits": 0,
+        "interval_hit_rate": 0.0,
+        "mean_tiou": 0.0,
+        "false_null": 0,
+        "n_absent": 9,
+        "null_correct": 0,
+        "null_accuracy": 0.0,
+        "balanced_score": 0.1851851851851852,
+        "median_generation_ms": 2262.27
+      },
+      "old": {
+        "n_questions": 27,
+        "n_valid": 27,
+        "valid_rate": 1.0,
+        "n_count": 9,
+        "n_count_valid": 9,
+        "count_correct": 6,
+        "count_accuracy": 0.6666666666666666,
+        "count_mae": 0.3333333333333333,
+        "n_present": 9,
+        "interval_hits": 1,
+        "interval_hit_rate": 0.1111111111111111,
+        "mean_tiou": 0.18546948942507582,
+        "false_null": 3,
+        "n_absent": 9,
+        "null_correct": 9,
+        "null_accuracy": 1.0,
+        "balanced_score": 0.5925925925925926,
+        "median_generation_ms": 2184.41
+      },
+      "new": {
+        "n_questions": 27,
+        "n_valid": 24,
+        "valid_rate": 0.8888888888888888,
+        "n_count": 9,
+        "n_count_valid": 9,
+        "count_correct": 9,
+        "count_accuracy": 1.0,
+        "count_mae": 0,
+        "n_present": 9,
+        "interval_hits": 6,
+        "interval_hit_rate": 0.6666666666666666,
+        "mean_tiou": 0.6230751896449513,
+        "false_null": 0,
+        "n_absent": 9,
+        "null_correct": 9,
+        "null_accuracy": 1.0,
+        "balanced_score": 0.8888888888888888,
+        "median_generation_ms": 2209.62
+      }
+    },
+    "primary": {
+      "base": {
+        "n_questions": 63,
+        "n_valid": 21,
+        "valid_rate": 0.3333333333333333,
+        "n_count": 21,
+        "n_count_valid": 21,
+        "count_correct": 9,
+        "count_accuracy": 0.42857142857142855,
+        "count_mae": 0.7142857142857143,
+        "n_present": 21,
+        "interval_hits": 0,
+        "interval_hit_rate": 0.0,
+        "mean_tiou": 0.0,
+        "false_null": 0,
+        "n_absent": 21,
+        "null_correct": 0,
+        "null_accuracy": 0.0,
+        "balanced_score": 0.14285714285714285,
+        "median_generation_ms": 2265.19
+      },
+      "old": {
+        "n_questions": 63,
+        "n_valid": 63,
+        "valid_rate": 1.0,
+        "n_count": 21,
+        "n_count_valid": 21,
+        "count_correct": 12,
+        "count_accuracy": 0.5714285714285714,
+        "count_mae": 0.5238095238095238,
+        "n_present": 21,
+        "interval_hits": 2,
+        "interval_hit_rate": 0.09523809523809523,
+        "mean_tiou": 0.156468977439942,
+        "false_null": 11,
+        "n_absent": 21,
+        "null_correct": 21,
+        "null_accuracy": 1.0,
+        "balanced_score": 0.5555555555555556,
+        "median_generation_ms": 2140.36
+      },
+      "new": {
+        "n_questions": 63,
+        "n_valid": 59,
+        "valid_rate": 0.9365079365079365,
+        "n_count": 21,
+        "n_count_valid": 21,
+        "count_correct": 20,
+        "count_accuracy": 0.9523809523809523,
+        "count_mae": 0.047619047619047616,
+        "n_present": 21,
+        "interval_hits": 17,
+        "interval_hit_rate": 0.8095238095238095,
+        "mean_tiou": 0.7123081864971307,
+        "false_null": 0,
+        "n_absent": 21,
+        "null_correct": 21,
+        "null_accuracy": 1.0,
+        "balanced_score": 0.9206349206349206,
+        "median_generation_ms": 2203.24
+      }
+    }
+  },
+  "paired_changes": {
+    "count": {
+      "fixed": [
+        "PM_113_cam18_reps19-22:count",
+        "PM_126_cam18_reps3-5:count",
+        "PM_126_cam18_reps13-15:count",
+        "squat_side_m2_4reps:count",
+        "squat_side_w2_3reps:count",
+        "squat_side_w4_3reps:count",
+        "squat_diag_m4_4reps:count",
+        "squat_diag_w2_4reps:count",
+        "squat_front_w4_4reps:count"
+      ],
+      "regressed": [
+        "squat_diag_m2_3reps:count"
+      ],
+      "both_correct": [
+        "PM_113_cam18_reps1-2:count",
+        "PM_113_cam18_reps3-5:count",
+        "PM_113_cam18_reps12-13:count",
+        "PM_113_cam18_reps14-16:count",
+        "PM_126_cam18_reps1-2:count",
+        "PM_126_cam18_reps11-12:count",
+        "squat_side_m4_2reps:count",
+        "squat_diag_w4_2reps:count",
+        "squat_front_m2_3reps:count",
+        "squat_front_m4_2reps:count",
+        "squat_front_w2_2reps:count"
+      ],
+      "both_wrong": []
+    },
+    "interval": {
+      "fixed": [
+        "PM_113_cam18_reps1-2:rep-2",
+        "PM_113_cam18_reps12-13:rep-1",
+        "PM_113_cam18_reps14-16:rep-2",
+        "PM_126_cam18_reps3-5:rep-1",
+        "PM_126_cam18_reps11-12:rep-1",
+        "squat_side_m4_2reps:rep-2",
+        "squat_side_w2_3reps:rep-3",
+        "squat_side_w4_3reps:rep-2",
+        "squat_diag_m4_4reps:rep-3",
+        "squat_diag_w2_4reps:rep-2",
+        "squat_diag_w4_2reps:rep-1",
+        "squat_front_m2_3reps:rep-3",
+        "squat_front_m4_2reps:rep-2",
+        "squat_front_w2_2reps:rep-1",
+        "squat_front_w4_4reps:rep-1"
+      ],
+      "regressed": [],
+      "both_correct": [
+        "PM_126_cam18_reps1-2:rep-2",
+        "squat_diag_m2_3reps:rep-1"
+      ],
+      "both_wrong": [
+        "PM_113_cam18_reps3-5:rep-3",
+        "PM_113_cam18_reps19-22:rep-4",
+        "PM_126_cam18_reps13-15:rep-3",
+        "squat_side_m2_4reps:rep-4"
+      ]
+    },
+    "absent": {
+      "fixed": [],
+      "regressed": [],
+      "both_correct": [
+        "PM_113_cam18_reps1-2:rep-3",
+        "PM_113_cam18_reps3-5:rep-4",
+        "PM_113_cam18_reps12-13:rep-3",
+        "PM_113_cam18_reps14-16:rep-4",
+        "PM_113_cam18_reps19-22:rep-5",
+        "PM_126_cam18_reps1-2:rep-3",
+        "PM_126_cam18_reps3-5:rep-4",
+        "PM_126_cam18_reps11-12:rep-3",
+        "PM_126_cam18_reps13-15:rep-4",
+        "squat_side_m2_4reps:rep-5",
+        "squat_side_m4_2reps:rep-3",
+        "squat_side_w2_3reps:rep-4",
+        "squat_side_w4_3reps:rep-4",
+        "squat_diag_m2_3reps:rep-4",
+        "squat_diag_m4_4reps:rep-5",
+        "squat_diag_w2_4reps:rep-5",
+        "squat_diag_w4_2reps:rep-3",
+        "squat_front_m2_3reps:rep-4",
+        "squat_front_m4_2reps:rep-3",
+        "squat_front_w2_2reps:rep-3",
+        "squat_front_w4_4reps:rep-5"
+      ],
+      "both_wrong": []
+    }
+  },
+  "questions": [
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps1-2",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "PM_113_cam18_reps1-2:count",
+      "sampled_frame_indices": [
+        0,
+        8,
+        17,
+        25,
+        34,
+        42,
+        51,
+        59,
+        68,
+        76,
+        85,
+        94,
+        102,
+        111,
+        119,
+        128,
+        136,
+        145,
+        153,
+        162,
+        170,
+        179,
+        188,
+        196,
+        205,
+        213,
+        222,
+        230,
+        239,
+        247,
+        256,
+        265
+      ],
+      "frames_sha256": "e3c6aaa2ee71c02dd30cb09e2e3f13bfe6a8eda7dcf060d487c90ec01ef1bb61",
+      "prompt_sha256": "f09ed55f3cf651e0a018ad58864e4faeb3ee57d04cf98a1c06b8cb295be0ee39",
+      "duration_sec": 8.866666666666667,
+      "expected": {
+        "count": 2
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2597.3
+        },
+        "new": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 1668.29
+        },
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 1570.02
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps1-2",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "locate",
+      "target_rep": 2,
+      "question_id": "PM_113_cam18_reps1-2:rep-2",
+      "sampled_frame_indices": [
+        0,
+        8,
+        17,
+        25,
+        34,
+        42,
+        51,
+        59,
+        68,
+        76,
+        85,
+        94,
+        102,
+        111,
+        119,
+        128,
+        136,
+        145,
+        153,
+        162,
+        170,
+        179,
+        188,
+        196,
+        205,
+        213,
+        222,
+        230,
+        239,
+        247,
+        256,
+        265
+      ],
+      "frames_sha256": "e3c6aaa2ee71c02dd30cb09e2e3f13bfe6a8eda7dcf060d487c90ec01ef1bb61",
+      "prompt_sha256": "7e55c3cf6a4124367dffaa6fd41bdf02621d61f3b06daf9561aab5e071bd959b",
+      "duration_sec": 8.866666666666667,
+      "expected": {
+        "interval": [
+          3.8666666666666667,
+          8.866666666666667
+        ]
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": [4.33, 8.7]}",
+          "inference_ms": 2235.87
+        },
+        "base": {
+          "raw_text": "[0.7, 1.8]",
+          "inference_ms": 1824.6
+        },
+        "old": {
+          "raw_text": "{\"interval\": [0.7, 3.0]}",
+          "inference_ms": 2197.69
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps1-2",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "PM_113_cam18_reps1-2:rep-3",
+      "sampled_frame_indices": [
+        0,
+        8,
+        17,
+        25,
+        34,
+        42,
+        51,
+        59,
+        68,
+        76,
+        85,
+        94,
+        102,
+        111,
+        119,
+        128,
+        136,
+        145,
+        153,
+        162,
+        170,
+        179,
+        188,
+        196,
+        205,
+        213,
+        222,
+        230,
+        239,
+        247,
+        256,
+        265
+      ],
+      "frames_sha256": "e3c6aaa2ee71c02dd30cb09e2e3f13bfe6a8eda7dcf060d487c90ec01ef1bb61",
+      "prompt_sha256": "d6369f66ba4960063e2cfa3bff02a8d6e3dce3ba9f4160430bc9e1a642f4f42e",
+      "duration_sec": 8.866666666666667,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[0.7, 3.0]",
+          "inference_ms": 1830.38
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 1616.73
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 1624.56
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps3-5",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "PM_113_cam18_reps3-5:count",
+      "sampled_frame_indices": [
+        0,
+        14,
+        28,
+        42,
+        57,
+        71,
+        85,
+        100,
+        114,
+        128,
+        143,
+        157,
+        171,
+        186,
+        200,
+        214,
+        229,
+        243,
+        257,
+        272,
+        286,
+        300,
+        315,
+        329,
+        343,
+        358,
+        372,
+        386,
+        401,
+        415,
+        429,
+        444
+      ],
+      "frames_sha256": "f02e74fe8d34120993b9c71647c506ead69637772f33178e5d21c8444d256b45",
+      "prompt_sha256": "60afebd800fafcb0cef07c5b8dda99842114ad54ec18cce88e1b8ff4ebcb765e",
+      "duration_sec": 14.833333333333334,
+      "expected": {
+        "count": 3
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 1679.55
+        },
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 1583.03
+        },
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 1694.05
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps3-5",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "PM_113_cam18_reps3-5:rep-3",
+      "sampled_frame_indices": [
+        0,
+        14,
+        28,
+        42,
+        57,
+        71,
+        85,
+        100,
+        114,
+        128,
+        143,
+        157,
+        171,
+        186,
+        200,
+        214,
+        229,
+        243,
+        257,
+        272,
+        286,
+        300,
+        315,
+        329,
+        343,
+        358,
+        372,
+        386,
+        401,
+        415,
+        429,
+        444
+      ],
+      "frames_sha256": "f02e74fe8d34120993b9c71647c506ead69637772f33178e5d21c8444d256b45",
+      "prompt_sha256": "d7d6fa2b5d068952c042f9f140d84c28cb421a6ad40c0c0fa187803cc37a2691",
+      "duration_sec": 14.833333333333334,
+      "expected": {
+        "interval": [
+          9.666666666666666,
+          14.833333333333334
+        ]
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[1.0, 3.0]",
+          "inference_ms": 2193.41
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2172.09
+        },
+        "new": {
+          "raw_text": "{\"interval\": [9.7, 15.0]}",
+          "inference_ms": 2767.12
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps3-5",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "locate",
+      "target_rep": 4,
+      "question_id": "PM_113_cam18_reps3-5:rep-4",
+      "sampled_frame_indices": [
+        0,
+        14,
+        28,
+        42,
+        57,
+        71,
+        85,
+        100,
+        114,
+        128,
+        143,
+        157,
+        171,
+        186,
+        200,
+        214,
+        229,
+        243,
+        257,
+        272,
+        286,
+        300,
+        315,
+        329,
+        343,
+        358,
+        372,
+        386,
+        401,
+        415,
+        429,
+        444
+      ],
+      "frames_sha256": "f02e74fe8d34120993b9c71647c506ead69637772f33178e5d21c8444d256b45",
+      "prompt_sha256": "b85905aef83644a068699bdf1453fc7d14e91a159f1758fc7a8449fec36a63eb",
+      "duration_sec": 14.833333333333334,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 1946.38
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2011.87
+        },
+        "base": {
+          "raw_text": "[14.0, 15.0]",
+          "inference_ms": 2422.28
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps12-13",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "PM_113_cam18_reps12-13:count",
+      "sampled_frame_indices": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        72,
+        81,
+        90,
+        99,
+        108,
+        117,
+        126,
+        135,
+        144,
+        153,
+        162,
+        171,
+        180,
+        189,
+        198,
+        207,
+        216,
+        225,
+        234,
+        243,
+        252,
+        261,
+        270,
+        280
+      ],
+      "frames_sha256": "9f57cd654146973d73633a9393ed60bd40ed2031a95b8b344ab3a111bb864aac",
+      "prompt_sha256": "38e469953436daab81e63010918d54852fc05171ddfc60dac66054178861001b",
+      "duration_sec": 9.366666666666667,
+      "expected": {
+        "count": 2
+      },
+      "responses": {
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2031.79
+        },
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2057.24
+        },
+        "new": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2011.29
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps12-13",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "locate",
+      "target_rep": 1,
+      "question_id": "PM_113_cam18_reps12-13:rep-1",
+      "sampled_frame_indices": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        72,
+        81,
+        90,
+        99,
+        108,
+        117,
+        126,
+        135,
+        144,
+        153,
+        162,
+        171,
+        180,
+        189,
+        198,
+        207,
+        216,
+        225,
+        234,
+        243,
+        252,
+        261,
+        270,
+        280
+      ],
+      "frames_sha256": "9f57cd654146973d73633a9393ed60bd40ed2031a95b8b344ab3a111bb864aac",
+      "prompt_sha256": "29b4107af17042c6462ab63f5dabb00b968847a888a92c30ae82f62e0a68311d",
+      "duration_sec": 9.366666666666667,
+      "expected": {
+        "interval": [
+          0.0,
+          4.366666666666666
+        ]
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": [0.8, 2.5]}",
+          "inference_ms": 2687.85
+        },
+        "new": {
+          "raw_text": "{\"interval\": [0.0, 4.07]}",
+          "inference_ms": 3136.67
+        },
+        "base": {
+          "raw_text": "[0.8, 2.0]",
+          "inference_ms": 2247.01
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps12-13",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "PM_113_cam18_reps12-13:rep-3",
+      "sampled_frame_indices": [
+        0,
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        72,
+        81,
+        90,
+        99,
+        108,
+        117,
+        126,
+        135,
+        144,
+        153,
+        162,
+        171,
+        180,
+        189,
+        198,
+        207,
+        216,
+        225,
+        234,
+        243,
+        252,
+        261,
+        270,
+        280
+      ],
+      "frames_sha256": "9f57cd654146973d73633a9393ed60bd40ed2031a95b8b344ab3a111bb864aac",
+      "prompt_sha256": "1c13ef827fd2abd8c300de7227de3b0592826084ab09e92f4a15e2a86ff4c6e6",
+      "duration_sec": 9.366666666666667,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2004.51
+        },
+        "base": {
+          "raw_text": "[0.8, 2.5]",
+          "inference_ms": 2356.02
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2069.15
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps14-16",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "PM_113_cam18_reps14-16:count",
+      "sampled_frame_indices": [
+        0,
+        14,
+        28,
+        43,
+        57,
+        72,
+        86,
+        101,
+        115,
+        130,
+        144,
+        159,
+        173,
+        188,
+        202,
+        217,
+        231,
+        246,
+        260,
+        275,
+        289,
+        304,
+        318,
+        333,
+        347,
+        362,
+        376,
+        391,
+        405,
+        420,
+        434,
+        449
+      ],
+      "frames_sha256": "0062a8abbe442c38a1156a602ec534ab70f6a32cd96648757c480eca45f2146c",
+      "prompt_sha256": "e0dd3b6d5f52717ae198ce9602d6e8784e31f06e44d72d101b50179d8bf81ded",
+      "duration_sec": 15.0,
+      "expected": {
+        "count": 3
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2109.28
+        },
+        "new": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2187.77
+        },
+        "base": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2029.15
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps14-16",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "locate",
+      "target_rep": 2,
+      "question_id": "PM_113_cam18_reps14-16:rep-2",
+      "sampled_frame_indices": [
+        0,
+        14,
+        28,
+        43,
+        57,
+        72,
+        86,
+        101,
+        115,
+        130,
+        144,
+        159,
+        173,
+        188,
+        202,
+        217,
+        231,
+        246,
+        260,
+        275,
+        289,
+        304,
+        318,
+        333,
+        347,
+        362,
+        376,
+        391,
+        405,
+        420,
+        434,
+        449
+      ],
+      "frames_sha256": "0062a8abbe442c38a1156a602ec534ab70f6a32cd96648757c480eca45f2146c",
+      "prompt_sha256": "8bd3eba9e936415195385e9ccc8fab9670931c39e925a668c3d90653ecb855fb",
+      "duration_sec": 15.0,
+      "expected": {
+        "interval": [
+          5.0,
+          10.333333333333334
+        ]
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": [5.2, 10.07]}",
+          "inference_ms": 2961.71
+        },
+        "base": {
+          "raw_text": "[0.0, 1.0]",
+          "inference_ms": 2262.27
+        },
+        "old": {
+          "raw_text": "{\"interval\": [11.8, 14.7]}",
+          "inference_ms": 2868.66
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps14-16",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "locate",
+      "target_rep": 4,
+      "question_id": "PM_113_cam18_reps14-16:rep-4",
+      "sampled_frame_indices": [
+        0,
+        14,
+        28,
+        43,
+        57,
+        72,
+        86,
+        101,
+        115,
+        130,
+        144,
+        159,
+        173,
+        188,
+        202,
+        217,
+        231,
+        246,
+        260,
+        275,
+        289,
+        304,
+        318,
+        333,
+        347,
+        362,
+        376,
+        391,
+        405,
+        420,
+        434,
+        449
+      ],
+      "frames_sha256": "0062a8abbe442c38a1156a602ec534ab70f6a32cd96648757c480eca45f2146c",
+      "prompt_sha256": "fc892145d8eb7baa3c8126ce456384289cb4476f22cc8bbb9eba74c941a03bc6",
+      "duration_sec": 15.0,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[0.0, 0.0]",
+          "inference_ms": 2348.68
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2309.13
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2327.89
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps19-22",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "PM_113_cam18_reps19-22:count",
+      "sampled_frame_indices": [
+        0,
+        15,
+        30,
+        46,
+        61,
+        77,
+        92,
+        108,
+        123,
+        139,
+        154,
+        170,
+        185,
+        201,
+        216,
+        232,
+        247,
+        263,
+        278,
+        294,
+        309,
+        325,
+        340,
+        356,
+        371,
+        387,
+        402,
+        418,
+        433,
+        449,
+        464,
+        480
+      ],
+      "frames_sha256": "e63c3f5b1e67644b08a5f5f48035de22bfa123f965b19dc3b185f346778e1c20",
+      "prompt_sha256": "64ba0a29cd99c059be386bef79745589c265d06043e2ea08852221b8a153b968",
+      "duration_sec": 16.033333333333335,
+      "expected": {
+        "count": 4
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"count\": 4}",
+          "inference_ms": 2365.35
+        },
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2010.02
+        },
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2304.96
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps19-22",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "locate",
+      "target_rep": 4,
+      "question_id": "PM_113_cam18_reps19-22:rep-4",
+      "sampled_frame_indices": [
+        0,
+        15,
+        30,
+        46,
+        61,
+        77,
+        92,
+        108,
+        123,
+        139,
+        154,
+        170,
+        185,
+        201,
+        216,
+        232,
+        247,
+        263,
+        278,
+        294,
+        309,
+        325,
+        340,
+        356,
+        371,
+        387,
+        402,
+        418,
+        433,
+        449,
+        464,
+        480
+      ],
+      "frames_sha256": "e63c3f5b1e67644b08a5f5f48035de22bfa123f965b19dc3b185f346778e1c20",
+      "prompt_sha256": "49dfbbe2910564ca87b74865413e9879ddc2db0d76b2ec5fc8d260939bf9f82d",
+      "duration_sec": 16.033333333333335,
+      "expected": {
+        "interval": [
+          12.666666666666666,
+          16.033333333333335
+        ]
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[1.0, 2.0]",
+          "inference_ms": 2431.0
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2203.66
+        },
+        "new": {
+          "raw_text": "{\"interval\": [12.33, 16.17]}",
+          "inference_ms": 3378.18
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_113_cam18_reps19-22",
+      "subject": "rehab:8",
+      "recording": "rehab:PM_113",
+      "task": "locate",
+      "target_rep": 5,
+      "question_id": "PM_113_cam18_reps19-22:rep-5",
+      "sampled_frame_indices": [
+        0,
+        15,
+        30,
+        46,
+        61,
+        77,
+        92,
+        108,
+        123,
+        139,
+        154,
+        170,
+        185,
+        201,
+        216,
+        232,
+        247,
+        263,
+        278,
+        294,
+        309,
+        325,
+        340,
+        356,
+        371,
+        387,
+        402,
+        418,
+        433,
+        449,
+        464,
+        480
+      ],
+      "frames_sha256": "e63c3f5b1e67644b08a5f5f48035de22bfa123f965b19dc3b185f346778e1c20",
+      "prompt_sha256": "2b1d1db2a4162a7094665fa62cb0f997c279350ba7464e12e39d3af07ab4a23e",
+      "duration_sec": 16.033333333333335,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2109.62
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2082.63
+        },
+        "base": {
+          "raw_text": "[1.0, 2.0]",
+          "inference_ms": 2374.49
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps1-2",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "PM_126_cam18_reps1-2:count",
+      "sampled_frame_indices": [
+        0,
+        8,
+        17,
+        26,
+        34,
+        43,
+        52,
+        60,
+        69,
+        78,
+        87,
+        95,
+        104,
+        113,
+        121,
+        130,
+        139,
+        148,
+        156,
+        165,
+        174,
+        182,
+        191,
+        200,
+        209,
+        217,
+        226,
+        235,
+        243,
+        252,
+        261,
+        270
+      ],
+      "frames_sha256": "328c9dc9e459097f9a8aaa202c952127ed4ea43c3b194b7b302ec03900064624",
+      "prompt_sha256": "82516d35eb242651b59fe4214c96ffb0c631aad9a33235d0b13f79434952c192",
+      "duration_sec": 9.033333333333333,
+      "expected": {
+        "count": 2
+      },
+      "responses": {
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2007.46
+        },
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2096.03
+        },
+        "new": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2137.73
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps1-2",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "locate",
+      "target_rep": 2,
+      "question_id": "PM_126_cam18_reps1-2:rep-2",
+      "sampled_frame_indices": [
+        0,
+        8,
+        17,
+        26,
+        34,
+        43,
+        52,
+        60,
+        69,
+        78,
+        87,
+        95,
+        104,
+        113,
+        121,
+        130,
+        139,
+        148,
+        156,
+        165,
+        174,
+        182,
+        191,
+        200,
+        209,
+        217,
+        226,
+        235,
+        243,
+        252,
+        261,
+        270
+      ],
+      "frames_sha256": "328c9dc9e459097f9a8aaa202c952127ed4ea43c3b194b7b302ec03900064624",
+      "prompt_sha256": "2161d83eb98f44f01206b0c28ad735bc83fb8d498b76aee99e3d677e322a4524",
+      "duration_sec": 9.033333333333333,
+      "expected": {
+        "interval": [
+          4.666666666666667,
+          9.033333333333333
+        ]
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": [5.5, 8.0]}",
+          "inference_ms": 2806.5
+        },
+        "new": {
+          "raw_text": "{\"interval\": [4.67, 8.93]}",
+          "inference_ms": 3071.59
+        },
+        "base": {
+          "raw_text": "[0.7, 3.0]",
+          "inference_ms": 2448.56
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps1-2",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "PM_126_cam18_reps1-2:rep-3",
+      "sampled_frame_indices": [
+        0,
+        8,
+        17,
+        26,
+        34,
+        43,
+        52,
+        60,
+        69,
+        78,
+        87,
+        95,
+        104,
+        113,
+        121,
+        130,
+        139,
+        148,
+        156,
+        165,
+        174,
+        182,
+        191,
+        200,
+        209,
+        217,
+        226,
+        235,
+        243,
+        252,
+        261,
+        270
+      ],
+      "frames_sha256": "328c9dc9e459097f9a8aaa202c952127ed4ea43c3b194b7b302ec03900064624",
+      "prompt_sha256": "0d621aa2ac46e6e8ccd8d0ece20ce73cb62dbb177a3698f8db20d861ec4e8754",
+      "duration_sec": 9.033333333333333,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2097.43
+        },
+        "base": {
+          "raw_text": "[0.7, 3.0]",
+          "inference_ms": 2362.07
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2184.41
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps3-5",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "PM_126_cam18_reps3-5:count",
+      "sampled_frame_indices": [
+        0,
+        12,
+        25,
+        38,
+        51,
+        64,
+        77,
+        90,
+        103,
+        116,
+        129,
+        141,
+        154,
+        167,
+        180,
+        193,
+        206,
+        219,
+        232,
+        245,
+        258,
+        270,
+        283,
+        296,
+        309,
+        322,
+        335,
+        348,
+        361,
+        374,
+        387,
+        400
+      ],
+      "frames_sha256": "0da473fb60b77b573f25461c484062377120cc4b325ccc86fead2e2703e43845",
+      "prompt_sha256": "9ac58effe9e1a9bd6a9b7c08517137de6d5194afd451cc51b7b6e2c99e439e40",
+      "duration_sec": 13.366666666666667,
+      "expected": {
+        "count": 3
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2193.38
+        },
+        "new": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2227.46
+        },
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2043.43
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps3-5",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "locate",
+      "target_rep": 1,
+      "question_id": "PM_126_cam18_reps3-5:rep-1",
+      "sampled_frame_indices": [
+        0,
+        12,
+        25,
+        38,
+        51,
+        64,
+        77,
+        90,
+        103,
+        116,
+        129,
+        141,
+        154,
+        167,
+        180,
+        193,
+        206,
+        219,
+        232,
+        245,
+        258,
+        270,
+        283,
+        296,
+        309,
+        322,
+        335,
+        348,
+        361,
+        374,
+        387,
+        400
+      ],
+      "frames_sha256": "0da473fb60b77b573f25461c484062377120cc4b325ccc86fead2e2703e43845",
+      "prompt_sha256": "73c445c6786cb33a45797c8ebbdd25a3f911b0d0e95383d30cc53dc85e05a3a9",
+      "duration_sec": 13.366666666666667,
+      "expected": {
+        "interval": [
+          0.0,
+          4.033333333333333
+        ]
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": [0.0, 4.33]}",
+          "inference_ms": 3046.64
+        },
+        "base": {
+          "raw_text": "[0.0, 1.0]",
+          "inference_ms": 2457.87
+        },
+        "old": {
+          "raw_text": "{\"interval\": [0.0, 1.0]}",
+          "inference_ms": 2966.4
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps3-5",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "locate",
+      "target_rep": 4,
+      "question_id": "PM_126_cam18_reps3-5:rep-4",
+      "sampled_frame_indices": [
+        0,
+        12,
+        25,
+        38,
+        51,
+        64,
+        77,
+        90,
+        103,
+        116,
+        129,
+        141,
+        154,
+        167,
+        180,
+        193,
+        206,
+        219,
+        232,
+        245,
+        258,
+        270,
+        283,
+        296,
+        309,
+        322,
+        335,
+        348,
+        361,
+        374,
+        387,
+        400
+      ],
+      "frames_sha256": "0da473fb60b77b573f25461c484062377120cc4b325ccc86fead2e2703e43845",
+      "prompt_sha256": "22c7f40b8cd5bbdcc2ed5cbfd933e377744029aa300c144399a24eee12727989",
+      "duration_sec": 13.366666666666667,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[0.0, 1.0]",
+          "inference_ms": 2390.06
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2147.3
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2160.41
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps11-12",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "PM_126_cam18_reps11-12:count",
+      "sampled_frame_indices": [
+        0,
+        8,
+        16,
+        25,
+        33,
+        41,
+        50,
+        58,
+        67,
+        75,
+        83,
+        92,
+        100,
+        109,
+        117,
+        125,
+        134,
+        142,
+        150,
+        159,
+        167,
+        176,
+        184,
+        192,
+        201,
+        209,
+        218,
+        226,
+        234,
+        243,
+        251,
+        260
+      ],
+      "frames_sha256": "dfc4935731182e62eb8a45968520be5690b615e3b36d61b9663ea1bf31e202a7",
+      "prompt_sha256": "21091257e67e50cb1a19cd066f2069a3b792153cca34c5d94110a00e4f74e3ca",
+      "duration_sec": 8.7,
+      "expected": {
+        "count": 2
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2262.7
+        },
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2042.8
+        },
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2140.36
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps11-12",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "locate",
+      "target_rep": 1,
+      "question_id": "PM_126_cam18_reps11-12:rep-1",
+      "sampled_frame_indices": [
+        0,
+        8,
+        16,
+        25,
+        33,
+        41,
+        50,
+        58,
+        67,
+        75,
+        83,
+        92,
+        100,
+        109,
+        117,
+        125,
+        134,
+        142,
+        150,
+        159,
+        167,
+        176,
+        184,
+        192,
+        201,
+        209,
+        218,
+        226,
+        234,
+        243,
+        251,
+        260
+      ],
+      "frames_sha256": "dfc4935731182e62eb8a45968520be5690b615e3b36d61b9663ea1bf31e202a7",
+      "prompt_sha256": "a41fcb59807294e10147d82275b185329a4c2a68d252d1f1d4b275e9857a3a7b",
+      "duration_sec": 8.7,
+      "expected": {
+        "interval": [
+          0.0,
+          3.7
+        ]
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[0.7, 1.2]",
+          "inference_ms": 2366.67
+        },
+        "old": {
+          "raw_text": "{\"interval\": [0.7, 2.4]}",
+          "inference_ms": 2927.13
+        },
+        "new": {
+          "raw_text": "{\"interval\": [0.0, 3.77]}",
+          "inference_ms": 2974.0
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps11-12",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "PM_126_cam18_reps11-12:rep-3",
+      "sampled_frame_indices": [
+        0,
+        8,
+        16,
+        25,
+        33,
+        41,
+        50,
+        58,
+        67,
+        75,
+        83,
+        92,
+        100,
+        109,
+        117,
+        125,
+        134,
+        142,
+        150,
+        159,
+        167,
+        176,
+        184,
+        192,
+        201,
+        209,
+        218,
+        226,
+        234,
+        243,
+        251,
+        260
+      ],
+      "frames_sha256": "dfc4935731182e62eb8a45968520be5690b615e3b36d61b9663ea1bf31e202a7",
+      "prompt_sha256": "79808c19b72548f026b7d1306b4c3b6df4d6127c4a33c20dc0fc0e6db61d814a",
+      "duration_sec": 8.7,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2196.83
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2209.62
+        },
+        "base": {
+          "raw_text": "[0.0, 0.0]",
+          "inference_ms": 2466.84
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps13-15",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "PM_126_cam18_reps13-15:count",
+      "sampled_frame_indices": [
+        0,
+        13,
+        27,
+        41,
+        55,
+        69,
+        83,
+        97,
+        110,
+        124,
+        138,
+        152,
+        166,
+        180,
+        194,
+        208,
+        221,
+        235,
+        249,
+        263,
+        277,
+        291,
+        305,
+        319,
+        332,
+        346,
+        360,
+        374,
+        388,
+        402,
+        416,
+        430
+      ],
+      "frames_sha256": "6770dd5e6e94a18088833d244edde669d38ab212646880b61b5fc1cb1ab67aa3",
+      "prompt_sha256": "f35f63b1bf73d703cba2ad41ebd3c8610bfc06a783ceb637f35646caa47137b2",
+      "duration_sec": 14.366666666666667,
+      "expected": {
+        "count": 3
+      },
+      "responses": {
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2115.18
+        },
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2263.11
+        },
+        "new": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2203.24
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps13-15",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "PM_126_cam18_reps13-15:rep-3",
+      "sampled_frame_indices": [
+        0,
+        13,
+        27,
+        41,
+        55,
+        69,
+        83,
+        97,
+        110,
+        124,
+        138,
+        152,
+        166,
+        180,
+        194,
+        208,
+        221,
+        235,
+        249,
+        263,
+        277,
+        291,
+        305,
+        319,
+        332,
+        346,
+        360,
+        374,
+        388,
+        402,
+        416,
+        430
+      ],
+      "frames_sha256": "6770dd5e6e94a18088833d244edde669d38ab212646880b61b5fc1cb1ab67aa3",
+      "prompt_sha256": "7a0af593fed9bab40a9609a1bf88fb4287974a80fbbefad0049c0816da14c288",
+      "duration_sec": 14.366666666666667,
+      "expected": {
+        "interval": [
+          10.333333333333334,
+          14.366666666666667
+        ]
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2149.58
+        },
+        "new": {
+          "raw_text": "{\"interval\": [10.0, 14.4]}",
+          "inference_ms": 3084.59
+        },
+        "base": {
+          "raw_text": "[1.0, 2.0]",
+          "inference_ms": 2367.51
+        }
+      }
+    },
+    {
+      "dataset": "rehab",
+      "video_id": "PM_126_cam18_reps13-15",
+      "subject": "rehab:7",
+      "recording": "rehab:PM_126",
+      "task": "locate",
+      "target_rep": 4,
+      "question_id": "PM_126_cam18_reps13-15:rep-4",
+      "sampled_frame_indices": [
+        0,
+        13,
+        27,
+        41,
+        55,
+        69,
+        83,
+        97,
+        110,
+        124,
+        138,
+        152,
+        166,
+        180,
+        194,
+        208,
+        221,
+        235,
+        249,
+        263,
+        277,
+        291,
+        305,
+        319,
+        332,
+        346,
+        360,
+        374,
+        388,
+        402,
+        416,
+        430
+      ],
+      "frames_sha256": "6770dd5e6e94a18088833d244edde669d38ab212646880b61b5fc1cb1ab67aa3",
+      "prompt_sha256": "9a7be7c01d1da33e057a0d9645d829d01a5c31f5e59e069b4775203491681669",
+      "duration_sec": 14.366666666666667,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2196.81
+        },
+        "base": {
+          "raw_text": "[0.0, 0.0]",
+          "inference_ms": 2458.23
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2102.48
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_m2_4reps",
+      "subject": "cfrep:m2",
+      "recording": "cfrep:squat_side_m2_9_3",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_side_m2_4reps:count",
+      "sampled_frame_indices": [
+        0,
+        6,
+        13,
+        20,
+        26,
+        33,
+        40,
+        46,
+        53,
+        60,
+        67,
+        73,
+        80,
+        87,
+        93,
+        100,
+        107,
+        114,
+        120,
+        127,
+        134,
+        140,
+        147,
+        154,
+        161,
+        167,
+        174,
+        181,
+        187,
+        194,
+        201,
+        208
+      ],
+      "frames_sha256": "29fc076004cd7549afebf6375a508945cbca517cdf6b5be7addee7057883e504",
+      "prompt_sha256": "43f43411e2d64b657cec281425885c35bb87f245d3d69da933260b1c4b544cca",
+      "duration_sec": 6.966666666666667,
+      "expected": {
+        "count": 4
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2193.64
+        },
+        "new": {
+          "raw_text": "{\"count\": 4}",
+          "inference_ms": 2177.3
+        },
+        "base": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2032.07
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_m2_4reps",
+      "subject": "cfrep:m2",
+      "recording": "cfrep:squat_side_m2_9_3",
+      "task": "locate",
+      "target_rep": 4,
+      "question_id": "squat_side_m2_4reps:rep-4",
+      "sampled_frame_indices": [
+        0,
+        6,
+        13,
+        20,
+        26,
+        33,
+        40,
+        46,
+        53,
+        60,
+        67,
+        73,
+        80,
+        87,
+        93,
+        100,
+        107,
+        114,
+        120,
+        127,
+        134,
+        140,
+        147,
+        154,
+        161,
+        167,
+        174,
+        181,
+        187,
+        194,
+        201,
+        208
+      ],
+      "frames_sha256": "29fc076004cd7549afebf6375a508945cbca517cdf6b5be7addee7057883e504",
+      "prompt_sha256": "b8797c893676b8f1b411733b9cc81ef57648e305b708503cf86331a207b72d66",
+      "duration_sec": 6.966666666666667,
+      "expected": {
+        "interval": [
+          5.066666666666666,
+          6.666666666666667
+        ]
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": [5.2, 7.0]}",
+          "inference_ms": 2897.13
+        },
+        "base": {
+          "raw_text": "[0.0, 7.0]",
+          "inference_ms": 2384.5
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2109.88
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_m2_4reps",
+      "subject": "cfrep:m2",
+      "recording": "cfrep:squat_side_m2_9_3",
+      "task": "locate",
+      "target_rep": 5,
+      "question_id": "squat_side_m2_4reps:rep-5",
+      "sampled_frame_indices": [
+        0,
+        6,
+        13,
+        20,
+        26,
+        33,
+        40,
+        46,
+        53,
+        60,
+        67,
+        73,
+        80,
+        87,
+        93,
+        100,
+        107,
+        114,
+        120,
+        127,
+        134,
+        140,
+        147,
+        154,
+        161,
+        167,
+        174,
+        181,
+        187,
+        194,
+        201,
+        208
+      ],
+      "frames_sha256": "29fc076004cd7549afebf6375a508945cbca517cdf6b5be7addee7057883e504",
+      "prompt_sha256": "4ec9b69bc45557dec46a1745fd9cad17f63ff754717bb24cbfcd16503cebb647",
+      "duration_sec": 6.966666666666667,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[5.0, 6.8]",
+          "inference_ms": 2492.02
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2177.48
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2177.3
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_m4_2reps",
+      "subject": "cfrep:m4",
+      "recording": "cfrep:squat_side_m4_11_1",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_side_m4_2reps:count",
+      "sampled_frame_indices": [
+        0,
+        3,
+        7,
+        11,
+        14,
+        18,
+        22,
+        25,
+        29,
+        33,
+        37,
+        40,
+        44,
+        48,
+        51,
+        55,
+        59,
+        63,
+        66,
+        70,
+        74,
+        77,
+        81,
+        85,
+        89,
+        92,
+        96,
+        100,
+        103,
+        107,
+        111,
+        115
+      ],
+      "frames_sha256": "87a8a3d8da88adb14ff01d13496d71535ccda19dcd7870c2e48603a77a84b197",
+      "prompt_sha256": "a706d95f9d6dee381c4d5d3fcf87c1edc0c4c2c31ada474c467e5f8a24bec433",
+      "duration_sec": 3.8666666666666667,
+      "expected": {
+        "count": 2
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2170.02
+        },
+        "base": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2048.76
+        },
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2224.0
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_m4_2reps",
+      "subject": "cfrep:m4",
+      "recording": "cfrep:squat_side_m4_11_1",
+      "task": "locate",
+      "target_rep": 2,
+      "question_id": "squat_side_m4_2reps:rep-2",
+      "sampled_frame_indices": [
+        0,
+        3,
+        7,
+        11,
+        14,
+        18,
+        22,
+        25,
+        29,
+        33,
+        37,
+        40,
+        44,
+        48,
+        51,
+        55,
+        59,
+        63,
+        66,
+        70,
+        74,
+        77,
+        81,
+        85,
+        89,
+        92,
+        96,
+        100,
+        103,
+        107,
+        111,
+        115
+      ],
+      "frames_sha256": "87a8a3d8da88adb14ff01d13496d71535ccda19dcd7870c2e48603a77a84b197",
+      "prompt_sha256": "5985de09e3e48c6f92d6f6f17e527fe85840f78bb4343f4dbe18e0fe0cd538bb",
+      "duration_sec": 3.8666666666666667,
+      "expected": {
+        "interval": [
+          1.9333333333333333,
+          3.566666666666667
+        ]
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[0.5, 0.8]",
+          "inference_ms": 2384.77
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2169.63
+        },
+        "new": {
+          "raw_text": "{\"interval\": [2.17, 3.53]}",
+          "inference_ms": 3019.53
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_m4_2reps",
+      "subject": "cfrep:m4",
+      "recording": "cfrep:squat_side_m4_11_1",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "squat_side_m4_2reps:rep-3",
+      "sampled_frame_indices": [
+        0,
+        3,
+        7,
+        11,
+        14,
+        18,
+        22,
+        25,
+        29,
+        33,
+        37,
+        40,
+        44,
+        48,
+        51,
+        55,
+        59,
+        63,
+        66,
+        70,
+        74,
+        77,
+        81,
+        85,
+        89,
+        92,
+        96,
+        100,
+        103,
+        107,
+        111,
+        115
+      ],
+      "frames_sha256": "87a8a3d8da88adb14ff01d13496d71535ccda19dcd7870c2e48603a77a84b197",
+      "prompt_sha256": "d2b193d1344c3c5adc14985ccf6fb36e35bb9fdd212cf9b1b8b52fd0049669cb",
+      "duration_sec": 3.8666666666666667,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2108.47
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 1976.28
+        },
+        "base": {
+          "raw_text": "[0.5, 0.8]",
+          "inference_ms": 2272.51
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_w2_3reps",
+      "subject": "cfrep:w2",
+      "recording": "cfrep:squat_side_w2_12_0",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_side_w2_3reps:count",
+      "sampled_frame_indices": [
+        0,
+        4,
+        9,
+        14,
+        18,
+        23,
+        28,
+        33,
+        37,
+        42,
+        47,
+        52,
+        56,
+        61,
+        66,
+        71,
+        75,
+        80,
+        85,
+        90,
+        94,
+        99,
+        104,
+        109,
+        113,
+        118,
+        123,
+        128,
+        132,
+        137,
+        142,
+        147
+      ],
+      "frames_sha256": "d43a2abdfc7645c39dfc24b57baaea0c62a96e8614827396a2a926555f941e99",
+      "prompt_sha256": "c185318d4317007a795dddf2d3c482f18299f08f7b7a5c6c3b7b5d371f747255",
+      "duration_sec": 4.933333333333334,
+      "expected": {
+        "count": 3
+      },
+      "responses": {
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 1995.93
+        },
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2047.47
+        },
+        "new": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2116.15
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_w2_3reps",
+      "subject": "cfrep:w2",
+      "recording": "cfrep:squat_side_w2_12_0",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "squat_side_w2_3reps:rep-3",
+      "sampled_frame_indices": [
+        0,
+        4,
+        9,
+        14,
+        18,
+        23,
+        28,
+        33,
+        37,
+        42,
+        47,
+        52,
+        56,
+        61,
+        66,
+        71,
+        75,
+        80,
+        85,
+        90,
+        94,
+        99,
+        104,
+        109,
+        113,
+        118,
+        123,
+        128,
+        132,
+        137,
+        142,
+        147
+      ],
+      "frames_sha256": "d43a2abdfc7645c39dfc24b57baaea0c62a96e8614827396a2a926555f941e99",
+      "prompt_sha256": "abeaa7548100e4f17b1972a859f3ec4656946e6390050c0f6ece07763703a018",
+      "duration_sec": 4.933333333333334,
+      "expected": {
+        "interval": [
+          3.1666666666666665,
+          4.633333333333334
+        ]
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2034.84
+        },
+        "new": {
+          "raw_text": "{\"interval\": [3.2, 4.9]}",
+          "inference_ms": 2643.19
+        },
+        "base": {
+          "raw_text": "[0.7, 1.6]",
+          "inference_ms": 2289.64
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_w2_3reps",
+      "subject": "cfrep:w2",
+      "recording": "cfrep:squat_side_w2_12_0",
+      "task": "locate",
+      "target_rep": 4,
+      "question_id": "squat_side_w2_3reps:rep-4",
+      "sampled_frame_indices": [
+        0,
+        4,
+        9,
+        14,
+        18,
+        23,
+        28,
+        33,
+        37,
+        42,
+        47,
+        52,
+        56,
+        61,
+        66,
+        71,
+        75,
+        80,
+        85,
+        90,
+        94,
+        99,
+        104,
+        109,
+        113,
+        118,
+        123,
+        128,
+        132,
+        137,
+        142,
+        147
+      ],
+      "frames_sha256": "d43a2abdfc7645c39dfc24b57baaea0c62a96e8614827396a2a926555f941e99",
+      "prompt_sha256": "d973d39a40c1c0eb6e2e406e7a088b13fec5e359f0a4def31fb066755a7921df",
+      "duration_sec": 4.933333333333334,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2028.78
+        },
+        "base": {
+          "raw_text": "[0.7, 1.6]",
+          "inference_ms": 2255.98
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2062.87
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_w4_3reps",
+      "subject": "cfrep:w4",
+      "recording": "cfrep:squat_side_w4_7_6",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_side_w4_3reps:count",
+      "sampled_frame_indices": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155
+      ],
+      "frames_sha256": "3e39355f22ad6f0de711c0b51de5c4bb2609feb15551e09ba0e7017e7502dbb8",
+      "prompt_sha256": "ac00703525b7ae3ce50f3ff2608121fd928e5592d55ababdef522edb9021375a",
+      "duration_sec": 5.2,
+      "expected": {
+        "count": 3
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2029.67
+        },
+        "new": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2048.52
+        },
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 1985.83
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_w4_3reps",
+      "subject": "cfrep:w4",
+      "recording": "cfrep:squat_side_w4_7_6",
+      "task": "locate",
+      "target_rep": 2,
+      "question_id": "squat_side_w4_3reps:rep-2",
+      "sampled_frame_indices": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155
+      ],
+      "frames_sha256": "3e39355f22ad6f0de711c0b51de5c4bb2609feb15551e09ba0e7017e7502dbb8",
+      "prompt_sha256": "9c705c5f690658704746bc2fe5b5e4514bc3dbd41356be0a417969e45722f5db",
+      "duration_sec": 5.2,
+      "expected": {
+        "interval": [
+          1.7333333333333334,
+          3.4
+        ]
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": [1.77, 3.43]}",
+          "inference_ms": 2882.7
+        },
+        "base": {
+          "raw_text": "[0.8, 1.4]",
+          "inference_ms": 2280.88
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2093.78
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_side_w4_3reps",
+      "subject": "cfrep:w4",
+      "recording": "cfrep:squat_side_w4_7_6",
+      "task": "locate",
+      "target_rep": 4,
+      "question_id": "squat_side_w4_3reps:rep-4",
+      "sampled_frame_indices": [
+        0,
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155
+      ],
+      "frames_sha256": "3e39355f22ad6f0de711c0b51de5c4bb2609feb15551e09ba0e7017e7502dbb8",
+      "prompt_sha256": "e6a3c6099a514084956c38553c10d29354cc93b3393504f05baf2b25e4e51e16",
+      "duration_sec": 5.2,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[0.8, 1.4]",
+          "inference_ms": 2390.8
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2032.93
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 1984.64
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_m2_3reps",
+      "subject": "cfrep:m2",
+      "recording": "cfrep:squat_diag_m2_8_6",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_diag_m2_3reps:count",
+      "sampled_frame_indices": [
+        0,
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129,
+        134,
+        139,
+        144,
+        149,
+        154
+      ],
+      "frames_sha256": "7272073405f7fb4ac5e8f9bbc0666071dc5add0eb8b831a792b30e530c254180",
+      "prompt_sha256": "bc67eaf7665ed9e8b7c2f7b22efceae7d9786376a3661fd66c42d606089699d9",
+      "duration_sec": 5.166666666666667,
+      "expected": {
+        "count": 3
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"count\": 4}",
+          "inference_ms": 2273.75
+        },
+        "base": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2074.9
+        },
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2094.58
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_m2_3reps",
+      "subject": "cfrep:m2",
+      "recording": "cfrep:squat_diag_m2_8_6",
+      "task": "locate",
+      "target_rep": 1,
+      "question_id": "squat_diag_m2_3reps:rep-1",
+      "sampled_frame_indices": [
+        0,
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129,
+        134,
+        139,
+        144,
+        149,
+        154
+      ],
+      "frames_sha256": "7272073405f7fb4ac5e8f9bbc0666071dc5add0eb8b831a792b30e530c254180",
+      "prompt_sha256": "010bbf554bd33e15ac5327bc4b4c0785fb2084cd4e741d28d86b55d28a26f093",
+      "duration_sec": 5.166666666666667,
+      "expected": {
+        "interval": [
+          0.26666666666666666,
+          1.7666666666666666
+        ]
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[0.4, 0.7]",
+          "inference_ms": 2265.19
+        },
+        "old": {
+          "raw_text": "{\"interval\": [0.4, 1.4]}",
+          "inference_ms": 2793.46
+        },
+        "new": {
+          "raw_text": "{\"interval\": [0.0, 1.7]}",
+          "inference_ms": 2699.33
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_m2_3reps",
+      "subject": "cfrep:m2",
+      "recording": "cfrep:squat_diag_m2_8_6",
+      "task": "locate",
+      "target_rep": 4,
+      "question_id": "squat_diag_m2_3reps:rep-4",
+      "sampled_frame_indices": [
+        0,
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        69,
+        74,
+        79,
+        84,
+        89,
+        94,
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129,
+        134,
+        139,
+        144,
+        149,
+        154
+      ],
+      "frames_sha256": "7272073405f7fb4ac5e8f9bbc0666071dc5add0eb8b831a792b30e530c254180",
+      "prompt_sha256": "cdc9ab4b3e7edbd878b2c7aaddbc2934e7e33807e74ab04e124c91e2baf6fea6",
+      "duration_sec": 5.166666666666667,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2023.4
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2047.25
+        },
+        "base": {
+          "raw_text": "[0.7, 1.4]",
+          "inference_ms": 2286.08
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_m4_4reps",
+      "subject": "cfrep:m4",
+      "recording": "cfrep:squat_diag_m4_5_7",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_diag_m4_4reps:count",
+      "sampled_frame_indices": [
+        0,
+        7,
+        15,
+        22,
+        30,
+        37,
+        45,
+        52,
+        60,
+        67,
+        75,
+        83,
+        90,
+        98,
+        105,
+        113,
+        120,
+        128,
+        135,
+        143,
+        150,
+        158,
+        166,
+        173,
+        181,
+        188,
+        196,
+        203,
+        211,
+        218,
+        226,
+        234
+      ],
+      "frames_sha256": "6b982310512abdd487413e2343938a3bdcd77a4a63f60ed2a9dccfa179fcc42d",
+      "prompt_sha256": "5b1d952be340319bf4c65359cac06df3062afd3bcfdd6f1002a7f17da1335cb4",
+      "duration_sec": 7.833333333333333,
+      "expected": {
+        "count": 4
+      },
+      "responses": {
+        "base": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 1914.17
+        },
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2001.01
+        },
+        "new": {
+          "raw_text": "{\"count\": 4}",
+          "inference_ms": 2203.38
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_m4_4reps",
+      "subject": "cfrep:m4",
+      "recording": "cfrep:squat_diag_m4_5_7",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "squat_diag_m4_4reps:rep-3",
+      "sampled_frame_indices": [
+        0,
+        7,
+        15,
+        22,
+        30,
+        37,
+        45,
+        52,
+        60,
+        67,
+        75,
+        83,
+        90,
+        98,
+        105,
+        113,
+        120,
+        128,
+        135,
+        143,
+        150,
+        158,
+        166,
+        173,
+        181,
+        188,
+        196,
+        203,
+        211,
+        218,
+        226,
+        234
+      ],
+      "frames_sha256": "6b982310512abdd487413e2343938a3bdcd77a4a63f60ed2a9dccfa179fcc42d",
+      "prompt_sha256": "7f73130979a44da18444134413ed5813e939a0d3dde3ad0c4c5776065720dcf2",
+      "duration_sec": 7.833333333333333,
+      "expected": {
+        "interval": [
+          2.9,
+          4.733333333333333
+        ]
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2078.02
+        },
+        "new": {
+          "raw_text": "{\"interval\": [3.0, 4.53]}",
+          "inference_ms": 3102.62
+        },
+        "base": {
+          "raw_text": "[0.0, 0.0]",
+          "inference_ms": 2620.26
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_m4_4reps",
+      "subject": "cfrep:m4",
+      "recording": "cfrep:squat_diag_m4_5_7",
+      "task": "locate",
+      "target_rep": 5,
+      "question_id": "squat_diag_m4_4reps:rep-5",
+      "sampled_frame_indices": [
+        0,
+        7,
+        15,
+        22,
+        30,
+        37,
+        45,
+        52,
+        60,
+        67,
+        75,
+        83,
+        90,
+        98,
+        105,
+        113,
+        120,
+        128,
+        135,
+        143,
+        150,
+        158,
+        166,
+        173,
+        181,
+        188,
+        196,
+        203,
+        211,
+        218,
+        226,
+        234
+      ],
+      "frames_sha256": "6b982310512abdd487413e2343938a3bdcd77a4a63f60ed2a9dccfa179fcc42d",
+      "prompt_sha256": "a1c285211b5e402c66e070fdce27dcbae93dd903684520a8100c0a0239929fe8",
+      "duration_sec": 7.833333333333333,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2234.64
+        },
+        "base": {
+          "raw_text": "[0.0, 0.0]",
+          "inference_ms": 2417.55
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2127.02
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_w2_4reps",
+      "subject": "cfrep:w2",
+      "recording": "cfrep:squat_diag_w2_5_7",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_diag_w2_4reps:count",
+      "sampled_frame_indices": [
+        0,
+        6,
+        12,
+        19,
+        25,
+        32,
+        38,
+        44,
+        51,
+        57,
+        64,
+        70,
+        77,
+        83,
+        89,
+        96,
+        102,
+        109,
+        115,
+        121,
+        128,
+        134,
+        141,
+        147,
+        154,
+        160,
+        166,
+        173,
+        179,
+        186,
+        192,
+        199
+      ],
+      "frames_sha256": "b250e97df00ac921711d2665d0d64c528e0faabd9ed6a282b0c88435c8e27f4d",
+      "prompt_sha256": "731676d925f1cd7ad38e565289786b264e72dd86491c1c1821b1deec4ead254a",
+      "duration_sec": 6.666666666666667,
+      "expected": {
+        "count": 4
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2337.16
+        },
+        "new": {
+          "raw_text": "{\"count\": 4}",
+          "inference_ms": 2233.9
+        },
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2109.92
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_w2_4reps",
+      "subject": "cfrep:w2",
+      "recording": "cfrep:squat_diag_w2_5_7",
+      "task": "locate",
+      "target_rep": 2,
+      "question_id": "squat_diag_w2_4reps:rep-2",
+      "sampled_frame_indices": [
+        0,
+        6,
+        12,
+        19,
+        25,
+        32,
+        38,
+        44,
+        51,
+        57,
+        64,
+        70,
+        77,
+        83,
+        89,
+        96,
+        102,
+        109,
+        115,
+        121,
+        128,
+        134,
+        141,
+        147,
+        154,
+        160,
+        166,
+        173,
+        179,
+        186,
+        192,
+        199
+      ],
+      "frames_sha256": "b250e97df00ac921711d2665d0d64c528e0faabd9ed6a282b0c88435c8e27f4d",
+      "prompt_sha256": "4e9a42610d7e3047cbb62e4d49136bcccca282030ca2805c47daf17863724678",
+      "duration_sec": 6.666666666666667,
+      "expected": {
+        "interval": [
+          2.033333333333333,
+          3.533333333333333
+        ]
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": [2.0, 3.6]}",
+          "inference_ms": 2938.57
+        },
+        "base": {
+          "raw_text": "[0.9, 1.8]",
+          "inference_ms": 2614.24
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2258.31
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_w2_4reps",
+      "subject": "cfrep:w2",
+      "recording": "cfrep:squat_diag_w2_5_7",
+      "task": "locate",
+      "target_rep": 5,
+      "question_id": "squat_diag_w2_4reps:rep-5",
+      "sampled_frame_indices": [
+        0,
+        6,
+        12,
+        19,
+        25,
+        32,
+        38,
+        44,
+        51,
+        57,
+        64,
+        70,
+        77,
+        83,
+        89,
+        96,
+        102,
+        109,
+        115,
+        121,
+        128,
+        134,
+        141,
+        147,
+        154,
+        160,
+        166,
+        173,
+        179,
+        186,
+        192,
+        199
+      ],
+      "frames_sha256": "b250e97df00ac921711d2665d0d64c528e0faabd9ed6a282b0c88435c8e27f4d",
+      "prompt_sha256": "1a47b3f64c4241cb7689bec766a5ee80da642f4038fee7c3fa197cf44a3b2d6d",
+      "duration_sec": 6.666666666666667,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[4.4, 5.2]",
+          "inference_ms": 2589.11
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2320.99
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2141.2
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_w4_2reps",
+      "subject": "cfrep:w4",
+      "recording": "cfrep:squat_diag_w4_10_3",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_diag_w4_2reps:count",
+      "sampled_frame_indices": [
+        0,
+        3,
+        6,
+        10,
+        13,
+        17,
+        20,
+        24,
+        27,
+        31,
+        34,
+        38,
+        41,
+        45,
+        48,
+        52,
+        55,
+        59,
+        62,
+        66,
+        69,
+        73,
+        76,
+        80,
+        83,
+        87,
+        90,
+        94,
+        97,
+        101,
+        104,
+        108
+      ],
+      "frames_sha256": "504e6d711341947534dd7c87ccb553d57239baa198c1306535093a1248d698ec",
+      "prompt_sha256": "b631ec4e2379df14ba501fb7b6df0fa4546727bba9c4c48f83a665c965c3e62a",
+      "duration_sec": 3.6333333333333333,
+      "expected": {
+        "count": 2
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2305.92
+        },
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2033.81
+        },
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2248.23
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_w4_2reps",
+      "subject": "cfrep:w4",
+      "recording": "cfrep:squat_diag_w4_10_3",
+      "task": "locate",
+      "target_rep": 1,
+      "question_id": "squat_diag_w4_2reps:rep-1",
+      "sampled_frame_indices": [
+        0,
+        3,
+        6,
+        10,
+        13,
+        17,
+        20,
+        24,
+        27,
+        31,
+        34,
+        38,
+        41,
+        45,
+        48,
+        52,
+        55,
+        59,
+        62,
+        66,
+        69,
+        73,
+        76,
+        80,
+        83,
+        87,
+        90,
+        94,
+        97,
+        101,
+        104,
+        108
+      ],
+      "frames_sha256": "504e6d711341947534dd7c87ccb553d57239baa198c1306535093a1248d698ec",
+      "prompt_sha256": "437fc8a4af67c9c1dffc8b3f5021107175c2bb26448c170ab8352a17fa74afbd",
+      "duration_sec": 3.6333333333333333,
+      "expected": {
+        "interval": [
+          0.2,
+          1.8333333333333333
+        ]
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[0.5, 1.4]",
+          "inference_ms": 2456.36
+        },
+        "old": {
+          "raw_text": "{\"interval\": [0.0, 0.7]}",
+          "inference_ms": 3022.57
+        },
+        "new": {
+          "raw_text": "{\"interval\": [0.0, 1.67]}",
+          "inference_ms": 3064.44
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_diag_w4_2reps",
+      "subject": "cfrep:w4",
+      "recording": "cfrep:squat_diag_w4_10_3",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "squat_diag_w4_2reps:rep-3",
+      "sampled_frame_indices": [
+        0,
+        3,
+        6,
+        10,
+        13,
+        17,
+        20,
+        24,
+        27,
+        31,
+        34,
+        38,
+        41,
+        45,
+        48,
+        52,
+        55,
+        59,
+        62,
+        66,
+        69,
+        73,
+        76,
+        80,
+        83,
+        87,
+        90,
+        94,
+        97,
+        101,
+        104,
+        108
+      ],
+      "frames_sha256": "504e6d711341947534dd7c87ccb553d57239baa198c1306535093a1248d698ec",
+      "prompt_sha256": "e56bfe2ff5d48628d08b27633dbac4912a0527632c559394a3192cf107ab20f9",
+      "duration_sec": 3.6333333333333333,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2206.47
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2196.91
+        },
+        "base": {
+          "raw_text": "[0.5, 1.2]",
+          "inference_ms": 2226.55
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_m2_3reps",
+      "subject": "cfrep:m2",
+      "recording": "cfrep:squat_front_m2_13_0",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_front_m2_3reps:count",
+      "sampled_frame_indices": [
+        0,
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        69,
+        74,
+        78,
+        83,
+        88,
+        93,
+        98,
+        103,
+        108,
+        113,
+        118,
+        123,
+        128,
+        133,
+        138,
+        143,
+        148,
+        153
+      ],
+      "frames_sha256": "072fd64301dc133efa57882485c511ba36cddb5e8e7720de9f114ffb920834ee",
+      "prompt_sha256": "52778dae31f166794c278e955736045833ad3147c113ab543a017ec26b994094",
+      "duration_sec": 5.133333333333334,
+      "expected": {
+        "count": 3
+      },
+      "responses": {
+        "base": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 1910.74
+        },
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2116.83
+        },
+        "new": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2015.45
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_m2_3reps",
+      "subject": "cfrep:m2",
+      "recording": "cfrep:squat_front_m2_13_0",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "squat_front_m2_3reps:rep-3",
+      "sampled_frame_indices": [
+        0,
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        69,
+        74,
+        78,
+        83,
+        88,
+        93,
+        98,
+        103,
+        108,
+        113,
+        118,
+        123,
+        128,
+        133,
+        138,
+        143,
+        148,
+        153
+      ],
+      "frames_sha256": "072fd64301dc133efa57882485c511ba36cddb5e8e7720de9f114ffb920834ee",
+      "prompt_sha256": "634343522319eab450cce4433f88e5439b77bc468f09d4eb4ad8750ac9246080",
+      "duration_sec": 5.133333333333334,
+      "expected": {
+        "interval": [
+          3.3,
+          4.833333333333333
+        ]
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 1991.08
+        },
+        "new": {
+          "raw_text": "{\"interval\": [3.33, 5.03]}",
+          "inference_ms": 2766.55
+        },
+        "base": {
+          "raw_text": "[0.0, 0.4]",
+          "inference_ms": 2224.0
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_m2_3reps",
+      "subject": "cfrep:m2",
+      "recording": "cfrep:squat_front_m2_13_0",
+      "task": "locate",
+      "target_rep": 4,
+      "question_id": "squat_front_m2_3reps:rep-4",
+      "sampled_frame_indices": [
+        0,
+        4,
+        9,
+        14,
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        69,
+        74,
+        78,
+        83,
+        88,
+        93,
+        98,
+        103,
+        108,
+        113,
+        118,
+        123,
+        128,
+        133,
+        138,
+        143,
+        148,
+        153
+      ],
+      "frames_sha256": "072fd64301dc133efa57882485c511ba36cddb5e8e7720de9f114ffb920834ee",
+      "prompt_sha256": "2f6e069c2fab142553dd87c0eb05d128b41ad57768198e0faf7042d3d96961dd",
+      "duration_sec": 5.133333333333334,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2020.0
+        },
+        "base": {
+          "raw_text": "[0.0, 0.4]",
+          "inference_ms": 2198.23
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2016.76
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_m4_2reps",
+      "subject": "cfrep:m4",
+      "recording": "cfrep:squat_front_m4_6_6",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_front_m4_2reps:count",
+      "sampled_frame_indices": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        19,
+        22,
+        25,
+        28,
+        31,
+        35,
+        38,
+        41,
+        44,
+        47,
+        51,
+        54,
+        57,
+        60,
+        63,
+        67,
+        70,
+        73,
+        76,
+        79,
+        83,
+        86,
+        89,
+        92,
+        95,
+        99
+      ],
+      "frames_sha256": "bc720151cfc40ea6b6d284858e3da10cb7966863367e221ceabcc1f43c368c72",
+      "prompt_sha256": "e80e743178f5ce29db9f578a0d6cb0a6072a32340492fbdc2cb325ffcf1c2cc3",
+      "duration_sec": 3.3333333333333335,
+      "expected": {
+        "count": 2
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2129.17
+        },
+        "new": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2053.86
+        },
+        "base": {
+          "raw_text": "{\"count\": 1}",
+          "inference_ms": 1999.16
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_m4_2reps",
+      "subject": "cfrep:m4",
+      "recording": "cfrep:squat_front_m4_6_6",
+      "task": "locate",
+      "target_rep": 2,
+      "question_id": "squat_front_m4_2reps:rep-2",
+      "sampled_frame_indices": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        19,
+        22,
+        25,
+        28,
+        31,
+        35,
+        38,
+        41,
+        44,
+        47,
+        51,
+        54,
+        57,
+        60,
+        63,
+        67,
+        70,
+        73,
+        76,
+        79,
+        83,
+        86,
+        89,
+        92,
+        95,
+        99
+      ],
+      "frames_sha256": "bc720151cfc40ea6b6d284858e3da10cb7966863367e221ceabcc1f43c368c72",
+      "prompt_sha256": "07bb7f291de5d8e45e8f281d40617dfa4aae7531c51a3241049cb322c68de081",
+      "duration_sec": 3.3333333333333335,
+      "expected": {
+        "interval": [
+          1.5,
+          3.033333333333333
+        ]
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": [1.47, 3.3]}",
+          "inference_ms": 2786.95
+        },
+        "base": {
+          "raw_text": "[0.5, 0.7]",
+          "inference_ms": 2250.56
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2024.33
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_m4_2reps",
+      "subject": "cfrep:m4",
+      "recording": "cfrep:squat_front_m4_6_6",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "squat_front_m4_2reps:rep-3",
+      "sampled_frame_indices": [
+        0,
+        3,
+        6,
+        9,
+        12,
+        15,
+        19,
+        22,
+        25,
+        28,
+        31,
+        35,
+        38,
+        41,
+        44,
+        47,
+        51,
+        54,
+        57,
+        60,
+        63,
+        67,
+        70,
+        73,
+        76,
+        79,
+        83,
+        86,
+        89,
+        92,
+        95,
+        99
+      ],
+      "frames_sha256": "bc720151cfc40ea6b6d284858e3da10cb7966863367e221ceabcc1f43c368c72",
+      "prompt_sha256": "cfa0dcdc94af4fc67ed2dfdb2d9176ca0937bb93bf12e749fb379e44b3bf52d1",
+      "duration_sec": 3.3333333333333335,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[0.5, 0.7]",
+          "inference_ms": 2282.44
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2032.08
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 1995.11
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_w2_2reps",
+      "subject": "cfrep:w2",
+      "recording": "cfrep:squat_front_w2_9_3",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_front_w2_2reps:count",
+      "sampled_frame_indices": [
+        0,
+        3,
+        6,
+        9,
+        13,
+        16,
+        19,
+        23,
+        26,
+        29,
+        33,
+        36,
+        39,
+        43,
+        46,
+        49,
+        53,
+        56,
+        59,
+        63,
+        66,
+        69,
+        73,
+        76,
+        79,
+        83,
+        86,
+        89,
+        93,
+        96,
+        99,
+        103
+      ],
+      "frames_sha256": "792d1134ae01e94543092e6a97f58ba698ad18f71a31dd66aff20958d50391cf",
+      "prompt_sha256": "47c242bd6c5be783bae6c6e083f8252700f9e2c857dbfcf352bdd97287f53338",
+      "duration_sec": 3.466666666666667,
+      "expected": {
+        "count": 2
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2077.61
+        },
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 1943.31
+        },
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2039.14
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_w2_2reps",
+      "subject": "cfrep:w2",
+      "recording": "cfrep:squat_front_w2_9_3",
+      "task": "locate",
+      "target_rep": 1,
+      "question_id": "squat_front_w2_2reps:rep-1",
+      "sampled_frame_indices": [
+        0,
+        3,
+        6,
+        9,
+        13,
+        16,
+        19,
+        23,
+        26,
+        29,
+        33,
+        36,
+        39,
+        43,
+        46,
+        49,
+        53,
+        56,
+        59,
+        63,
+        66,
+        69,
+        73,
+        76,
+        79,
+        83,
+        86,
+        89,
+        93,
+        96,
+        99,
+        103
+      ],
+      "frames_sha256": "792d1134ae01e94543092e6a97f58ba698ad18f71a31dd66aff20958d50391cf",
+      "prompt_sha256": "e6e2740f4dc4902fb5895925b0c2a3626ec05111bcd3828587e1a653d4061ffe",
+      "duration_sec": 3.466666666666667,
+      "expected": {
+        "interval": [
+          0.23333333333333334,
+          1.7333333333333334
+        ]
+      },
+      "responses": {
+        "base": {
+          "raw_text": "[0.5, 1.4]",
+          "inference_ms": 2285.83
+        },
+        "old": {
+          "raw_text": "{\"interval\": [0.2, 0.7]}",
+          "inference_ms": 3032.59
+        },
+        "new": {
+          "raw_text": "{\"interval\": [0.0, 1.6]}",
+          "inference_ms": 3127.09
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_w2_2reps",
+      "subject": "cfrep:w2",
+      "recording": "cfrep:squat_front_w2_9_3",
+      "task": "locate",
+      "target_rep": 3,
+      "question_id": "squat_front_w2_2reps:rep-3",
+      "sampled_frame_indices": [
+        0,
+        3,
+        6,
+        9,
+        13,
+        16,
+        19,
+        23,
+        26,
+        29,
+        33,
+        36,
+        39,
+        43,
+        46,
+        49,
+        53,
+        56,
+        59,
+        63,
+        66,
+        69,
+        73,
+        76,
+        79,
+        83,
+        86,
+        89,
+        93,
+        96,
+        99,
+        103
+      ],
+      "frames_sha256": "792d1134ae01e94543092e6a97f58ba698ad18f71a31dd66aff20958d50391cf",
+      "prompt_sha256": "ba1b3485e78a9b035faad8ff6d9e14982d349132501064f6d201b5170df0cacc",
+      "duration_sec": 3.466666666666667,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2150.88
+        },
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2156.18
+        },
+        "base": {
+          "raw_text": "[0.5, 1.4]",
+          "inference_ms": 2354.59
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_w4_4reps",
+      "subject": "cfrep:w4",
+      "recording": "cfrep:squat_front_w4_12_0",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "squat_front_w4_4reps:count",
+      "sampled_frame_indices": [
+        0,
+        6,
+        13,
+        20,
+        27,
+        34,
+        40,
+        47,
+        54,
+        61,
+        68,
+        74,
+        81,
+        88,
+        95,
+        102,
+        108,
+        115,
+        122,
+        129,
+        136,
+        142,
+        149,
+        156,
+        163,
+        170,
+        176,
+        183,
+        190,
+        197,
+        204,
+        211
+      ],
+      "frames_sha256": "3e33d361fb28bfcaf745c97c532279a6c1188701bdfe40f8955cf4b7019f56ed",
+      "prompt_sha256": "5fd2f5049dfbe6e969383758c4d3940611a2d9c3a72e2e83113558e8b28b5592",
+      "duration_sec": 7.066666666666666,
+      "expected": {
+        "count": 4
+      },
+      "responses": {
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2072.35
+        },
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2138.99
+        },
+        "new": {
+          "raw_text": "{\"count\": 4}",
+          "inference_ms": 2177.04
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_w4_4reps",
+      "subject": "cfrep:w4",
+      "recording": "cfrep:squat_front_w4_12_0",
+      "task": "locate",
+      "target_rep": 1,
+      "question_id": "squat_front_w4_4reps:rep-1",
+      "sampled_frame_indices": [
+        0,
+        6,
+        13,
+        20,
+        27,
+        34,
+        40,
+        47,
+        54,
+        61,
+        68,
+        74,
+        81,
+        88,
+        95,
+        102,
+        108,
+        115,
+        122,
+        129,
+        136,
+        142,
+        149,
+        156,
+        163,
+        170,
+        176,
+        183,
+        190,
+        197,
+        204,
+        211
+      ],
+      "frames_sha256": "3e33d361fb28bfcaf745c97c532279a6c1188701bdfe40f8955cf4b7019f56ed",
+      "prompt_sha256": "1708e269d045591b1c2c5abf8c68f4948662d0f531cfb7e9bed544845a4b6589",
+      "duration_sec": 7.066666666666666,
+      "expected": {
+        "interval": [
+          0.26666666666666666,
+          1.9666666666666666
+        ]
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"interval\": [0.0, 1.0]}",
+          "inference_ms": 2966.43
+        },
+        "new": {
+          "raw_text": "{\"interval\": [0.0, 2.0]}",
+          "inference_ms": 3006.02
+        },
+        "base": {
+          "raw_text": "[0.0, 0.6]",
+          "inference_ms": 2428.45
+        }
+      }
+    },
+    {
+      "dataset": "cfrep",
+      "video_id": "squat_front_w4_4reps",
+      "subject": "cfrep:w4",
+      "recording": "cfrep:squat_front_w4_12_0",
+      "task": "locate",
+      "target_rep": 5,
+      "question_id": "squat_front_w4_4reps:rep-5",
+      "sampled_frame_indices": [
+        0,
+        6,
+        13,
+        20,
+        27,
+        34,
+        40,
+        47,
+        54,
+        61,
+        68,
+        74,
+        81,
+        88,
+        95,
+        102,
+        108,
+        115,
+        122,
+        129,
+        136,
+        142,
+        149,
+        156,
+        163,
+        170,
+        176,
+        183,
+        190,
+        197,
+        204,
+        211
+      ],
+      "frames_sha256": "3e33d361fb28bfcaf745c97c532279a6c1188701bdfe40f8955cf4b7019f56ed",
+      "prompt_sha256": "511cb48d149cf99fd8dbd299eeac1f0e05e2fc00400a84b92efd5984d4955a5f",
+      "duration_sec": 7.066666666666666,
+      "expected": {
+        "interval": null
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2117.13
+        },
+        "base": {
+          "raw_text": "[0.0, 0.0]",
+          "inference_ms": 2407.29
+        },
+        "old": {
+          "raw_text": "{\"interval\": null}",
+          "inference_ms": 2024.92
+        }
+      }
+    },
+    {
+      "dataset": "bigthree",
+      "video_id": "bt_full_P98SQ1",
+      "subject": "bigthree:98",
+      "recording": "bigthree:P98SQ1",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "bt_full_P98SQ1:count",
+      "sampled_frame_indices": [
+        0,
+        12,
+        25,
+        37,
+        50,
+        62,
+        75,
+        87,
+        100,
+        112,
+        125,
+        137,
+        150,
+        162,
+        175,
+        187,
+        200,
+        212,
+        225,
+        237,
+        250,
+        262,
+        275,
+        287,
+        300,
+        312,
+        325,
+        337,
+        350,
+        362,
+        375,
+        388
+      ],
+      "frames_sha256": "de7e6cc8bcf0d0292d14a76c941c462f15e1d1a9f4cc9d9af83c77dab28133a3",
+      "prompt_sha256": "cec5365b33ad9fd3deb30c25bfbaf3e909e403781576c87ff2007a91ba276307",
+      "duration_sec": 12.966666666666667,
+      "expected": {
+        "count": 3
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2157.94
+        },
+        "new": {
+          "raw_text": "{\"count\": 4}",
+          "inference_ms": 2123.58
+        },
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 1921.86
+        }
+      }
+    },
+    {
+      "dataset": "bigthree",
+      "video_id": "bt_full_P78SQ4",
+      "subject": "bigthree:78",
+      "recording": "bigthree:P78SQ4",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "bt_full_P78SQ4:count",
+      "sampled_frame_indices": [
+        0,
+        16,
+        32,
+        49,
+        65,
+        82,
+        98,
+        115,
+        131,
+        148,
+        164,
+        181,
+        197,
+        214,
+        230,
+        247,
+        263,
+        280,
+        296,
+        313,
+        329,
+        346,
+        362,
+        379,
+        395,
+        412,
+        428,
+        445,
+        461,
+        478,
+        494,
+        511
+      ],
+      "frames_sha256": "c38b63369b6321d4f83aa8a979fa1c69a74c631c340986ccb2e97348bd1d5878",
+      "prompt_sha256": "2603182bae86445e7b0dfda300eeaf5422cd2795902fb280c1f3ff37484b200f",
+      "duration_sec": 17.066666666666666,
+      "expected": {
+        "count": 5
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"count\": 7}",
+          "inference_ms": 2141.19
+        },
+        "base": {
+          "raw_text": "{\"count\": 1}",
+          "inference_ms": 1928.55
+        },
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2086.45
+        }
+      }
+    },
+    {
+      "dataset": "bigthree",
+      "video_id": "bt_full_P46SQ4",
+      "subject": "bigthree:46",
+      "recording": "bigthree:P46SQ4",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "bt_full_P46SQ4:count",
+      "sampled_frame_indices": [
+        0,
+        15,
+        31,
+        47,
+        63,
+        78,
+        94,
+        110,
+        126,
+        141,
+        157,
+        173,
+        189,
+        205,
+        220,
+        236,
+        252,
+        268,
+        283,
+        299,
+        315,
+        331,
+        347,
+        362,
+        378,
+        394,
+        410,
+        425,
+        441,
+        457,
+        473,
+        489
+      ],
+      "frames_sha256": "8683e9469a9ea1859ce977ff3a297c78dce4b7c3027165e452abfb6a3b3a90a7",
+      "prompt_sha256": "061e3e5e1da8a0a06c022d861549fe415a187c46a5c675cd62332d0ee7f84807",
+      "duration_sec": 16.333333333333332,
+      "expected": {
+        "count": 6
+      },
+      "responses": {
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 1896.23
+        },
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 1941.64
+        },
+        "new": {
+          "raw_text": "{\"count\": 7}",
+          "inference_ms": 1975.74
+        }
+      }
+    },
+    {
+      "dataset": "bigthree",
+      "video_id": "bt_full_P64SQ4",
+      "subject": "bigthree:64",
+      "recording": "bigthree:P64SQ4",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "bt_full_P64SQ4:count",
+      "sampled_frame_indices": [
+        0,
+        31,
+        62,
+        93,
+        124,
+        155,
+        186,
+        218,
+        249,
+        280,
+        311,
+        342,
+        373,
+        405,
+        436,
+        467,
+        498,
+        529,
+        560,
+        592,
+        623,
+        654,
+        685,
+        716,
+        747,
+        779,
+        810,
+        841,
+        872,
+        903,
+        934,
+        966
+      ],
+      "frames_sha256": "347a3602ec16d48065e58b3fb96406e57ca9ca239f46a7ac3bd6eee86b529c7f",
+      "prompt_sha256": "4f440e29066f8ba65b7352408b93f9f430cb96871b016f61c5b700f0feb68370",
+      "duration_sec": 32.233333333333334,
+      "expected": {
+        "count": 6
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2120.32
+        },
+        "new": {
+          "raw_text": "{\"count\": 5}",
+          "inference_ms": 2109.42
+        },
+        "base": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 1943.1
+        }
+      }
+    },
+    {
+      "dataset": "bigthree",
+      "video_id": "bt_full_P93SQ3",
+      "subject": "bigthree:93",
+      "recording": "bigthree:P93SQ3",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "bt_full_P93SQ3:count",
+      "sampled_frame_indices": [
+        0,
+        32,
+        65,
+        98,
+        130,
+        163,
+        196,
+        229,
+        261,
+        294,
+        327,
+        360,
+        392,
+        425,
+        458,
+        491,
+        523,
+        556,
+        589,
+        622,
+        654,
+        687,
+        720,
+        753,
+        785,
+        818,
+        851,
+        884,
+        916,
+        949,
+        982,
+        1015
+      ],
+      "frames_sha256": "204dd9dc53acf5f342843b6a2774da654831d8a4709c9541177b1c835c584bef",
+      "prompt_sha256": "7adbc1b60c57a84d05d3b0fda59744a6e534ceed9a48e372cbdd98e383d8ef00",
+      "duration_sec": 33.86666666666667,
+      "expected": {
+        "count": 7
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"count\": 7}",
+          "inference_ms": 2189.44
+        },
+        "base": {
+          "raw_text": "{\"count\": 1}",
+          "inference_ms": 1938.9
+        },
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2124.8
+        }
+      }
+    },
+    {
+      "dataset": "bigthree",
+      "video_id": "bt_full_P83SQ3",
+      "subject": "bigthree:83",
+      "recording": "bigthree:P83SQ3",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "bt_full_P83SQ3:count",
+      "sampled_frame_indices": [
+        0,
+        22,
+        45,
+        67,
+        90,
+        112,
+        135,
+        158,
+        180,
+        203,
+        225,
+        248,
+        270,
+        293,
+        316,
+        338,
+        361,
+        383,
+        406,
+        429,
+        451,
+        474,
+        496,
+        519,
+        541,
+        564,
+        587,
+        609,
+        632,
+        654,
+        677,
+        700
+      ],
+      "frames_sha256": "e39343c0419db448e22c589c999a1d35dd86686946638647cc49521bceabf06c",
+      "prompt_sha256": "5305997557049001691b264c507695bb09942a3774962eedf4c11aa2ab110726",
+      "duration_sec": 23.366666666666667,
+      "expected": {
+        "count": 8
+      },
+      "responses": {
+        "base": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 1957.36
+        },
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2016.6
+        },
+        "new": {
+          "raw_text": "{\"count\": 6}",
+          "inference_ms": 1994.06
+        }
+      }
+    },
+    {
+      "dataset": "bigthree",
+      "video_id": "bt_full_P5SQ1",
+      "subject": "bigthree:5",
+      "recording": "bigthree:P5SQ1",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "bt_full_P5SQ1:count",
+      "sampled_frame_indices": [
+        0,
+        33,
+        66,
+        100,
+        133,
+        167,
+        200,
+        233,
+        267,
+        300,
+        334,
+        367,
+        401,
+        434,
+        467,
+        501,
+        534,
+        568,
+        601,
+        634,
+        668,
+        701,
+        735,
+        768,
+        802,
+        835,
+        868,
+        902,
+        935,
+        969,
+        1002,
+        1036
+      ],
+      "frames_sha256": "03173c2bc4b7a62b59d418a46e21f3794c6550d81f952ae88adf6cc796f358a8",
+      "prompt_sha256": "f78cf15a832fb5e4bc26ee9e5bc90d23a12960d31e9f4818e79e8b4572b50c3b",
+      "duration_sec": 34.56666666666667,
+      "expected": {
+        "count": 10
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2128.65
+        },
+        "new": {
+          "raw_text": "{\"count\": 7}",
+          "inference_ms": 2085.65
+        },
+        "base": {
+          "raw_text": "{\"count\": 1}",
+          "inference_ms": 1925.53
+        }
+      }
+    },
+    {
+      "dataset": "bigthree",
+      "video_id": "bt_full_P30SQ1",
+      "subject": "bigthree:30",
+      "recording": "bigthree:P30SQ1",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "bt_full_P30SQ1:count",
+      "sampled_frame_indices": [
+        0,
+        58,
+        116,
+        174,
+        233,
+        291,
+        349,
+        408,
+        466,
+        524,
+        582,
+        641,
+        699,
+        757,
+        816,
+        874,
+        932,
+        990,
+        1049,
+        1107,
+        1165,
+        1224,
+        1282,
+        1340,
+        1398,
+        1457,
+        1515,
+        1573,
+        1632,
+        1690,
+        1748,
+        1807
+      ],
+      "frames_sha256": "9ba8271f964cd6dbbf5652ec1719df44351a5937a9727b35348f00a14a18db93",
+      "prompt_sha256": "b9dfaa4a576761a4942e20889f32b6e5bfdafb8ceed7da964af19cd04ad58b09",
+      "duration_sec": 60.266666666666666,
+      "expected": {
+        "count": 10
+      },
+      "responses": {
+        "new": {
+          "raw_text": "{\"count\": 6}",
+          "inference_ms": 2131.91
+        },
+        "base": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 1967.43
+        },
+        "old": {
+          "raw_text": "{\"count\": 2}",
+          "inference_ms": 2060.34
+        }
+      }
+    },
+    {
+      "dataset": "bigthree",
+      "video_id": "bt_full_P87SQ1",
+      "subject": "bigthree:87",
+      "recording": "bigthree:P87SQ1",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "bt_full_P87SQ1:count",
+      "sampled_frame_indices": [
+        0,
+        46,
+        92,
+        139,
+        185,
+        232,
+        278,
+        325,
+        371,
+        418,
+        464,
+        510,
+        557,
+        603,
+        650,
+        696,
+        743,
+        789,
+        836,
+        882,
+        929,
+        975,
+        1021,
+        1068,
+        1114,
+        1161,
+        1207,
+        1254,
+        1300,
+        1347,
+        1393,
+        1440
+      ],
+      "frames_sha256": "a3119113bbf0f975b80c2c89510c2f4490b218f03430405693961d4506687dce",
+      "prompt_sha256": "a9c4c9421ebf6157835b3c7bf2e5312c70e1321f3b862d711af1c193ce912a6e",
+      "duration_sec": 48.03333333333333,
+      "expected": {
+        "count": 10
+      },
+      "responses": {
+        "base": {
+          "raw_text": "{\"count\": 1}",
+          "inference_ms": 1993.48
+        },
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2062.25
+        },
+        "new": {
+          "raw_text": "{\"count\": 5}",
+          "inference_ms": 2048.06
+        }
+      }
+    },
+    {
+      "dataset": "bigthree",
+      "video_id": "bt_full_P100SQ1",
+      "subject": "bigthree:100",
+      "recording": "bigthree:P100SQ1",
+      "task": "count",
+      "target_rep": null,
+      "question_id": "bt_full_P100SQ1:count",
+      "sampled_frame_indices": [
+        0,
+        29,
+        59,
+        89,
+        118,
+        148,
+        178,
+        208,
+        237,
+        267,
+        297,
+        327,
+        356,
+        386,
+        416,
+        446,
+        475,
+        505,
+        535,
+        565,
+        594,
+        624,
+        654,
+        684,
+        713,
+        743,
+        773,
+        803,
+        832,
+        862,
+        892,
+        922
+      ],
+      "frames_sha256": "995624989b7ccb4b0b58318f3d44990acae315774e717d5b78d603a7f92fe676",
+      "prompt_sha256": "a74d75c43a9ccc500f55db86e7417cb700d5306c37d9ad690ed1b0c3b03c2b55",
+      "duration_sec": 30.766666666666666,
+      "expected": {
+        "count": 12
+      },
+      "responses": {
+        "old": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 2098.9
+        },
+        "new": {
+          "raw_text": "{\"count\": 5}",
+          "inference_ms": 2051.77
+        },
+        "base": {
+          "raw_text": "{\"count\": 3}",
+          "inference_ms": 1913.16
+        }
+      }
+    }
+  ],
+  "static": {
+    "control": "first_frame_repeated",
+    "metrics": {
+      "cfrep": {
+        "new": {
+          "n_questions": 36,
+          "n_valid": 34,
+          "valid_rate": 0.9444444444444444,
+          "n_count": 12,
+          "n_count_valid": 12,
+          "count_correct": 3,
+          "count_accuracy": 0.25,
+          "count_mae": 1.25,
+          "n_present": 12,
+          "interval_hits": 5,
+          "interval_hit_rate": 0.4166666666666667,
+          "mean_tiou": 0.4470666366277262,
+          "false_null": 2,
+          "n_absent": 12,
+          "null_correct": 11,
+          "null_accuracy": 0.9166666666666666,
+          "balanced_score": 0.5277777777777778,
+          "median_generation_ms": 1748.2150000000001
+        }
+      },
+      "rehab": {
+        "new": {
+          "n_questions": 27,
+          "n_valid": 27,
+          "valid_rate": 1.0,
+          "n_count": 9,
+          "n_count_valid": 9,
+          "count_correct": 0,
+          "count_accuracy": 0.0,
+          "count_mae": 1.3333333333333333,
+          "n_present": 9,
+          "interval_hits": 4,
+          "interval_hit_rate": 0.4444444444444444,
+          "mean_tiou": 0.3945389774339363,
+          "false_null": 2,
+          "n_absent": 9,
+          "null_correct": 8,
+          "null_accuracy": 0.8888888888888888,
+          "balanced_score": 0.4444444444444444,
+          "median_generation_ms": 1730.03
+        }
+      },
+      "primary": {
+        "new": {
+          "n_questions": 63,
+          "n_valid": 61,
+          "valid_rate": 0.9682539682539683,
+          "n_count": 21,
+          "n_count_valid": 21,
+          "count_correct": 3,
+          "count_accuracy": 0.14285714285714285,
+          "count_mae": 1.2857142857142858,
+          "n_present": 21,
+          "interval_hits": 9,
+          "interval_hit_rate": 0.42857142857142855,
+          "mean_tiou": 0.4245547826875305,
+          "false_null": 4,
+          "n_absent": 21,
+          "null_correct": 19,
+          "null_accuracy": 0.9047619047619048,
+          "balanced_score": 0.49206349206349204,
+          "median_generation_ms": 1741.54
+        }
+      }
+    },
+    "questions": [
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps1-2",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "PM_113_cam18_reps1-2:count",
+        "sampled_frame_indices": [
+          0,
+          8,
+          17,
+          25,
+          34,
+          42,
+          51,
+          59,
+          68,
+          76,
+          85,
+          94,
+          102,
+          111,
+          119,
+          128,
+          136,
+          145,
+          153,
+          162,
+          170,
+          179,
+          188,
+          196,
+          205,
+          213,
+          222,
+          230,
+          239,
+          247,
+          256,
+          265
+        ],
+        "frames_sha256": "e2feeb61ddda082954271ac4b7c31669b107a2614dd2469c3d519d849717b35e",
+        "prompt_sha256": "f09ed55f3cf651e0a018ad58864e4faeb3ee57d04cf98a1c06b8cb295be0ee39",
+        "duration_sec": 8.866666666666667,
+        "expected": {
+          "count": 2
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 1}",
+            "inference_ms": 2497.36
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps1-2",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "locate",
+        "target_rep": 2,
+        "question_id": "PM_113_cam18_reps1-2:rep-2",
+        "sampled_frame_indices": [
+          0,
+          8,
+          17,
+          25,
+          34,
+          42,
+          51,
+          59,
+          68,
+          76,
+          85,
+          94,
+          102,
+          111,
+          119,
+          128,
+          136,
+          145,
+          153,
+          162,
+          170,
+          179,
+          188,
+          196,
+          205,
+          213,
+          222,
+          230,
+          239,
+          247,
+          256,
+          265
+        ],
+        "frames_sha256": "e2feeb61ddda082954271ac4b7c31669b107a2614dd2469c3d519d849717b35e",
+        "prompt_sha256": "7e55c3cf6a4124367dffaa6fd41bdf02621d61f3b06daf9561aab5e071bd959b",
+        "duration_sec": 8.866666666666667,
+        "expected": {
+          "interval": [
+            3.8666666666666667,
+            8.866666666666667
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [3.33, 5.0]}",
+            "inference_ms": 2273.58
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps1-2",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "PM_113_cam18_reps1-2:rep-3",
+        "sampled_frame_indices": [
+          0,
+          8,
+          17,
+          25,
+          34,
+          42,
+          51,
+          59,
+          68,
+          76,
+          85,
+          94,
+          102,
+          111,
+          119,
+          128,
+          136,
+          145,
+          153,
+          162,
+          170,
+          179,
+          188,
+          196,
+          205,
+          213,
+          222,
+          230,
+          239,
+          247,
+          256,
+          265
+        ],
+        "frames_sha256": "e2feeb61ddda082954271ac4b7c31669b107a2614dd2469c3d519d849717b35e",
+        "prompt_sha256": "d6369f66ba4960063e2cfa3bff02a8d6e3dce3ba9f4160430bc9e1a642f4f42e",
+        "duration_sec": 8.866666666666667,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1612.27
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps3-5",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "PM_113_cam18_reps3-5:count",
+        "sampled_frame_indices": [
+          0,
+          14,
+          28,
+          42,
+          57,
+          71,
+          85,
+          100,
+          114,
+          128,
+          143,
+          157,
+          171,
+          186,
+          200,
+          214,
+          229,
+          243,
+          257,
+          272,
+          286,
+          300,
+          315,
+          329,
+          343,
+          358,
+          372,
+          386,
+          401,
+          415,
+          429,
+          444
+        ],
+        "frames_sha256": "8deda3127285e7707c0403e6a5b9ca9fa9edd38f4614a39a5a731fab335b566d",
+        "prompt_sha256": "60afebd800fafcb0cef07c5b8dda99842114ad54ec18cce88e1b8ff4ebcb765e",
+        "duration_sec": 14.833333333333334,
+        "expected": {
+          "count": 3
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 2}",
+            "inference_ms": 1638.19
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps3-5",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "PM_113_cam18_reps3-5:rep-3",
+        "sampled_frame_indices": [
+          0,
+          14,
+          28,
+          42,
+          57,
+          71,
+          85,
+          100,
+          114,
+          128,
+          143,
+          157,
+          171,
+          186,
+          200,
+          214,
+          229,
+          243,
+          257,
+          272,
+          286,
+          300,
+          315,
+          329,
+          343,
+          358,
+          372,
+          386,
+          401,
+          415,
+          429,
+          444
+        ],
+        "frames_sha256": "8deda3127285e7707c0403e6a5b9ca9fa9edd38f4614a39a5a731fab335b566d",
+        "prompt_sha256": "d7d6fa2b5d068952c042f9f140d84c28cb421a6ad40c0c0fa187803cc37a2691",
+        "duration_sec": 14.833333333333334,
+        "expected": {
+          "interval": [
+            9.666666666666666,
+            14.833333333333334
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [7.0, 10.37]}",
+            "inference_ms": 2402.13
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps3-5",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "locate",
+        "target_rep": 4,
+        "question_id": "PM_113_cam18_reps3-5:rep-4",
+        "sampled_frame_indices": [
+          0,
+          14,
+          28,
+          42,
+          57,
+          71,
+          85,
+          100,
+          114,
+          128,
+          143,
+          157,
+          171,
+          186,
+          200,
+          214,
+          229,
+          243,
+          257,
+          272,
+          286,
+          300,
+          315,
+          329,
+          343,
+          358,
+          372,
+          386,
+          401,
+          415,
+          429,
+          444
+        ],
+        "frames_sha256": "8deda3127285e7707c0403e6a5b9ca9fa9edd38f4614a39a5a731fab335b566d",
+        "prompt_sha256": "b85905aef83644a068699bdf1453fc7d14e91a159f1758fc7a8449fec36a63eb",
+        "duration_sec": 14.833333333333334,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1678.69
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps12-13",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "PM_113_cam18_reps12-13:count",
+        "sampled_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63,
+          72,
+          81,
+          90,
+          99,
+          108,
+          117,
+          126,
+          135,
+          144,
+          153,
+          162,
+          171,
+          180,
+          189,
+          198,
+          207,
+          216,
+          225,
+          234,
+          243,
+          252,
+          261,
+          270,
+          280
+        ],
+        "frames_sha256": "f0ff191dcb9a2e8b486ef87b453c4d4166492aa9b87785320e14281966e9e819",
+        "prompt_sha256": "38e469953436daab81e63010918d54852fc05171ddfc60dac66054178861001b",
+        "duration_sec": 9.366666666666667,
+        "expected": {
+          "count": 2
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 1}",
+            "inference_ms": 1741.54
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps12-13",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "locate",
+        "target_rep": 1,
+        "question_id": "PM_113_cam18_reps12-13:rep-1",
+        "sampled_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63,
+          72,
+          81,
+          90,
+          99,
+          108,
+          117,
+          126,
+          135,
+          144,
+          153,
+          162,
+          171,
+          180,
+          189,
+          198,
+          207,
+          216,
+          225,
+          234,
+          243,
+          252,
+          261,
+          270,
+          280
+        ],
+        "frames_sha256": "f0ff191dcb9a2e8b486ef87b453c4d4166492aa9b87785320e14281966e9e819",
+        "prompt_sha256": "29b4107af17042c6462ab63f5dabb00b968847a888a92c30ae82f62e0a68311d",
+        "duration_sec": 9.366666666666667,
+        "expected": {
+          "interval": [
+            0.0,
+            4.366666666666666
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [0.0, 3.33]}",
+            "inference_ms": 2409.88
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps12-13",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "PM_113_cam18_reps12-13:rep-3",
+        "sampled_frame_indices": [
+          0,
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63,
+          72,
+          81,
+          90,
+          99,
+          108,
+          117,
+          126,
+          135,
+          144,
+          153,
+          162,
+          171,
+          180,
+          189,
+          198,
+          207,
+          216,
+          225,
+          234,
+          243,
+          252,
+          261,
+          270,
+          280
+        ],
+        "frames_sha256": "f0ff191dcb9a2e8b486ef87b453c4d4166492aa9b87785320e14281966e9e819",
+        "prompt_sha256": "1c13ef827fd2abd8c300de7227de3b0592826084ab09e92f4a15e2a86ff4c6e6",
+        "duration_sec": 9.366666666666667,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1678.28
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps14-16",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "PM_113_cam18_reps14-16:count",
+        "sampled_frame_indices": [
+          0,
+          14,
+          28,
+          43,
+          57,
+          72,
+          86,
+          101,
+          115,
+          130,
+          144,
+          159,
+          173,
+          188,
+          202,
+          217,
+          231,
+          246,
+          260,
+          275,
+          289,
+          304,
+          318,
+          333,
+          347,
+          362,
+          376,
+          391,
+          405,
+          420,
+          434,
+          449
+        ],
+        "frames_sha256": "0db9eab4e34ad87c89f7253c8762166fa145777fcd14f25f2c6ce68069e38bc7",
+        "prompt_sha256": "e0dd3b6d5f52717ae198ce9602d6e8784e31f06e44d72d101b50179d8bf81ded",
+        "duration_sec": 15.0,
+        "expected": {
+          "count": 3
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 2}",
+            "inference_ms": 1753.35
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps14-16",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "locate",
+        "target_rep": 2,
+        "question_id": "PM_113_cam18_reps14-16:rep-2",
+        "sampled_frame_indices": [
+          0,
+          14,
+          28,
+          43,
+          57,
+          72,
+          86,
+          101,
+          115,
+          130,
+          144,
+          159,
+          173,
+          188,
+          202,
+          217,
+          231,
+          246,
+          260,
+          275,
+          289,
+          304,
+          318,
+          333,
+          347,
+          362,
+          376,
+          391,
+          405,
+          420,
+          434,
+          449
+        ],
+        "frames_sha256": "0db9eab4e34ad87c89f7253c8762166fa145777fcd14f25f2c6ce68069e38bc7",
+        "prompt_sha256": "8bd3eba9e936415195385e9ccc8fab9670931c39e925a668c3d90653ecb855fb",
+        "duration_sec": 15.0,
+        "expected": {
+          "interval": [
+            5.0,
+            10.333333333333334
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [5.0, 8.33]}",
+            "inference_ms": 2324.34
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps14-16",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "locate",
+        "target_rep": 4,
+        "question_id": "PM_113_cam18_reps14-16:rep-4",
+        "sampled_frame_indices": [
+          0,
+          14,
+          28,
+          43,
+          57,
+          72,
+          86,
+          101,
+          115,
+          130,
+          144,
+          159,
+          173,
+          188,
+          202,
+          217,
+          231,
+          246,
+          260,
+          275,
+          289,
+          304,
+          318,
+          333,
+          347,
+          362,
+          376,
+          391,
+          405,
+          420,
+          434,
+          449
+        ],
+        "frames_sha256": "0db9eab4e34ad87c89f7253c8762166fa145777fcd14f25f2c6ce68069e38bc7",
+        "prompt_sha256": "fc892145d8eb7baa3c8126ce456384289cb4476f22cc8bbb9eba74c941a03bc6",
+        "duration_sec": 15.0,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1668.69
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps19-22",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "PM_113_cam18_reps19-22:count",
+        "sampled_frame_indices": [
+          0,
+          15,
+          30,
+          46,
+          61,
+          77,
+          92,
+          108,
+          123,
+          139,
+          154,
+          170,
+          185,
+          201,
+          216,
+          232,
+          247,
+          263,
+          278,
+          294,
+          309,
+          325,
+          340,
+          356,
+          371,
+          387,
+          402,
+          418,
+          433,
+          449,
+          464,
+          480
+        ],
+        "frames_sha256": "3a55cb590e341076c159aec178b7b0ba8a28fc10f3d71ebd37664d4e267159d2",
+        "prompt_sha256": "64ba0a29cd99c059be386bef79745589c265d06043e2ea08852221b8a153b968",
+        "duration_sec": 16.033333333333335,
+        "expected": {
+          "count": 4
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 2}",
+            "inference_ms": 1689.99
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps19-22",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "locate",
+        "target_rep": 4,
+        "question_id": "PM_113_cam18_reps19-22:rep-4",
+        "sampled_frame_indices": [
+          0,
+          15,
+          30,
+          46,
+          61,
+          77,
+          92,
+          108,
+          123,
+          139,
+          154,
+          170,
+          185,
+          201,
+          216,
+          232,
+          247,
+          263,
+          278,
+          294,
+          309,
+          325,
+          340,
+          356,
+          371,
+          387,
+          402,
+          418,
+          433,
+          449,
+          464,
+          480
+        ],
+        "frames_sha256": "3a55cb590e341076c159aec178b7b0ba8a28fc10f3d71ebd37664d4e267159d2",
+        "prompt_sha256": "49dfbbe2910564ca87b74865413e9879ddc2db0d76b2ec5fc8d260939bf9f82d",
+        "duration_sec": 16.033333333333335,
+        "expected": {
+          "interval": [
+            12.666666666666666,
+            16.033333333333335
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1681.81
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_113_cam18_reps19-22",
+        "subject": "rehab:8",
+        "recording": "rehab:PM_113",
+        "task": "locate",
+        "target_rep": 5,
+        "question_id": "PM_113_cam18_reps19-22:rep-5",
+        "sampled_frame_indices": [
+          0,
+          15,
+          30,
+          46,
+          61,
+          77,
+          92,
+          108,
+          123,
+          139,
+          154,
+          170,
+          185,
+          201,
+          216,
+          232,
+          247,
+          263,
+          278,
+          294,
+          309,
+          325,
+          340,
+          356,
+          371,
+          387,
+          402,
+          418,
+          433,
+          449,
+          464,
+          480
+        ],
+        "frames_sha256": "3a55cb590e341076c159aec178b7b0ba8a28fc10f3d71ebd37664d4e267159d2",
+        "prompt_sha256": "2b1d1db2a4162a7094665fa62cb0f997c279350ba7464e12e39d3af07ab4a23e",
+        "duration_sec": 16.033333333333335,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1730.03
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps1-2",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "PM_126_cam18_reps1-2:count",
+        "sampled_frame_indices": [
+          0,
+          8,
+          17,
+          26,
+          34,
+          43,
+          52,
+          60,
+          69,
+          78,
+          87,
+          95,
+          104,
+          113,
+          121,
+          130,
+          139,
+          148,
+          156,
+          165,
+          174,
+          182,
+          191,
+          200,
+          209,
+          217,
+          226,
+          235,
+          243,
+          252,
+          261,
+          270
+        ],
+        "frames_sha256": "5ab796b74cb09fee3bae0a7b8218734eacec8d5f69f0c929422ccdfaddcb3aa9",
+        "prompt_sha256": "82516d35eb242651b59fe4214c96ffb0c631aad9a33235d0b13f79434952c192",
+        "duration_sec": 9.033333333333333,
+        "expected": {
+          "count": 2
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 4}",
+            "inference_ms": 1728.11
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps1-2",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "locate",
+        "target_rep": 2,
+        "question_id": "PM_126_cam18_reps1-2:rep-2",
+        "sampled_frame_indices": [
+          0,
+          8,
+          17,
+          26,
+          34,
+          43,
+          52,
+          60,
+          69,
+          78,
+          87,
+          95,
+          104,
+          113,
+          121,
+          130,
+          139,
+          148,
+          156,
+          165,
+          174,
+          182,
+          191,
+          200,
+          209,
+          217,
+          226,
+          235,
+          243,
+          252,
+          261,
+          270
+        ],
+        "frames_sha256": "5ab796b74cb09fee3bae0a7b8218734eacec8d5f69f0c929422ccdfaddcb3aa9",
+        "prompt_sha256": "2161d83eb98f44f01206b0c28ad735bc83fb8d498b76aee99e3d677e322a4524",
+        "duration_sec": 9.033333333333333,
+        "expected": {
+          "interval": [
+            4.666666666666667,
+            9.033333333333333
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [3.0, 5.07]}",
+            "inference_ms": 2310.95
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps1-2",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "PM_126_cam18_reps1-2:rep-3",
+        "sampled_frame_indices": [
+          0,
+          8,
+          17,
+          26,
+          34,
+          43,
+          52,
+          60,
+          69,
+          78,
+          87,
+          95,
+          104,
+          113,
+          121,
+          130,
+          139,
+          148,
+          156,
+          165,
+          174,
+          182,
+          191,
+          200,
+          209,
+          217,
+          226,
+          235,
+          243,
+          252,
+          261,
+          270
+        ],
+        "frames_sha256": "5ab796b74cb09fee3bae0a7b8218734eacec8d5f69f0c929422ccdfaddcb3aa9",
+        "prompt_sha256": "0d621aa2ac46e6e8ccd8d0ece20ce73cb62dbb177a3698f8db20d861ec4e8754",
+        "duration_sec": 9.033333333333333,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [3.7, 5.3]}",
+            "inference_ms": 2245.34
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps3-5",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "PM_126_cam18_reps3-5:count",
+        "sampled_frame_indices": [
+          0,
+          12,
+          25,
+          38,
+          51,
+          64,
+          77,
+          90,
+          103,
+          116,
+          129,
+          141,
+          154,
+          167,
+          180,
+          193,
+          206,
+          219,
+          232,
+          245,
+          258,
+          270,
+          283,
+          296,
+          309,
+          322,
+          335,
+          348,
+          361,
+          374,
+          387,
+          400
+        ],
+        "frames_sha256": "d353f28c1c3da99034c23adc82b8b5aca1fac114903a767d0569edeb84bbd1fa",
+        "prompt_sha256": "9ac58effe9e1a9bd6a9b7c08517137de6d5194afd451cc51b7b6e2c99e439e40",
+        "duration_sec": 13.366666666666667,
+        "expected": {
+          "count": 3
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 2}",
+            "inference_ms": 1710.35
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps3-5",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "locate",
+        "target_rep": 1,
+        "question_id": "PM_126_cam18_reps3-5:rep-1",
+        "sampled_frame_indices": [
+          0,
+          12,
+          25,
+          38,
+          51,
+          64,
+          77,
+          90,
+          103,
+          116,
+          129,
+          141,
+          154,
+          167,
+          180,
+          193,
+          206,
+          219,
+          232,
+          245,
+          258,
+          270,
+          283,
+          296,
+          309,
+          322,
+          335,
+          348,
+          361,
+          374,
+          387,
+          400
+        ],
+        "frames_sha256": "d353f28c1c3da99034c23adc82b8b5aca1fac114903a767d0569edeb84bbd1fa",
+        "prompt_sha256": "73c445c6786cb33a45797c8ebbdd25a3f911b0d0e95383d30cc53dc85e05a3a9",
+        "duration_sec": 13.366666666666667,
+        "expected": {
+          "interval": [
+            0.0,
+            4.033333333333333
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [0.0, 4.0]}",
+            "inference_ms": 2358.58
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps3-5",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "locate",
+        "target_rep": 4,
+        "question_id": "PM_126_cam18_reps3-5:rep-4",
+        "sampled_frame_indices": [
+          0,
+          12,
+          25,
+          38,
+          51,
+          64,
+          77,
+          90,
+          103,
+          116,
+          129,
+          141,
+          154,
+          167,
+          180,
+          193,
+          206,
+          219,
+          232,
+          245,
+          258,
+          270,
+          283,
+          296,
+          309,
+          322,
+          335,
+          348,
+          361,
+          374,
+          387,
+          400
+        ],
+        "frames_sha256": "d353f28c1c3da99034c23adc82b8b5aca1fac114903a767d0569edeb84bbd1fa",
+        "prompt_sha256": "22c7f40b8cd5bbdcc2ed5cbfd933e377744029aa300c144399a24eee12727989",
+        "duration_sec": 13.366666666666667,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1725.53
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps11-12",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "PM_126_cam18_reps11-12:count",
+        "sampled_frame_indices": [
+          0,
+          8,
+          16,
+          25,
+          33,
+          41,
+          50,
+          58,
+          67,
+          75,
+          83,
+          92,
+          100,
+          109,
+          117,
+          125,
+          134,
+          142,
+          150,
+          159,
+          167,
+          176,
+          184,
+          192,
+          201,
+          209,
+          218,
+          226,
+          234,
+          243,
+          251,
+          260
+        ],
+        "frames_sha256": "471d6419e639d002b1112e44bed4dac941a885ea4452eeedacf11f675c73ae62",
+        "prompt_sha256": "21091257e67e50cb1a19cd066f2069a3b792153cca34c5d94110a00e4f74e3ca",
+        "duration_sec": 8.7,
+        "expected": {
+          "count": 2
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 1}",
+            "inference_ms": 1733.91
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps11-12",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "locate",
+        "target_rep": 1,
+        "question_id": "PM_126_cam18_reps11-12:rep-1",
+        "sampled_frame_indices": [
+          0,
+          8,
+          16,
+          25,
+          33,
+          41,
+          50,
+          58,
+          67,
+          75,
+          83,
+          92,
+          100,
+          109,
+          117,
+          125,
+          134,
+          142,
+          150,
+          159,
+          167,
+          176,
+          184,
+          192,
+          201,
+          209,
+          218,
+          226,
+          234,
+          243,
+          251,
+          260
+        ],
+        "frames_sha256": "471d6419e639d002b1112e44bed4dac941a885ea4452eeedacf11f675c73ae62",
+        "prompt_sha256": "a41fcb59807294e10147d82275b185329a4c2a68d252d1f1d4b275e9857a3a7b",
+        "duration_sec": 8.7,
+        "expected": {
+          "interval": [
+            0.0,
+            3.7
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [0.0, 3.0]}",
+            "inference_ms": 2285.65
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps11-12",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "PM_126_cam18_reps11-12:rep-3",
+        "sampled_frame_indices": [
+          0,
+          8,
+          16,
+          25,
+          33,
+          41,
+          50,
+          58,
+          67,
+          75,
+          83,
+          92,
+          100,
+          109,
+          117,
+          125,
+          134,
+          142,
+          150,
+          159,
+          167,
+          176,
+          184,
+          192,
+          201,
+          209,
+          218,
+          226,
+          234,
+          243,
+          251,
+          260
+        ],
+        "frames_sha256": "471d6419e639d002b1112e44bed4dac941a885ea4452eeedacf11f675c73ae62",
+        "prompt_sha256": "79808c19b72548f026b7d1306b4c3b6df4d6127c4a33c20dc0fc0e6db61d814a",
+        "duration_sec": 8.7,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1684.78
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps13-15",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "PM_126_cam18_reps13-15:count",
+        "sampled_frame_indices": [
+          0,
+          13,
+          27,
+          41,
+          55,
+          69,
+          83,
+          97,
+          110,
+          124,
+          138,
+          152,
+          166,
+          180,
+          194,
+          208,
+          221,
+          235,
+          249,
+          263,
+          277,
+          291,
+          305,
+          319,
+          332,
+          346,
+          360,
+          374,
+          388,
+          402,
+          416,
+          430
+        ],
+        "frames_sha256": "13c8a223ca8991634c457327420c0933f4117267b67a0098c478a7c40e475d58",
+        "prompt_sha256": "f35f63b1bf73d703cba2ad41ebd3c8610bfc06a783ceb637f35646caa47137b2",
+        "duration_sec": 14.366666666666667,
+        "expected": {
+          "count": 3
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 1}",
+            "inference_ms": 1729.15
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps13-15",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "PM_126_cam18_reps13-15:rep-3",
+        "sampled_frame_indices": [
+          0,
+          13,
+          27,
+          41,
+          55,
+          69,
+          83,
+          97,
+          110,
+          124,
+          138,
+          152,
+          166,
+          180,
+          194,
+          208,
+          221,
+          235,
+          249,
+          263,
+          277,
+          291,
+          305,
+          319,
+          332,
+          346,
+          360,
+          374,
+          388,
+          402,
+          416,
+          430
+        ],
+        "frames_sha256": "13c8a223ca8991634c457327420c0933f4117267b67a0098c478a7c40e475d58",
+        "prompt_sha256": "7a0af593fed9bab40a9609a1bf88fb4287974a80fbbefad0049c0816da14c288",
+        "duration_sec": 14.366666666666667,
+        "expected": {
+          "interval": [
+            10.333333333333334,
+            14.366666666666667
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1710.47
+          }
+        }
+      },
+      {
+        "dataset": "rehab",
+        "video_id": "PM_126_cam18_reps13-15",
+        "subject": "rehab:7",
+        "recording": "rehab:PM_126",
+        "task": "locate",
+        "target_rep": 4,
+        "question_id": "PM_126_cam18_reps13-15:rep-4",
+        "sampled_frame_indices": [
+          0,
+          13,
+          27,
+          41,
+          55,
+          69,
+          83,
+          97,
+          110,
+          124,
+          138,
+          152,
+          166,
+          180,
+          194,
+          208,
+          221,
+          235,
+          249,
+          263,
+          277,
+          291,
+          305,
+          319,
+          332,
+          346,
+          360,
+          374,
+          388,
+          402,
+          416,
+          430
+        ],
+        "frames_sha256": "13c8a223ca8991634c457327420c0933f4117267b67a0098c478a7c40e475d58",
+        "prompt_sha256": "9a7be7c01d1da33e057a0d9645d829d01a5c31f5e59e069b4775203491681669",
+        "duration_sec": 14.366666666666667,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1773.07
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_m2_4reps",
+        "subject": "cfrep:m2",
+        "recording": "cfrep:squat_side_m2_9_3",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_side_m2_4reps:count",
+        "sampled_frame_indices": [
+          0,
+          6,
+          13,
+          20,
+          26,
+          33,
+          40,
+          46,
+          53,
+          60,
+          67,
+          73,
+          80,
+          87,
+          93,
+          100,
+          107,
+          114,
+          120,
+          127,
+          134,
+          140,
+          147,
+          154,
+          161,
+          167,
+          174,
+          181,
+          187,
+          194,
+          201,
+          208
+        ],
+        "frames_sha256": "64ce59eac19f9c34dafde851410c13439b79714d0e1d64cec13f1710580a49a1",
+        "prompt_sha256": "43f43411e2d64b657cec281425885c35bb87f245d3d69da933260b1c4b544cca",
+        "duration_sec": 6.966666666666667,
+        "expected": {
+          "count": 4
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 6}",
+            "inference_ms": 1767.02
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_m2_4reps",
+        "subject": "cfrep:m2",
+        "recording": "cfrep:squat_side_m2_9_3",
+        "task": "locate",
+        "target_rep": 4,
+        "question_id": "squat_side_m2_4reps:rep-4",
+        "sampled_frame_indices": [
+          0,
+          6,
+          13,
+          20,
+          26,
+          33,
+          40,
+          46,
+          53,
+          60,
+          67,
+          73,
+          80,
+          87,
+          93,
+          100,
+          107,
+          114,
+          120,
+          127,
+          134,
+          140,
+          147,
+          154,
+          161,
+          167,
+          174,
+          181,
+          187,
+          194,
+          201,
+          208
+        ],
+        "frames_sha256": "64ce59eac19f9c34dafde851410c13439b79714d0e1d64cec13f1710580a49a1",
+        "prompt_sha256": "b8797c893676b8f1b411733b9cc81ef57648e305b708503cf86331a207b72d66",
+        "duration_sec": 6.966666666666667,
+        "expected": {
+          "interval": [
+            5.066666666666666,
+            6.666666666666667
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1698.28
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_m2_4reps",
+        "subject": "cfrep:m2",
+        "recording": "cfrep:squat_side_m2_9_3",
+        "task": "locate",
+        "target_rep": 5,
+        "question_id": "squat_side_m2_4reps:rep-5",
+        "sampled_frame_indices": [
+          0,
+          6,
+          13,
+          20,
+          26,
+          33,
+          40,
+          46,
+          53,
+          60,
+          67,
+          73,
+          80,
+          87,
+          93,
+          100,
+          107,
+          114,
+          120,
+          127,
+          134,
+          140,
+          147,
+          154,
+          161,
+          167,
+          174,
+          181,
+          187,
+          194,
+          201,
+          208
+        ],
+        "frames_sha256": "64ce59eac19f9c34dafde851410c13439b79714d0e1d64cec13f1710580a49a1",
+        "prompt_sha256": "4ec9b69bc45557dec46a1745fd9cad17f63ff754717bb24cbfcd16503cebb647",
+        "duration_sec": 6.966666666666667,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1691.37
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_m4_2reps",
+        "subject": "cfrep:m4",
+        "recording": "cfrep:squat_side_m4_11_1",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_side_m4_2reps:count",
+        "sampled_frame_indices": [
+          0,
+          3,
+          7,
+          11,
+          14,
+          18,
+          22,
+          25,
+          29,
+          33,
+          37,
+          40,
+          44,
+          48,
+          51,
+          55,
+          59,
+          63,
+          66,
+          70,
+          74,
+          77,
+          81,
+          85,
+          89,
+          92,
+          96,
+          100,
+          103,
+          107,
+          111,
+          115
+        ],
+        "frames_sha256": "ef718060c6fe7e36680751c72de0c9e8445502a0e2adeeba7755463e1bf3da8b",
+        "prompt_sha256": "a706d95f9d6dee381c4d5d3fcf87c1edc0c4c2c31ada474c467e5f8a24bec433",
+        "duration_sec": 3.8666666666666667,
+        "expected": {
+          "count": 2
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 1}",
+            "inference_ms": 1746.14
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_m4_2reps",
+        "subject": "cfrep:m4",
+        "recording": "cfrep:squat_side_m4_11_1",
+        "task": "locate",
+        "target_rep": 2,
+        "question_id": "squat_side_m4_2reps:rep-2",
+        "sampled_frame_indices": [
+          0,
+          3,
+          7,
+          11,
+          14,
+          18,
+          22,
+          25,
+          29,
+          33,
+          37,
+          40,
+          44,
+          48,
+          51,
+          55,
+          59,
+          63,
+          66,
+          70,
+          74,
+          77,
+          81,
+          85,
+          89,
+          92,
+          96,
+          100,
+          103,
+          107,
+          111,
+          115
+        ],
+        "frames_sha256": "ef718060c6fe7e36680751c72de0c9e8445502a0e2adeeba7755463e1bf3da8b",
+        "prompt_sha256": "5985de09e3e48c6f92d6f6f17e527fe85840f78bb4343f4dbe18e0fe0cd538bb",
+        "duration_sec": 3.8666666666666667,
+        "expected": {
+          "interval": [
+            1.9333333333333333,
+            3.566666666666667
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [1.27, 2.7]}",
+            "inference_ms": 2373.79
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_m4_2reps",
+        "subject": "cfrep:m4",
+        "recording": "cfrep:squat_side_m4_11_1",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "squat_side_m4_2reps:rep-3",
+        "sampled_frame_indices": [
+          0,
+          3,
+          7,
+          11,
+          14,
+          18,
+          22,
+          25,
+          29,
+          33,
+          37,
+          40,
+          44,
+          48,
+          51,
+          55,
+          59,
+          63,
+          66,
+          70,
+          74,
+          77,
+          81,
+          85,
+          89,
+          92,
+          96,
+          100,
+          103,
+          107,
+          111,
+          115
+        ],
+        "frames_sha256": "ef718060c6fe7e36680751c72de0c9e8445502a0e2adeeba7755463e1bf3da8b",
+        "prompt_sha256": "d2b193d1344c3c5adc14985ccf6fb36e35bb9fdd212cf9b1b8b52fd0049669cb",
+        "duration_sec": 3.8666666666666667,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [2.2, 3.9]}",
+            "inference_ms": 2259.43
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_w2_3reps",
+        "subject": "cfrep:w2",
+        "recording": "cfrep:squat_side_w2_12_0",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_side_w2_3reps:count",
+        "sampled_frame_indices": [
+          0,
+          4,
+          9,
+          14,
+          18,
+          23,
+          28,
+          33,
+          37,
+          42,
+          47,
+          52,
+          56,
+          61,
+          66,
+          71,
+          75,
+          80,
+          85,
+          90,
+          94,
+          99,
+          104,
+          109,
+          113,
+          118,
+          123,
+          128,
+          132,
+          137,
+          142,
+          147
+        ],
+        "frames_sha256": "35576a0c30a2ee50248a6be255ae8e85e4233a8b60358a1737cb0ecea8af6d3e",
+        "prompt_sha256": "c185318d4317007a795dddf2d3c482f18299f08f7b7a5c6c3b7b5d371f747255",
+        "duration_sec": 4.933333333333334,
+        "expected": {
+          "count": 3
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 1}",
+            "inference_ms": 1730.75
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_w2_3reps",
+        "subject": "cfrep:w2",
+        "recording": "cfrep:squat_side_w2_12_0",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "squat_side_w2_3reps:rep-3",
+        "sampled_frame_indices": [
+          0,
+          4,
+          9,
+          14,
+          18,
+          23,
+          28,
+          33,
+          37,
+          42,
+          47,
+          52,
+          56,
+          61,
+          66,
+          71,
+          75,
+          80,
+          85,
+          90,
+          94,
+          99,
+          104,
+          109,
+          113,
+          118,
+          123,
+          128,
+          132,
+          137,
+          142,
+          147
+        ],
+        "frames_sha256": "35576a0c30a2ee50248a6be255ae8e85e4233a8b60358a1737cb0ecea8af6d3e",
+        "prompt_sha256": "abeaa7548100e4f17b1972a859f3ec4656946e6390050c0f6ece07763703a018",
+        "duration_sec": 4.933333333333334,
+        "expected": {
+          "interval": [
+            3.1666666666666665,
+            4.633333333333334
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [2.53, 4.03]}",
+            "inference_ms": 2537.82
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_w2_3reps",
+        "subject": "cfrep:w2",
+        "recording": "cfrep:squat_side_w2_12_0",
+        "task": "locate",
+        "target_rep": 4,
+        "question_id": "squat_side_w2_3reps:rep-4",
+        "sampled_frame_indices": [
+          0,
+          4,
+          9,
+          14,
+          18,
+          23,
+          28,
+          33,
+          37,
+          42,
+          47,
+          52,
+          56,
+          61,
+          66,
+          71,
+          75,
+          80,
+          85,
+          90,
+          94,
+          99,
+          104,
+          109,
+          113,
+          118,
+          123,
+          128,
+          132,
+          137,
+          142,
+          147
+        ],
+        "frames_sha256": "35576a0c30a2ee50248a6be255ae8e85e4233a8b60358a1737cb0ecea8af6d3e",
+        "prompt_sha256": "d973d39a40c1c0eb6e2e406e7a088b13fec5e359f0a4def31fb066755a7921df",
+        "duration_sec": 4.933333333333334,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1740.98
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_w4_3reps",
+        "subject": "cfrep:w4",
+        "recording": "cfrep:squat_side_w4_7_6",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_side_w4_3reps:count",
+        "sampled_frame_indices": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          135,
+          140,
+          145,
+          150,
+          155
+        ],
+        "frames_sha256": "3ccaed5abe2b643ac6c1608c8378843520750ec01203ef49d8648ee845305d59",
+        "prompt_sha256": "ac00703525b7ae3ce50f3ff2608121fd928e5592d55ababdef522edb9021375a",
+        "duration_sec": 5.2,
+        "expected": {
+          "count": 3
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 4}",
+            "inference_ms": 1759.92
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_w4_3reps",
+        "subject": "cfrep:w4",
+        "recording": "cfrep:squat_side_w4_7_6",
+        "task": "locate",
+        "target_rep": 2,
+        "question_id": "squat_side_w4_3reps:rep-2",
+        "sampled_frame_indices": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          135,
+          140,
+          145,
+          150,
+          155
+        ],
+        "frames_sha256": "3ccaed5abe2b643ac6c1608c8378843520750ec01203ef49d8648ee845305d59",
+        "prompt_sha256": "9c705c5f690658704746bc2fe5b5e4514bc3dbd41356be0a417969e45722f5db",
+        "duration_sec": 5.2,
+        "expected": {
+          "interval": [
+            1.7333333333333334,
+            3.4
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [1.7, 3.3]}",
+            "inference_ms": 2438.5
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_side_w4_3reps",
+        "subject": "cfrep:w4",
+        "recording": "cfrep:squat_side_w4_7_6",
+        "task": "locate",
+        "target_rep": 4,
+        "question_id": "squat_side_w4_3reps:rep-4",
+        "sampled_frame_indices": [
+          0,
+          5,
+          10,
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          135,
+          140,
+          145,
+          150,
+          155
+        ],
+        "frames_sha256": "3ccaed5abe2b643ac6c1608c8378843520750ec01203ef49d8648ee845305d59",
+        "prompt_sha256": "e6a3c6099a514084956c38553c10d29354cc93b3393504f05baf2b25e4e51e16",
+        "duration_sec": 5.2,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1670.06
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_m2_3reps",
+        "subject": "cfrep:m2",
+        "recording": "cfrep:squat_diag_m2_8_6",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_diag_m2_3reps:count",
+        "sampled_frame_indices": [
+          0,
+          4,
+          9,
+          14,
+          19,
+          24,
+          29,
+          34,
+          39,
+          44,
+          49,
+          54,
+          59,
+          64,
+          69,
+          74,
+          79,
+          84,
+          89,
+          94,
+          99,
+          104,
+          109,
+          114,
+          119,
+          124,
+          129,
+          134,
+          139,
+          144,
+          149,
+          154
+        ],
+        "frames_sha256": "f9c48bc8884fbd75519d9e243795d14f8d0c2f2a63acc4ec3974ca3b2f45649f",
+        "prompt_sha256": "bc67eaf7665ed9e8b7c2f7b22efceae7d9786376a3661fd66c42d606089699d9",
+        "duration_sec": 5.166666666666667,
+        "expected": {
+          "count": 3
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 1}",
+            "inference_ms": 1787.83
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_m2_3reps",
+        "subject": "cfrep:m2",
+        "recording": "cfrep:squat_diag_m2_8_6",
+        "task": "locate",
+        "target_rep": 1,
+        "question_id": "squat_diag_m2_3reps:rep-1",
+        "sampled_frame_indices": [
+          0,
+          4,
+          9,
+          14,
+          19,
+          24,
+          29,
+          34,
+          39,
+          44,
+          49,
+          54,
+          59,
+          64,
+          69,
+          74,
+          79,
+          84,
+          89,
+          94,
+          99,
+          104,
+          109,
+          114,
+          119,
+          124,
+          129,
+          134,
+          139,
+          144,
+          149,
+          154
+        ],
+        "frames_sha256": "f9c48bc8884fbd75519d9e243795d14f8d0c2f2a63acc4ec3974ca3b2f45649f",
+        "prompt_sha256": "010bbf554bd33e15ac5327bc4b4c0785fb2084cd4e741d28d86b55d28a26f093",
+        "duration_sec": 5.166666666666667,
+        "expected": {
+          "interval": [
+            0.26666666666666666,
+            1.7666666666666666
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [0.0, 5.23]}",
+            "inference_ms": 2370.32
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_m2_3reps",
+        "subject": "cfrep:m2",
+        "recording": "cfrep:squat_diag_m2_8_6",
+        "task": "locate",
+        "target_rep": 4,
+        "question_id": "squat_diag_m2_3reps:rep-4",
+        "sampled_frame_indices": [
+          0,
+          4,
+          9,
+          14,
+          19,
+          24,
+          29,
+          34,
+          39,
+          44,
+          49,
+          54,
+          59,
+          64,
+          69,
+          74,
+          79,
+          84,
+          89,
+          94,
+          99,
+          104,
+          109,
+          114,
+          119,
+          124,
+          129,
+          134,
+          139,
+          144,
+          149,
+          154
+        ],
+        "frames_sha256": "f9c48bc8884fbd75519d9e243795d14f8d0c2f2a63acc4ec3974ca3b2f45649f",
+        "prompt_sha256": "cdc9ab4b3e7edbd878b2c7aaddbc2934e7e33807e74ab04e124c91e2baf6fea6",
+        "duration_sec": 5.166666666666667,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1686.09
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_m4_4reps",
+        "subject": "cfrep:m4",
+        "recording": "cfrep:squat_diag_m4_5_7",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_diag_m4_4reps:count",
+        "sampled_frame_indices": [
+          0,
+          7,
+          15,
+          22,
+          30,
+          37,
+          45,
+          52,
+          60,
+          67,
+          75,
+          83,
+          90,
+          98,
+          105,
+          113,
+          120,
+          128,
+          135,
+          143,
+          150,
+          158,
+          166,
+          173,
+          181,
+          188,
+          196,
+          203,
+          211,
+          218,
+          226,
+          234
+        ],
+        "frames_sha256": "b7cd931c5dd07051f9b378ab03a720be2064e3f1520bde49118ad508abdf7ad0",
+        "prompt_sha256": "5b1d952be340319bf4c65359cac06df3062afd3bcfdd6f1002a7f17da1335cb4",
+        "duration_sec": 7.833333333333333,
+        "expected": {
+          "count": 4
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 2}",
+            "inference_ms": 1765.45
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_m4_4reps",
+        "subject": "cfrep:m4",
+        "recording": "cfrep:squat_diag_m4_5_7",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "squat_diag_m4_4reps:rep-3",
+        "sampled_frame_indices": [
+          0,
+          7,
+          15,
+          22,
+          30,
+          37,
+          45,
+          52,
+          60,
+          67,
+          75,
+          83,
+          90,
+          98,
+          105,
+          113,
+          120,
+          128,
+          135,
+          143,
+          150,
+          158,
+          166,
+          173,
+          181,
+          188,
+          196,
+          203,
+          211,
+          218,
+          226,
+          234
+        ],
+        "frames_sha256": "b7cd931c5dd07051f9b378ab03a720be2064e3f1520bde49118ad508abdf7ad0",
+        "prompt_sha256": "7f73130979a44da18444134413ed5813e939a0d3dde3ad0c4c5776065720dcf2",
+        "duration_sec": 7.833333333333333,
+        "expected": {
+          "interval": [
+            2.9,
+            4.733333333333333
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [3.0, 4.5]}",
+            "inference_ms": 2353.57
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_m4_4reps",
+        "subject": "cfrep:m4",
+        "recording": "cfrep:squat_diag_m4_5_7",
+        "task": "locate",
+        "target_rep": 5,
+        "question_id": "squat_diag_m4_4reps:rep-5",
+        "sampled_frame_indices": [
+          0,
+          7,
+          15,
+          22,
+          30,
+          37,
+          45,
+          52,
+          60,
+          67,
+          75,
+          83,
+          90,
+          98,
+          105,
+          113,
+          120,
+          128,
+          135,
+          143,
+          150,
+          158,
+          166,
+          173,
+          181,
+          188,
+          196,
+          203,
+          211,
+          218,
+          226,
+          234
+        ],
+        "frames_sha256": "b7cd931c5dd07051f9b378ab03a720be2064e3f1520bde49118ad508abdf7ad0",
+        "prompt_sha256": "a1c285211b5e402c66e070fdce27dcbae93dd903684520a8100c0a0239929fe8",
+        "duration_sec": 7.833333333333333,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1695.52
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_w2_4reps",
+        "subject": "cfrep:w2",
+        "recording": "cfrep:squat_diag_w2_5_7",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_diag_w2_4reps:count",
+        "sampled_frame_indices": [
+          0,
+          6,
+          12,
+          19,
+          25,
+          32,
+          38,
+          44,
+          51,
+          57,
+          64,
+          70,
+          77,
+          83,
+          89,
+          96,
+          102,
+          109,
+          115,
+          121,
+          128,
+          134,
+          141,
+          147,
+          154,
+          160,
+          166,
+          173,
+          179,
+          186,
+          192,
+          199
+        ],
+        "frames_sha256": "b218ac5515c598dab76ae99731253d16021bbeb410a5cc788c7e7a3b3e34540e",
+        "prompt_sha256": "731676d925f1cd7ad38e565289786b264e72dd86491c1c1821b1deec4ead254a",
+        "duration_sec": 6.666666666666667,
+        "expected": {
+          "count": 4
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 1}",
+            "inference_ms": 1750.29
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_w2_4reps",
+        "subject": "cfrep:w2",
+        "recording": "cfrep:squat_diag_w2_5_7",
+        "task": "locate",
+        "target_rep": 2,
+        "question_id": "squat_diag_w2_4reps:rep-2",
+        "sampled_frame_indices": [
+          0,
+          6,
+          12,
+          19,
+          25,
+          32,
+          38,
+          44,
+          51,
+          57,
+          64,
+          70,
+          77,
+          83,
+          89,
+          96,
+          102,
+          109,
+          115,
+          121,
+          128,
+          134,
+          141,
+          147,
+          154,
+          160,
+          166,
+          173,
+          179,
+          186,
+          192,
+          199
+        ],
+        "frames_sha256": "b218ac5515c598dab76ae99731253d16021bbeb410a5cc788c7e7a3b3e34540e",
+        "prompt_sha256": "4e9a42610d7e3047cbb62e4d49136bcccca282030ca2805c47daf17863724678",
+        "duration_sec": 6.666666666666667,
+        "expected": {
+          "interval": [
+            2.033333333333333,
+            3.533333333333333
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [2.53, 4.07]}",
+            "inference_ms": 2467.53
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_w2_4reps",
+        "subject": "cfrep:w2",
+        "recording": "cfrep:squat_diag_w2_5_7",
+        "task": "locate",
+        "target_rep": 5,
+        "question_id": "squat_diag_w2_4reps:rep-5",
+        "sampled_frame_indices": [
+          0,
+          6,
+          12,
+          19,
+          25,
+          32,
+          38,
+          44,
+          51,
+          57,
+          64,
+          70,
+          77,
+          83,
+          89,
+          96,
+          102,
+          109,
+          115,
+          121,
+          128,
+          134,
+          141,
+          147,
+          154,
+          160,
+          166,
+          173,
+          179,
+          186,
+          192,
+          199
+        ],
+        "frames_sha256": "b218ac5515c598dab76ae99731253d16021bbeb410a5cc788c7e7a3b3e34540e",
+        "prompt_sha256": "1a47b3f64c4241cb7689bec766a5ee80da642f4038fee7c3fa197cf44a3b2d6d",
+        "duration_sec": 6.666666666666667,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1688.45
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_w4_2reps",
+        "subject": "cfrep:w4",
+        "recording": "cfrep:squat_diag_w4_10_3",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_diag_w4_2reps:count",
+        "sampled_frame_indices": [
+          0,
+          3,
+          6,
+          10,
+          13,
+          17,
+          20,
+          24,
+          27,
+          31,
+          34,
+          38,
+          41,
+          45,
+          48,
+          52,
+          55,
+          59,
+          62,
+          66,
+          69,
+          73,
+          76,
+          80,
+          83,
+          87,
+          90,
+          94,
+          97,
+          101,
+          104,
+          108
+        ],
+        "frames_sha256": "2ea0e1b891f7986fc7274182be0a27abb3a72173dd2a6a49a7680df5bd5e24b1",
+        "prompt_sha256": "b631ec4e2379df14ba501fb7b6df0fa4546727bba9c4c48f83a665c965c3e62a",
+        "duration_sec": 3.6333333333333333,
+        "expected": {
+          "count": 2
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 2}",
+            "inference_ms": 1732.5
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_w4_2reps",
+        "subject": "cfrep:w4",
+        "recording": "cfrep:squat_diag_w4_10_3",
+        "task": "locate",
+        "target_rep": 1,
+        "question_id": "squat_diag_w4_2reps:rep-1",
+        "sampled_frame_indices": [
+          0,
+          3,
+          6,
+          10,
+          13,
+          17,
+          20,
+          24,
+          27,
+          31,
+          34,
+          38,
+          41,
+          45,
+          48,
+          52,
+          55,
+          59,
+          62,
+          66,
+          69,
+          73,
+          76,
+          80,
+          83,
+          87,
+          90,
+          94,
+          97,
+          101,
+          104,
+          108
+        ],
+        "frames_sha256": "2ea0e1b891f7986fc7274182be0a27abb3a72173dd2a6a49a7680df5bd5e24b1",
+        "prompt_sha256": "437fc8a4af67c9c1dffc8b3f5021107175c2bb26448c170ab8352a17fa74afbd",
+        "duration_sec": 3.6333333333333333,
+        "expected": {
+          "interval": [
+            0.2,
+            1.8333333333333333
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [0.0, 1.37]}",
+            "inference_ms": 2410.34
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_diag_w4_2reps",
+        "subject": "cfrep:w4",
+        "recording": "cfrep:squat_diag_w4_10_3",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "squat_diag_w4_2reps:rep-3",
+        "sampled_frame_indices": [
+          0,
+          3,
+          6,
+          10,
+          13,
+          17,
+          20,
+          24,
+          27,
+          31,
+          34,
+          38,
+          41,
+          45,
+          48,
+          52,
+          55,
+          59,
+          62,
+          66,
+          69,
+          73,
+          76,
+          80,
+          83,
+          87,
+          90,
+          94,
+          97,
+          101,
+          104,
+          108
+        ],
+        "frames_sha256": "2ea0e1b891f7986fc7274182be0a27abb3a72173dd2a6a49a7680df5bd5e24b1",
+        "prompt_sha256": "e56bfe2ff5d48628d08b27633dbac4912a0527632c559394a3192cf107ab20f9",
+        "duration_sec": 3.6333333333333333,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1705.21
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_m2_3reps",
+        "subject": "cfrep:m2",
+        "recording": "cfrep:squat_front_m2_13_0",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_front_m2_3reps:count",
+        "sampled_frame_indices": [
+          0,
+          4,
+          9,
+          14,
+          19,
+          24,
+          29,
+          34,
+          39,
+          44,
+          49,
+          54,
+          59,
+          64,
+          69,
+          74,
+          78,
+          83,
+          88,
+          93,
+          98,
+          103,
+          108,
+          113,
+          118,
+          123,
+          128,
+          133,
+          138,
+          143,
+          148,
+          153
+        ],
+        "frames_sha256": "915239dac860af0aa6518bfbbd28619d15dfe668e294ee5b7ff5d2ea23d3f7ad",
+        "prompt_sha256": "52778dae31f166794c278e955736045833ad3147c113ab543a017ec26b994094",
+        "duration_sec": 5.133333333333334,
+        "expected": {
+          "count": 3
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 2}",
+            "inference_ms": 1744.4
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_m2_3reps",
+        "subject": "cfrep:m2",
+        "recording": "cfrep:squat_front_m2_13_0",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "squat_front_m2_3reps:rep-3",
+        "sampled_frame_indices": [
+          0,
+          4,
+          9,
+          14,
+          19,
+          24,
+          29,
+          34,
+          39,
+          44,
+          49,
+          54,
+          59,
+          64,
+          69,
+          74,
+          78,
+          83,
+          88,
+          93,
+          98,
+          103,
+          108,
+          113,
+          118,
+          123,
+          128,
+          133,
+          138,
+          143,
+          148,
+          153
+        ],
+        "frames_sha256": "915239dac860af0aa6518bfbbd28619d15dfe668e294ee5b7ff5d2ea23d3f7ad",
+        "prompt_sha256": "634343522319eab450cce4433f88e5439b77bc468f09d4eb4ad8750ac9246080",
+        "duration_sec": 5.133333333333334,
+        "expected": {
+          "interval": [
+            3.3,
+            4.833333333333333
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1700.66
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_m2_3reps",
+        "subject": "cfrep:m2",
+        "recording": "cfrep:squat_front_m2_13_0",
+        "task": "locate",
+        "target_rep": 4,
+        "question_id": "squat_front_m2_3reps:rep-4",
+        "sampled_frame_indices": [
+          0,
+          4,
+          9,
+          14,
+          19,
+          24,
+          29,
+          34,
+          39,
+          44,
+          49,
+          54,
+          59,
+          64,
+          69,
+          74,
+          78,
+          83,
+          88,
+          93,
+          98,
+          103,
+          108,
+          113,
+          118,
+          123,
+          128,
+          133,
+          138,
+          143,
+          148,
+          153
+        ],
+        "frames_sha256": "915239dac860af0aa6518bfbbd28619d15dfe668e294ee5b7ff5d2ea23d3f7ad",
+        "prompt_sha256": "2f6e069c2fab142553dd87c0eb05d128b41ad57768198e0faf7042d3d96961dd",
+        "duration_sec": 5.133333333333334,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1692.03
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_m4_2reps",
+        "subject": "cfrep:m4",
+        "recording": "cfrep:squat_front_m4_6_6",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_front_m4_2reps:count",
+        "sampled_frame_indices": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          19,
+          22,
+          25,
+          28,
+          31,
+          35,
+          38,
+          41,
+          44,
+          47,
+          51,
+          54,
+          57,
+          60,
+          63,
+          67,
+          70,
+          73,
+          76,
+          79,
+          83,
+          86,
+          89,
+          92,
+          95,
+          99
+        ],
+        "frames_sha256": "06daef7485121be82ec5998911188836ef6df41e5c6720268e81b1894c1f72fb",
+        "prompt_sha256": "e80e743178f5ce29db9f578a0d6cb0a6072a32340492fbdc2cb325ffcf1c2cc3",
+        "duration_sec": 3.3333333333333335,
+        "expected": {
+          "count": 2
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 2}",
+            "inference_ms": 1740.71
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_m4_2reps",
+        "subject": "cfrep:m4",
+        "recording": "cfrep:squat_front_m4_6_6",
+        "task": "locate",
+        "target_rep": 2,
+        "question_id": "squat_front_m4_2reps:rep-2",
+        "sampled_frame_indices": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          19,
+          22,
+          25,
+          28,
+          31,
+          35,
+          38,
+          41,
+          44,
+          47,
+          51,
+          54,
+          57,
+          60,
+          63,
+          67,
+          70,
+          73,
+          76,
+          79,
+          83,
+          86,
+          89,
+          92,
+          95,
+          99
+        ],
+        "frames_sha256": "06daef7485121be82ec5998911188836ef6df41e5c6720268e81b1894c1f72fb",
+        "prompt_sha256": "07bb7f291de5d8e45e8f281d40617dfa4aae7531c51a3241049cb322c68de081",
+        "duration_sec": 3.3333333333333335,
+        "expected": {
+          "interval": [
+            1.5,
+            3.033333333333333
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [1.27, 2.7]}",
+            "inference_ms": 2401.88
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_m4_2reps",
+        "subject": "cfrep:m4",
+        "recording": "cfrep:squat_front_m4_6_6",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "squat_front_m4_2reps:rep-3",
+        "sampled_frame_indices": [
+          0,
+          3,
+          6,
+          9,
+          12,
+          15,
+          19,
+          22,
+          25,
+          28,
+          31,
+          35,
+          38,
+          41,
+          44,
+          47,
+          51,
+          54,
+          57,
+          60,
+          63,
+          67,
+          70,
+          73,
+          76,
+          79,
+          83,
+          86,
+          89,
+          92,
+          95,
+          99
+        ],
+        "frames_sha256": "06daef7485121be82ec5998911188836ef6df41e5c6720268e81b1894c1f72fb",
+        "prompt_sha256": "cfa0dcdc94af4fc67ed2dfdb2d9176ca0937bb93bf12e749fb379e44b3bf52d1",
+        "duration_sec": 3.3333333333333335,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1688.09
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_w2_2reps",
+        "subject": "cfrep:w2",
+        "recording": "cfrep:squat_front_w2_9_3",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_front_w2_2reps:count",
+        "sampled_frame_indices": [
+          0,
+          3,
+          6,
+          9,
+          13,
+          16,
+          19,
+          23,
+          26,
+          29,
+          33,
+          36,
+          39,
+          43,
+          46,
+          49,
+          53,
+          56,
+          59,
+          63,
+          66,
+          69,
+          73,
+          76,
+          79,
+          83,
+          86,
+          89,
+          93,
+          96,
+          99,
+          103
+        ],
+        "frames_sha256": "ec4b632c8a7b99db8740cdfabb9a22804f3ed919fc424011127ee5bae528d953",
+        "prompt_sha256": "47c242bd6c5be783bae6c6e083f8252700f9e2c857dbfcf352bdd97287f53338",
+        "duration_sec": 3.466666666666667,
+        "expected": {
+          "count": 2
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 2}",
+            "inference_ms": 1776.28
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_w2_2reps",
+        "subject": "cfrep:w2",
+        "recording": "cfrep:squat_front_w2_9_3",
+        "task": "locate",
+        "target_rep": 1,
+        "question_id": "squat_front_w2_2reps:rep-1",
+        "sampled_frame_indices": [
+          0,
+          3,
+          6,
+          9,
+          13,
+          16,
+          19,
+          23,
+          26,
+          29,
+          33,
+          36,
+          39,
+          43,
+          46,
+          49,
+          53,
+          56,
+          59,
+          63,
+          66,
+          69,
+          73,
+          76,
+          79,
+          83,
+          86,
+          89,
+          93,
+          96,
+          99,
+          103
+        ],
+        "frames_sha256": "ec4b632c8a7b99db8740cdfabb9a22804f3ed919fc424011127ee5bae528d953",
+        "prompt_sha256": "e6e2740f4dc4902fb5895925b0c2a3626ec05111bcd3828587e1a653d4061ffe",
+        "duration_sec": 3.466666666666667,
+        "expected": {
+          "interval": [
+            0.23333333333333334,
+            1.7333333333333334
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [0.0, 1.0]}",
+            "inference_ms": 2346.15
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_w2_2reps",
+        "subject": "cfrep:w2",
+        "recording": "cfrep:squat_front_w2_9_3",
+        "task": "locate",
+        "target_rep": 3,
+        "question_id": "squat_front_w2_2reps:rep-3",
+        "sampled_frame_indices": [
+          0,
+          3,
+          6,
+          9,
+          13,
+          16,
+          19,
+          23,
+          26,
+          29,
+          33,
+          36,
+          39,
+          43,
+          46,
+          49,
+          53,
+          56,
+          59,
+          63,
+          66,
+          69,
+          73,
+          76,
+          79,
+          83,
+          86,
+          89,
+          93,
+          96,
+          99,
+          103
+        ],
+        "frames_sha256": "ec4b632c8a7b99db8740cdfabb9a22804f3ed919fc424011127ee5bae528d953",
+        "prompt_sha256": "ba1b3485e78a9b035faad8ff6d9e14982d349132501064f6d201b5170df0cacc",
+        "duration_sec": 3.466666666666667,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1701.42
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_w4_4reps",
+        "subject": "cfrep:w4",
+        "recording": "cfrep:squat_front_w4_12_0",
+        "task": "count",
+        "target_rep": null,
+        "question_id": "squat_front_w4_4reps:count",
+        "sampled_frame_indices": [
+          0,
+          6,
+          13,
+          20,
+          27,
+          34,
+          40,
+          47,
+          54,
+          61,
+          68,
+          74,
+          81,
+          88,
+          95,
+          102,
+          108,
+          115,
+          122,
+          129,
+          136,
+          142,
+          149,
+          156,
+          163,
+          170,
+          176,
+          183,
+          190,
+          197,
+          204,
+          211
+        ],
+        "frames_sha256": "f7f03f4433d620410434d39e799775ea4ac55641cc3ef987a810693def5ed136",
+        "prompt_sha256": "5fd2f5049dfbe6e969383758c4d3940611a2d9c3a72e2e83113558e8b28b5592",
+        "duration_sec": 7.066666666666666,
+        "expected": {
+          "count": 4
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"count\": 3}",
+            "inference_ms": 1761.63
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_w4_4reps",
+        "subject": "cfrep:w4",
+        "recording": "cfrep:squat_front_w4_12_0",
+        "task": "locate",
+        "target_rep": 1,
+        "question_id": "squat_front_w4_4reps:rep-1",
+        "sampled_frame_indices": [
+          0,
+          6,
+          13,
+          20,
+          27,
+          34,
+          40,
+          47,
+          54,
+          61,
+          68,
+          74,
+          81,
+          88,
+          95,
+          102,
+          108,
+          115,
+          122,
+          129,
+          136,
+          142,
+          149,
+          156,
+          163,
+          170,
+          176,
+          183,
+          190,
+          197,
+          204,
+          211
+        ],
+        "frames_sha256": "f7f03f4433d620410434d39e799775ea4ac55641cc3ef987a810693def5ed136",
+        "prompt_sha256": "1708e269d045591b1c2c5abf8c68f4948662d0f531cfb7e9bed544845a4b6589",
+        "duration_sec": 7.066666666666666,
+        "expected": {
+          "interval": [
+            0.26666666666666666,
+            1.9666666666666666
+          ]
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": [0.0, 1.5]}",
+            "inference_ms": 2347.59
+          }
+        }
+      },
+      {
+        "dataset": "cfrep",
+        "video_id": "squat_front_w4_4reps",
+        "subject": "cfrep:w4",
+        "recording": "cfrep:squat_front_w4_12_0",
+        "task": "locate",
+        "target_rep": 5,
+        "question_id": "squat_front_w4_4reps:rep-5",
+        "sampled_frame_indices": [
+          0,
+          6,
+          13,
+          20,
+          27,
+          34,
+          40,
+          47,
+          54,
+          61,
+          68,
+          74,
+          81,
+          88,
+          95,
+          102,
+          108,
+          115,
+          122,
+          129,
+          136,
+          142,
+          149,
+          156,
+          163,
+          170,
+          176,
+          183,
+          190,
+          197,
+          204,
+          211
+        ],
+        "frames_sha256": "f7f03f4433d620410434d39e799775ea4ac55641cc3ef987a810693def5ed136",
+        "prompt_sha256": "511cb48d149cf99fd8dbd299eeac1f0e05e2fc00400a84b92efd5984d4955a5f",
+        "duration_sec": 7.066666666666666,
+        "expected": {
+          "interval": null
+        },
+        "responses": {
+          "new": {
+            "raw_text": "{\"interval\": null}",
+            "inference_ms": 1730.04
+          }
+        }
+      }
+    ]
+  }
+}
